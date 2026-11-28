@@ -36,14 +36,11 @@ add_action('after_setup_theme', __NAMESPACE__ . '\\theme_setup');
  *
  * @return list<array<string, mixed>>
  */
-function initial_product_cards(): array
+function initial_product_cards(int $limit): array
 {
     if (!function_exists('wc_get_products') || !class_exists('\\Kleer\\Support\\ProductCardPresenter')) {
         return [];
     }
-
-    $total = function_exists('wp_count_posts') ? (int) (wp_count_posts('product')->publish ?? 0) : 0;
-    $limit = ($total > 0 && $total <= 50) ? $total : 12;
 
     $products = wc_get_products([
         'status'  => 'publish',
@@ -73,6 +70,13 @@ function initial_product_cards(): array
  */
 function enqueue_assets(): void
 {
+    $has_home_layout = is_front_page() || is_page_template('front-page.php');
+    $is_quiz_page = is_page('quiz') || is_page_template('page-templates/template-quiz.php');
+    $is_catalog_page = (function_exists('is_shop') && is_shop()) ||
+        (function_exists('is_product_taxonomy') && is_product_taxonomy()) ||
+        is_post_type_archive('product') ||
+        is_page('shop');
+
     // 1. Một họ font Tiếng Việt duy nhất: Be Vietnam Pro
     wp_enqueue_style(
         'kleer-google-fonts',
@@ -90,7 +94,7 @@ function enqueue_assets(): void
     );
 
     // 3. CSS trang chủ (và trang Quiz dùng chung khung Chẩn đoán da)
-    if (is_front_page() || is_home() || is_page_template('page-templates/template-quiz.php')) {
+    if ($has_home_layout || is_home() || $is_quiz_page) {
         wp_enqueue_style(
             'kleer-homepage-style',
             get_template_directory_uri() . '/assets/css/home.css',
@@ -100,13 +104,7 @@ function enqueue_assets(): void
     }
 
     // 4. CSS Trang Shop Catalog
-    if (
-        (function_exists('is_shop') && is_shop()) ||
-        (function_exists('is_product_category') && is_product_category()) ||
-        (function_exists('is_product_taxonomy') && is_product_taxonomy()) ||
-        is_post_type_archive('product') ||
-        is_page('shop')
-    ) {
+    if ($is_catalog_page) {
         wp_enqueue_style(
             'kleer-catalog',
             get_template_directory_uri() . '/assets/css/catalog.css',
@@ -134,23 +132,17 @@ function enqueue_assets(): void
         true
     );
 
-    wp_enqueue_script(
-        'kleer-quiz',
-        get_template_directory_uri() . '/assets/js/quiz.js',
-        ['kleer-routine-cart'],
-        KLEER_THEME_VERSION,
-        true
-    );
+    if ($has_home_layout || $is_quiz_page) {
+        wp_enqueue_script(
+            'kleer-quiz',
+            get_template_directory_uri() . '/assets/js/quiz.js',
+            ['kleer-routine-cart'],
+            KLEER_THEME_VERSION,
+            true
+        );
+    }
 
-    wp_enqueue_script(
-        'kleer-catalog-filter',
-        get_template_directory_uri() . '/assets/js/catalog-filter.js',
-        ['kleer-routine-cart'],
-        KLEER_THEME_VERSION,
-        true
-    );
-
-    wp_localize_script('kleer-routine-cart', 'kleerAjax', [
+    $ajax_config = [
         'ajax_url'         => admin_url('admin-ajax.php'),
         'rest_url'         => esc_url_raw(rest_url('kleer/v1/')),
         'nonce'            => wp_create_nonce('kleer_ajax_nonce'),
@@ -160,25 +152,29 @@ function enqueue_assets(): void
         'shop_url'         => function_exists('wc_get_page_permalink') ? esc_url(wc_get_page_permalink('shop')) : home_url('/shop/'),
         'quiz_url'         => esc_url(home_url('/quiz/')),
         'theme_assets_url' => esc_url(get_template_directory_uri() . '/assets/images/'),
-        'initial_products' => initial_product_cards(),
-        'product_count'    => function_exists('wp_count_posts') ? (int) (wp_count_posts('product')->publish ?? 0) : 0,
-    ]);
+    ];
 
-    if (
-        (function_exists('is_shop') && is_shop()) ||
-        (function_exists('is_product_category') && is_product_category()) ||
-        (function_exists('is_product_taxonomy') && is_product_taxonomy()) ||
-        is_post_type_archive('product') ||
-        is_page('shop')
-    ) {
+    if ($has_home_layout) {
+        $product_count = (int) (wp_count_posts('product')->publish ?? 0);
+        $ajax_config['product_count'] = $product_count;
+        $ajax_config['initial_products'] = $product_count > 0 && $product_count <= 50
+            ? initial_product_cards($product_count)
+            : [];
+    }
+
+    wp_localize_script('kleer-routine-cart', 'kleerAjax', $ajax_config);
+
+    if ($has_home_layout || $is_catalog_page) {
         wp_enqueue_script(
             'kleer-catalog-filter',
             get_template_directory_uri() . '/assets/js/catalog-filter.js',
-            [],
+            ['kleer-routine-cart'],
             KLEER_THEME_VERSION,
             true
         );
+    }
 
+    if ($is_catalog_page && !$has_home_layout) {
         wp_localize_script('kleer-catalog-filter', 'kleerAjax', [
             'ajax_url' => admin_url('admin-ajax.php'),
             'nonce'    => wp_create_nonce('kleer_filter_products'),
@@ -210,9 +206,20 @@ function enqueue_assets(): void
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets');
 
+add_filter('wp_preload_resources', static function (array $resources): array {
+    if (is_front_page() || is_page_template('front-page.php')) {
+        $resources[] = [
+            'href' => get_template_directory_uri() . '/assets/images/hero-bg.jpg',
+            'as'   => 'image',
+        ];
+    }
+
+    return $resources;
+});
+
 // Nạp file đăng ký script & style cho Quiz SPA, Catalog Filter và Cart/Checkout UX
-require_once get_template_directory() . '/inc/quiz-assets.php';
-require_once get_template_directory() . '/inc/ajax-catalog-filter.php';
+//require_once get_template_directory() . '/inc/quiz-assets.php';
+//require_once get_template_directory() . '/inc/ajax-catalog-filter.php';
 require_once get_template_directory() . '/inc/cart-checkout-ux.php';
 
 // Ép sử dụng giao diện KLEER cho trang danh mục sản phẩm và chi tiết sản phẩm
