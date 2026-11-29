@@ -9,7 +9,7 @@ if (!defined('ABSPATH')) {
 }
 
 if (!defined('KLEER_THEME_VERSION')) {
-    define('KLEER_THEME_VERSION', '2.1.0');
+    define('KLEER_THEME_VERSION', '2.4.0');
 }
 
 /**
@@ -79,17 +79,17 @@ function enqueue_assets(): void
 
     // 1. Một họ font Tiếng Việt duy nhất: Be Vietnam Pro
     wp_enqueue_style(
-        'kleer-google-fonts',
-        'https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap',
+        'kleer-fonts',
+        get_template_directory_uri() . '/assets/fonts/fonts.css',
         [],
-        null
+        KLEER_THEME_VERSION
     );
 
     // 2. CSS toàn cục
     wp_enqueue_style(
         'kleer-global',
         get_template_directory_uri() . '/assets/css/global.css',
-        ['kleer-google-fonts'],
+        ['kleer-fonts'],
         KLEER_THEME_VERSION
     );
 
@@ -129,6 +129,21 @@ function enqueue_assets(): void
         get_template_directory_uri() . '/assets/js/routine-cart.js',
         [],
         KLEER_THEME_VERSION,
+        true
+    );
+
+    // Loaded after page styles so the storefront has one consistent visual system.
+    wp_enqueue_style(
+        'kleer-storefront',
+        get_template_directory_uri() . '/assets/css/storefront.css',
+        ['kleer-global', 'kleer-subpages'],
+        (string) filemtime(__DIR__ . '/assets/css/storefront.css')
+    );
+    wp_enqueue_script(
+        'kleer-storefront',
+        get_template_directory_uri() . '/assets/js/storefront.js',
+        [],
+        (string) filemtime(__DIR__ . '/assets/js/storefront.js'),
         true
     );
 
@@ -205,17 +220,6 @@ function enqueue_assets(): void
     }
 }
 add_action('wp_enqueue_scripts', __NAMESPACE__ . '\\enqueue_assets');
-
-add_filter('wp_preload_resources', static function (array $resources): array {
-    if (is_front_page() || is_page_template('front-page.php')) {
-        $resources[] = [
-            'href' => get_template_directory_uri() . '/assets/images/hero-bg.jpg',
-            'as'   => 'image',
-        ];
-    }
-
-    return $resources;
-});
 
 // Nạp file đăng ký script & style cho Quiz SPA, Catalog Filter và Cart/Checkout UX
 //require_once get_template_directory() . '/inc/quiz-assets.php';

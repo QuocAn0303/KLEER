@@ -1,118 +1,61 @@
-# Tối ưu tốc độ shop
+# Hiệu năng KLEER trên Docker Desktop / Windows
 
-## Vấn đề
+Đo trên máy local ngày 29/11/2026, cổng 8082, trước khi chuyển runtime:
 
-Trước khi tối ưu, mỗi trang mất **~36 giây** để tải. Số đo cho thấy:
+| Phép đo | Trước | Sau chuyển runtime |
+| --- | ---: | ---: |
+| Trang chủ, HTTP tổng | 14,15 giây | 0,45–1,32 giây (warm); 2,13 giây lượt đầu |
+| Trang giới thiệu, HTTP tổng | 14,77 giây | 0,64 giây |
+| WordPress bootstrap qua CLI | 19,69 giây | 1,57 giây |
+| Tổng thời gian 33 truy vấn database | 0,01 giây | 0,01 giây |
+| CSS tĩnh, HTTP tổng | 0,025 giây | Không phải nút thắt |
 
-| Chỉ số | Giá trị |
-|---|---|
-| Bootstrap WordPress | 36.6s |
-| Trong đó truy vấn DB | **0.05s** |
-| `SHORTINIT` (chỉ lõi, không plugin/theme) | 0.61s |
+Chi phí chính nằm ở việc nạp hàng nghìn file WordPress/WooCommerce qua bind mount Windows. Database và file CSS không phải nút thắt trong phép đo này. Docker cũng khuyến nghị dùng filesystem Linux để cải thiện tốc độ bind mount: [Docker Desktop WSL best practices](https://docs.docker.com/desktop/features/wsl/best-practices/).
 
-99.9% thời gian nằm ở đọc file, không phải cơ sở dữ liệu.
+## Bật runtime nhanh
 
-## Nguyên nhân
+Từ thư mục dự án, khi stack hiện tại đang chạy:
 
-Thư mục `html` được bind mount từ ổ đĩa Windows. Mỗi lần WordPress kiểm tra sự tồn tại của file trên bind mount đều chậm hơn rất nhiều so với filesystem nằm trong container:
-
-| Thư mục | Số file | ms/file (bind mount) | ms/file (container) |
-|---|---|---|---|
-| `plugins/woocommerce` | 6.194 | **7,42** | ~0,001 |
-| `themes/flatsome` | 1.888 | **6,71** | ~0,001 |
-| `wp-includes` | 2.729 | 3,36 | ~0,001 |
-
-WordPress phải kiểm tra hàng nghìn file mỗi request (nạp plugin, theme patterns, autoload). Mỗi lần kiểm tra mất vài mili giây → tích lại thành hàng chục giây.
-
-## Cách sửa
-
-Đưa các thư mục **không sửa** vào Docker named volume (đọc nhanh):
-
-| Thư mục | Vị trí sau khi sửa |
-|---|---|
-| `wp-content/uploads` | named volume |
-| `wp-content/plugins/woocommerce` | named volume |
-| `wp-content/themes/flatsome` | named volume |
-
-**Giữ nguyên trên bind mount:** toàn bộ mã nguồn còn lại, gồm `wp-content/plugins/kleer-payments` — nên bạn vẫn chỉ sửa plugin trên Windows bình thường.
-
-Docker tự sắp xếp các mount theo độ sâu đường dẫn, nên mount thư mục con luôn được áp dụng đúng cho phần con đó.
-
-## Kết quả
-
-| Giai đoạn | Bootstrap | HTTP thực tế |
-|---|---|---|
-| Ban đầu | 36.6s | 28–38s |
-| Chuyển uploads sang volume | 38.6s | — |
-| Chuyển woocommerce + flatsome | **7.6s** | **5.0s** |
-
-Nhanh hơn **4,8 lần**. Phần 7.6s còn lại đến từ `wp-includes` vẫn nằm trên bind mount — có thể đưa tiếp vào volume nếu muốn nhanh hơn nữa.
-
-## Sửa code trong plugin
-
-`kleer-payments` nằm trên bind mount nên sửa trực tiếp trên Windows là có hiệu lực. Nếu sửa file trong repo `D:\KLEER`, đồng bộ vào container:
-
-```bash
-node tools/sync-to-docker.js
+```powershell
+powershell -NoProfile -File tools/enable-fast-docker.ps1
 ```
 
-Script sẽ xoá bản cũ trong container rồi chép toàn bộ thư mục mới qua. Sau khi chạy, **tải lại trang** (nhấn Ctrl+F5) để thấy thay đổi.
+Script dùng đúng image PHP hiện có, sao chép bản WordPress/WooCommerce hiện tại sang ba named volume Linux, rồi tạo lại riêng PHP và Nginx với `docker-compose.fast.yml`. Lần đóng gói đầu có thể mất vài phút. Script kiểm tra đúng workspace/project trước khi thao tác và không ghi đè volume đã khởi tạo.
 
-## Cảnh báo khi cập nhật WooCommerce hoặc Flatsome
+| Thành phần | Nơi lưu |
+| --- | --- |
+| `wp-includes`, `wp-admin`, plugin `woocommerce` | Named volume Linux, dùng chung giữa PHP và Nginx |
+| Theme `kleer-theme`, các plugin KLEER, mu-plugins, uploads, file cấu hình WordPress | Bind mount hiện có; sửa trên Windows vẫn áp dụng trực tiếp |
+| Database và Redis | Giữ nguyên volume hiện có |
 
-Hai thư mục này giờ nằm trong volume. Khi cập nhật qua quản trị, thay đổi sẽ **không** ghi về ổ đĩa Windows.
+Nếu chưa có `docker-compose.override.yml`, script tạo bản override local (đã được Git ignore) để lệnh `docker compose up -d` tiếp tục dùng các mount nhanh. Nếu đã có override riêng, script giữ nguyên file đó; khi khởi động lại dùng:
 
-Để đồng bộ ngược về host (ví dụ để sao lưu hoặc commit):
-
-```bash
-# Xuat woocommerce hien tai ra host
-docker run --rm `
-  -v shopdongho_shopdongho_woocommerce:/src:ro `
-  -v "D:\uit\hk3 2026-2027\Thiết kế hệ thống TMDT\shopdongho\html\wp-content\plugins\woocommerce:/dst" `
-  alpine sh -c "rm -rf /dst/* && cp -a /src/. /dst/"
-
-# Xuat flatsome hien tai ra host
-docker run --rm `
-  -v shopdongho_shopdongho_flatsome:/src:ro `
-  -v "D:\uit\hk3 2026-2027\Thiết kế hệ thống TMDT\shopdongho\html\wp-content\themes\flatsome:/dst" `
-  alpine sh -c "rm -rf /dst/* && cp -a /src/. /dst/"
+```powershell
+docker compose -f docker-compose.yml -f docker-compose.fast.yml up -d
 ```
 
-Media trong `uploads` cũng nằm trong volume theo cùng cơ chế.
+Cấu hình production không tự động dùng chế độ này. PHP vẫn bật kiểm tra thay đổi mã nguồn (`opcache.validate_timestamps=1`); tăng bộ nhớ OPcache và realpath cache để giảm việc phân giải đường dẫn lặp lại. Không dùng cache HTML chung cho giỏ hàng, checkout hoặc phiên đăng nhập.
 
-## Sao lưu
+Font Be Vietnam Pro được phục vụ từ `assets/fonts/` bằng WOFF2, có giấy phép OFL kèm theo; không còn request CSS/font đến Google Fonts. Bộ lọc sản phẩm hủy request cũ và giữ cache tối đa 12 lựa chọn trong phiên trang hiện tại.
 
-Lần chuyển đổi đầu tiên đã tạo bản sao lưu media tại:
+## Đo lại
 
-```
-shopdongho/uploads-backup-<ngay-gio>/
-```
-
-Sau khi shop đã chạy ổn định vài ngày, có thể xoá thư mục này.
-
-## Lệnh chẩn đoán
-
-Nếu cần đo lại:
-
-```bash
-# Bootstrap + các truy vấn chậm nhất
-docker exec shopdongho-wordpress-1 php /var/www/html/_prof.php full
-
-# Chỉ lõi WordPress, bỏ qua plugin và theme
-docker exec shopdongho-wordpress-1 php /var/www/html/_prof.php shortinit
-
-# Tốc độ đọc file trên từng thư mục
-docker exec shopdongho-wordpress-1 php /var/www/html/_bench.php
-
-# Cấu hình PHP: OPcache, realpath cache, memory limit
-docker exec shopdongho-wordpress-1 php /var/www/html/_prof.php ini
+```powershell
+curl.exe --noproxy "*" -s -o NUL -w "TTFB=%{time_starttransfer} total=%{time_total}\n" http://127.0.0.1:8082/
+curl.exe --noproxy "*" -s -o NUL -w "TTFB=%{time_starttransfer} total=%{time_total}\n" http://127.0.0.1:8082/about/
+docker exec kleer-php php /var/www/html/tools/profile-wp.php full
 ```
 
-Ba file `_prof.php`, `_bench.php` là script chẩn đoán tạm thời, xoá khi không dùng nữa.
+So sánh nhiều lần sau khi PHP đã khởi động; thời gian phản hồi HTML không bao gồm tất cả ảnh/font trong trình duyệt.
 
-## Hướng tối ưu tiếp (chưa áp dụng)
+## Cập nhật và quay lại bind mount
 
-Nếu 7.6s vẫn chậm, hai hướng còn lại:
+Các cập nhật lõi WordPress/WooCommerce thực hiện qua WP Admin nằm trong volume, không tự chép ngược về Windows. Sao lưu và đồng bộ các thư mục đó trước khi chuyển chế độ hoặc cập nhật dependency.
 
-1. **Đưa `wp-includes` vào volume** — phần lớn thời gian tòn lại. Nhưng khi đó mã nguồn lõi cũng không sửa được trên Windows (thường cũng không cần).
-2. **Tăng `realpath_cache_size`** — hiện chỉ 4MB, nên cache không đủ chứa hết file. Tăng lên 64MB và tắt `validate_timestamps` sẽ giảm đáng kể số lần phải kiểm tra filesystem.
+Để chạy lại cấu hình bind mount gốc, không xóa dữ liệu/volume:
+
+```powershell
+docker compose -f docker-compose.yml up -d --no-deps php nginx
+```
+
+Nếu có override local do script tạo, đổi tên file đó trước khi tiếp tục dùng lệnh Compose mặc định. Không dùng `down -v` vì lệnh đó có thể xóa database và các volume khác.

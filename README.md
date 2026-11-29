@@ -41,6 +41,8 @@ docker compose up -d --build
 docker compose ps
 ```
 
+Trên Docker Desktop/Windows, nếu web mất nhiều giây để tải, chạy `powershell -NoProfile -File tools/enable-fast-docker.ps1` sau khi stack đã khởi động. Công cụ chuyển lõi WordPress và WooCommerce sang named volume Linux; theme, plugin KLEER và uploads vẫn dùng thư mục hiện có. Xem [cách vận hành và đo hiệu năng](docs/PERFORMANCE.md).
+
 - Cửa hàng dùng [http://localhost](http://localhost), trang quản trị dùng [http://localhost/wp-admin/](http://localhost/wp-admin/) và phpMyAdmin dùng [http://localhost:8080](http://localhost:8080). Khi đổi cổng, kiểm tra `NGINX_PORT`, `PHPMYADMIN_PORT` và URL WordPress.
 - MariaDB nạp [snapshot phát triển](init-scripts/01-init.sql) khi khởi tạo volume dữ liệu lần đầu. Snapshot dùng database `kleer_db`, tiền tố bảng `wp_` và URL `http://localhost`. Nếu đổi URL, cập nhật cả `WP_HOME` và `WP_SITEURL` trong cấu hình WordPress. Nếu dùng database hoặc tiền tố khác, dùng bộ dữ liệu tương ứng.
 - Bản clone cần cấu hình WordPress riêng. Nếu thiếu cả `wp-config.php` và `wp-config-sample.php`, chép `wp-config-sample.php` từ bộ cài WordPress vào thư mục gốc trước khi mở `/wp-admin/setup-config.php`. Điền tên database, user, mật khẩu, host và tiền tố tương ứng với `WORDPRESS_DB_*` và `WORDPRESS_TABLE_PREFIX` trong `.env`. Host MariaDB từ container PHP là `mariadb:3306`. Có thể tạo `wp-config.php` trực tiếp từ file mẫu nếu WordPress cần ghi cấu hình thủ công.

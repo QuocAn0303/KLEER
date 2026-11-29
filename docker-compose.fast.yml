@@ -1,0 +1,20 @@
+# Local Windows acceleration. Initialize with tools/enable-fast-docker.ps1 first.
+# Only vendor/core files move to Linux volumes; application code and uploads stay
+# on the existing host mount. Database and Redis volumes are not changed.
+services:
+  nginx:
+    volumes:
+      - kleer-wp-includes-fast:/var/www/html/wp-includes:ro
+      - kleer-wp-admin-fast:/var/www/html/wp-admin:ro
+      - kleer-woocommerce-fast:/var/www/html/wp-content/plugins/woocommerce:ro
+  php:
+    volumes:
+      - kleer-wp-includes-fast:/var/www/html/wp-includes
+      - kleer-wp-admin-fast:/var/www/html/wp-admin
+      - kleer-woocommerce-fast:/var/www/html/wp-content/plugins/woocommerce
+      - ./php.ini:/usr/local/etc/php/conf.d/99-kleer.ini:ro
+
+volumes:
+  kleer-wp-includes-fast:
+  kleer-wp-admin-fast:
+  kleer-woocommerce-fast:

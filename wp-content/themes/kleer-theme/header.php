@@ -7,6 +7,7 @@
 </head>
 <body <?php body_class(); ?>>
 <?php wp_body_open(); ?>
+<a class="skip-link" href="#kleer-main">Bỏ qua điều hướng</a>
 
 <?php
 $kleer_cart_url = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/cart/');
@@ -36,7 +37,7 @@ $kleer_cart_count = (function_exists('WC') && WC()->cart) ? (int) WC()->cart->ge
         </div>
 
         <div class="header__right">
-            <nav class="header__nav" aria-label="Điều hướng chính">
+            <nav class="header__nav" id="kleer-navigation" aria-label="Điều hướng chính">
                 <a href="<?php echo esc_url(home_url('/')); ?>" class="nav-link <?php echo is_front_page() ? 'active' : ''; ?>">Trang chủ</a>
                 <a href="<?php echo esc_url(function_exists('wc_get_page_permalink') ? wc_get_page_permalink('shop') : home_url('/shop/')); ?>" class="nav-link">Sản phẩm</a>
                 <a href="<?php echo esc_url(home_url('/quiz/')); ?>" class="nav-link">Chẩn đoán da</a>
@@ -45,6 +46,9 @@ $kleer_cart_count = (function_exists('WC') && WC()->cart) ? (int) WC()->cart->ge
             </nav>
 
             <div class="header__icons">
+                <button type="button" class="icon-holder header__menu-toggle" aria-expanded="false" aria-controls="kleer-navigation" aria-label="Mở menu điều hướng" hidden>
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg>
+                </button>
                 <a href="<?php echo esc_url($kleer_cart_url); ?>" class="icon-holder" data-cart-open title="Giỏ hàng" aria-label="Mở giỏ hàng">
                     <svg class="icon-img icon-cart" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>

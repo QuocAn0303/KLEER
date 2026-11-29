@@ -24,6 +24,7 @@
     };
 
     const formatMoney = (value) => `Từ ${Math.round(Number(value) || 0).toLocaleString('vi-VN')}đ`;
+    const skinLabel = (value) => String(value || 'Mọi loại da').replace(/\b(combination|dry|normal|oily|sensitive)\b/g, (slug) => ({ combination: 'Da hỗn hợp', dry: 'Da khô', normal: 'Da thường', oily: 'Da dầu', sensitive: 'Da nhạy cảm' })[slug]);
 
     // Điều hướng kệ ngang bằng hai nút ‹ ›
     const scroller = document.getElementById('shelf-scroller');
@@ -31,18 +32,30 @@
     const shelfNext = document.getElementById('shelf-next');
 
     if (scroller && (shelfPrev || shelfNext)) {
+        const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
         const step = () => {
-            const card = scroller.querySelector('.rf-recommcard-33');
-            return card ? card.getBoundingClientRect().width + 20 : 320;
+            const card = scroller.firstElementChild;
+            const gap = parseFloat(window.getComputedStyle(scroller).columnGap) || 0;
+            return card ? card.getBoundingClientRect().width + gap : scroller.clientWidth;
         };
-
-        shelfPrev?.addEventListener('click', () => {
-            scroller.scrollBy({ left: -step(), behavior: 'smooth' });
+        const move = (direction) => {
+            scroller.scrollBy({ left: direction * step(), behavior: motion.matches ? 'instant' : 'smooth' });
+        };
+        const syncControls = () => {
+            if (shelfPrev) shelfPrev.disabled = scroller.scrollLeft <= 2;
+            if (shelfNext) shelfNext.disabled = scroller.scrollLeft + scroller.clientWidth >= scroller.scrollWidth - 2;
+        };
+        shelfPrev?.addEventListener('click', () => move(-1));
+        shelfNext?.addEventListener('click', () => move(1));
+        scroller.addEventListener('keydown', (event) => {
+            if (event.target !== scroller || !['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
+            event.preventDefault();
+            move(event.key === 'ArrowRight' ? 1 : -1);
         });
-
-        shelfNext?.addEventListener('click', () => {
-            scroller.scrollBy({ left: step(), behavior: 'smooth' });
-        });
+        scroller.addEventListener('scroll', syncControls, { passive: true });
+        if ('ResizeObserver' in window) new ResizeObserver(syncControls).observe(scroller);
+        else window.addEventListener('resize', syncControls, { passive: true });
+        syncControls();
     }
 
     // Trang không có lưới: ô tìm kiếm chuyển sang trang Shop.
@@ -62,6 +75,9 @@
     }
 
     const state = { skin: '', step: '', concern: '', q: '' };
+    const responseCache = new Map();
+    let activeRequest = null;
+    let requestVersion = 0;
 
     const cardHtml = (product) => {
         const id = parseInt(product.id, 10) || 0;
@@ -92,7 +108,7 @@
                     <span class="apple-card__eyebrow">${escapeHtml(product.bestsellerTag || 'CÔNG THỨC NỔI BẬT')}</span>
                     <h3 class="apple-card__title"><a href="${escapeHtml(permalink)}">${escapeHtml(product.name)}</a></h3>
                     <div class="apple-card__meta-row">
-                        <span class="apple-card__skin-chip">${escapeHtml(product.skinLabel || 'Mọi loại da')}</span>
+                        <span class="apple-card__skin-chip">${escapeHtml(skinLabel(product.skinLabel))}</span>
                         <span class="apple-card__price-top">${escapeHtml(product.priceFormatted || formatMoney(price))}</span>
                     </div>
                     <p class="apple-card__sensory">${escapeHtml(product.sensory || '')}</p>
@@ -107,11 +123,13 @@
     };
 
     const renderCards = (products) => {
+        window.KleerMotion?.release(grid);
         if (!products.length) {
             grid.innerHTML = '<div class="catalog-empty">Không tìm thấy sản phẩm phù hợp với bộ lọc.</div>';
             return;
         }
         grid.innerHTML = products.map(cardHtml).join('');
+        window.KleerMotion?.refresh(grid);
     };
 
     const matches = (product) => {
@@ -137,6 +155,7 @@
         pills.forEach((pill) => {
             const value = pill.getAttribute('data-skin-filter') || 'all';
             pill.classList.toggle('active', value === (state.skin || 'all'));
+            pill.setAttribute('aria-pressed', String(value === (state.skin || 'all')));
         });
     };
 
@@ -164,6 +183,17 @@
     };
 
     const fetchRemote = async () => {
+        const version = ++requestVersion;
+        activeRequest?.abort();
+        activeRequest = new AbortController();
+        const cacheKey = JSON.stringify([state.skin, state.step, state.concern, state.q]);
+        grid.querySelector('.catalog-filter-error')?.remove();
+        if (responseCache.has(cacheKey)) {
+            renderCards(responseCache.get(cacheKey));
+            grid.setAttribute('aria-busy', 'false');
+            return;
+        }
+        grid.setAttribute('aria-busy', 'true');
         const body = new FormData();
         body.append('action', 'kleer_filter_products');
         if (cfg.nonce) {
@@ -188,11 +218,21 @@
                 method: 'POST',
                 credentials: 'same-origin',
                 body,
+                signal: activeRequest.signal,
             });
             const json = await response.json().catch(() => null);
-            renderCards(json && json.data && Array.isArray(json.data.products) ? json.data.products : []);
+            if (version !== requestVersion) return;
+            if (!response.ok || !json?.success || !Array.isArray(json.data?.products)) {
+                throw new Error('Không tải được sản phẩm. Vui lòng thử lại.');
+            }
+            if (responseCache.size >= 12) responseCache.delete(responseCache.keys().next().value);
+            responseCache.set(cacheKey, json.data.products);
+            renderCards(json.data.products);
         } catch (error) {
-            console.error('[KLEER] catalog filter failed:', error);
+            if (error.name === 'AbortError' || version !== requestVersion) return;
+            grid.insertAdjacentHTML('afterbegin', '<p class="catalog-filter-error" role="status">Không tải được sản phẩm. Vui lòng thử lại bộ lọc.</p>');
+        } finally {
+            if (version === requestVersion) grid.setAttribute('aria-busy', 'false');
         }
     };
 

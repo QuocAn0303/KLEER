@@ -45,6 +45,8 @@ docker-compose.override.yml
 *.test.js
 *.spec.js
 coverage/
+tmp/
+.freebuff/
 
 # === Docs (not needed in build context) ===
 README.md

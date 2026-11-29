@@ -5,8 +5,12 @@
  * Chay: php _prof.php <ini|disk|shortinit|full>
  */
 
+if (PHP_SAPI !== 'cli') {
+    http_response_code(404);
+    exit;
+}
 $mode = isset( $argv[1] ) ? $argv[1] : 'full';
-$root = __DIR__;
+$root = dirname(__DIR__);
 
 // ---------------------------------------------------------------- ini
 if ( 'ini' === $mode ) {
