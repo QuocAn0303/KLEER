@@ -40,6 +40,30 @@ add_action('init', static function (): void {
     add_rewrite_rule('^product/?$', 'index.php?post_type=product', 'top');
 }, 10);
 
+// Independent migration so existing installations also receive the shipping page.
+// Preserve any page the team already authored, including unpublished drafts.
+add_action('init', static function (): void {
+    if (get_option('kleer_shipping_page_ready_v1') === 'yes') {
+        return;
+    }
+    $page = get_page_by_path('chinh-sach-giao-hang', OBJECT, 'page');
+    if (!$page) {
+        $id = wp_insert_post([
+            'post_title' => 'Chính sách giao hàng',
+            'post_name' => 'chinh-sach-giao-hang',
+            'post_status' => 'publish',
+            'post_type' => 'page',
+            'comment_status' => 'closed',
+            'ping_status' => 'closed',
+        ], true);
+        if (is_wp_error($id) || !$id) {
+            return;
+        }
+        flush_rewrite_rules(false);
+    }
+    update_option('kleer_shipping_page_ready_v1', 'yes');
+}, 31);
+
 add_filter('template_include', static function (string $template): string {
     foreach (['quiz', 'about', 'contact'] as $slug) {
         if (is_page($slug)) {
@@ -51,6 +75,9 @@ add_filter('template_include', static function (string $template): string {
 
 add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style('kleer-subpages', get_template_directory_uri() . '/assets/css/subpages.css', ['kleer-global'], (string) filemtime(__DIR__ . '/../assets/css/subpages.css'));
+    if (is_page('chinh-sach-giao-hang')) {
+        wp_enqueue_style('kleer-shipping-policy', get_template_directory_uri() . '/assets/css/shipping-policy.css', ['kleer-storefront'], (string) filemtime(__DIR__ . '/../assets/css/shipping-policy.css'));
+    }
     if (is_page('quiz')) {
         wp_enqueue_style('kleer-homepage-style', get_template_directory_uri() . '/assets/css/home.css', ['kleer-global'], KLEER_THEME_VERSION);
     }
