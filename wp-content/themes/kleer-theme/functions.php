@@ -90,7 +90,7 @@ function enqueue_assets(): void
         'kleer-global',
         get_template_directory_uri() . '/assets/css/global.css',
         ['kleer-fonts'],
-        KLEER_THEME_VERSION
+        (string) filemtime(__DIR__ . '/assets/css/global.css')
     );
 
     // 3. CSS trang chủ (và trang Quiz dùng chung khung Chẩn đoán da)
@@ -207,14 +207,14 @@ function enqueue_assets(): void
             'kleer-cart-checkout',
             get_template_directory_uri() . '/assets/css/cart-checkout.css',
             ['kleer-global'],
-            KLEER_THEME_VERSION
+            (string) filemtime(__DIR__ . '/assets/css/cart-checkout.css')
         );
 
         wp_enqueue_script(
             'kleer-checkout-ux',
             get_template_directory_uri() . '/assets/js/checkout-ux.js',
             ['jquery'],
-            KLEER_THEME_VERSION,
+            (string) filemtime(__DIR__ . '/assets/js/checkout-ux.js'),
             true
         );
     }

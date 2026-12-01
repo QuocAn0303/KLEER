@@ -283,16 +283,16 @@
 
             TRACKED_FIELDS.forEach(function (fieldId) {
                 const input = document.getElementById(fieldId);
-                if (input && input.value.trim() !== '') {
+                if (input) {
                     current[fieldId] = input.value.trim();
-                    hasAnyValue = true;
+                    hasAnyValue = hasAnyValue || current[fieldId] !== '';
                 }
             });
 
             const provSelect = document.getElementById('kleer-select-province');
             const wardSelect = document.getElementById('kleer-select-ward');
-            if (provSelect && provSelect.value) current._province = provSelect.value;
-            if (wardSelect && wardSelect.value) current._ward = wardSelect.value;
+            if (provSelect) current._province = provSelect.value;
+            if (wardSelect) current._ward = wardSelect.value;
 
             if (hasAnyValue) {
                 window.localStorage.setItem(STORAGE_KEY, JSON.stringify(current));
@@ -336,6 +336,9 @@
                         apiProvinceMap[item.name] = item.code;
                     }
                 });
+                if (provSelect.value) {
+                    populateWards(provSelect.value, wardSelect.value || document.getElementById('billing_city')?.value || '');
+                }
             })
             .catch(function () {
                 // Sử dụng dữ liệu tích hợp sẵn khi offline
@@ -346,9 +349,14 @@
 
             if (!Array.isArray(wardsList) || wardsList.length === 0) {
                 wardSelect.disabled = true;
+                syncToCheckoutFields();
                 return;
             }
 
+            // Keep a previously selected ward while the full API list loads.
+            if (selectedWard && !wardsList.includes(selectedWard)) {
+                wardsList = wardsList.concat(selectedWard);
+            }
             wardsList.forEach(function (wardName) {
                 const opt = document.createElement('option');
                 opt.value = wardName;
@@ -359,6 +367,7 @@
                 wardSelect.appendChild(opt);
             });
             wardSelect.disabled = false;
+            syncToCheckoutFields();
         }
 
         function populateWards(provinceName, selectedWard) {
@@ -398,23 +407,24 @@
             }
         }
 
-        function syncToCheckoutFields() {
+        function syncToCheckoutFields(notifyCheckout = true) {
             const prov = provSelect.value;
             const ward = wardSelect.value;
-
-            if (prov) {
-                stateInput.value = prov;
-                stateInput.dispatchEvent(new Event('change', { bubbles: true }));
-            }
-
-            if (ward) {
-                cityInput.value = ward;
-                cityInput.dispatchEvent(new Event('change', { bubbles: true }));
-            }
+            // WooCommerce can replace address inputs after updating checkout.
+            // Resolve live elements instead of writing to detached references.
+            const liveState = document.getElementById('billing_state');
+            const liveCity = document.getElementById('billing_city');
+            [[liveState, prov], [liveCity, ward]].forEach(function ([input, value]) {
+                if (!input || input.value === value) return;
+                input.value = value;
+                input.dispatchEvent(new Event('input', { bubbles: true }));
+                input.dispatchEvent(new Event('change', { bubbles: true }));
+                if (window.jQuery) window.jQuery(input).trigger('validate');
+            });
 
             saveProfileToStorage();
 
-            if (window.jQuery) {
+            if (notifyCheckout && window.jQuery) {
                 window.jQuery(document.body).trigger('update_checkout');
             }
         }
@@ -439,6 +449,11 @@
         } else if (stateInput.value && VN_LOCATIONS_2025[stateInput.value.trim()]) {
             provSelect.value = stateInput.value.trim();
             populateWards(stateInput.value.trim(), cityInput.value.trim());
+        }
+        if (window.jQuery) {
+            window.jQuery(document.body).on('updated_checkout.kleerAddress', function () {
+                if (provSelect.value && wardSelect.value) syncToCheckoutFields(false);
+            });
         }
     }
 

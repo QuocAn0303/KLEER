@@ -1,4 +1,16 @@
 services:
+  # Run scheduled deliveries even when nobody visits the local storefront.
+  cron:
+    extends:
+      service: php
+    image: ${COMPOSE_PROJECT_NAME:-kleer}-php
+    container_name: kleer-cron
+    init: true
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while true; do php /var/www/html/wp-cron.php; sleep 5; done"]
+    healthcheck:
+      disable: true
+
   # ============================================
   # Nginx - Reverse Proxy
   # ============================================
