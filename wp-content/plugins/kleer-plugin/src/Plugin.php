@@ -8,6 +8,7 @@ use Kleer\Endpoints\HealthEndpoints;
 use Kleer\Endpoints\SkinQuizEndpoints;
 use Kleer\Services\CartComboService;
 use Kleer\Services\CatalogFilterService;
+use Kleer\Services\OrderWebhookService;
 use Kleer\Support\Cache\CacheInvalidation;
 use Kleer\Support\Cache\KleerCache;
 use Kleer\Support\Cache\WooCommerceCompatibility;
@@ -35,6 +36,8 @@ final class Plugin
     private ?TaxonomyRegistry $taxonomyRegistry = null;
 
     private ?CartComboService $cartComboService = null;
+
+    private ?OrderWebhookService $orderWebhookService = null;
 
 
     /**
@@ -157,6 +160,9 @@ final class Plugin
         (new \Kleer\Services\ContactService())->register();
         (new \Kleer\Services\InstantRefundService())->register();
 
+        $this->orderWebhookService = new OrderWebhookService();
+        $this->orderWebhookService->register();
+
         (new HealthEndpoints())->register();
         (new SkinQuizEndpoints())->register();
     }
@@ -187,5 +193,10 @@ final class Plugin
     public function cartComboService(): ?CartComboService
     {
         return $this->cartComboService;
+    }
+
+    public function orderWebhookService(): ?OrderWebhookService
+    {
+        return $this->orderWebhookService;
     }
 }
