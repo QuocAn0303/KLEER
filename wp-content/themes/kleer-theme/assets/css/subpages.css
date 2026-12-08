@@ -17,7 +17,12 @@
 .apple-card__img{max-width:78%;max-height:165px;width:auto;height:auto;object-fit:contain;border-radius:14px;filter:drop-shadow(0 12px 22px #0f1c122e);transition:transform .5s ease}
 .apple-card__stage a:hover .apple-card__img{transform:scale(1.04)}.apple-card__circle-btn{position:absolute;right:16px;bottom:16px;width:36px;height:36px;border:0;border-radius:50%;background:white;color:#1d2a20;font-size:24px;display:grid;place-items:center;cursor:pointer}
 .apple-card__inci-pill{position:absolute;bottom:18px;left:16px;max-width:calc(100% - 76px);font-size:11px;padding:6px 10px;background:#ffffffd9;border-radius:20px}
-.catalog-pagination{display:flex;gap:14px;padding:20px 0}.catalog-pagination .page-numbers{padding:8px 14px;border-radius:12px;background:#e5eee6}.catalog-pagination .current{background:#2c5c34;color:#fff}
+.catalog-pagination{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;padding:20px 0}
+/* Override the shared dark pagination palette on the light catalog page. */
+.catalog-pagination .page-numbers{padding:8px 14px;border-radius:12px;background:#e5eee6!important;border-color:#b8d0bb!important;color:#2c5c34!important}
+.catalog-pagination .page-numbers.current{background:#2c5c34!important;border-color:#2c5c34!important;color:#fff!important}
+.catalog-pagination a.page-numbers:hover{background:#d2e3d3!important;color:#1d2a20!important}
+.catalog-pagination a.page-numbers:focus-visible{outline:2px solid #2c5c34;outline-offset:3px}
 .about-grid,.contact-grid,.pdp-card,.pdp-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin:28px 0}
 .subpage-panel{padding:30px;border-radius:28px;background:white;border:1px solid #e5e9e4;line-height:1.8}.subpage-panel h2{font-size:22px;line-height:1.4;margin-bottom:16px}.forest-panel{background:#2c5c34;color:white}.forest-panel h2{color:white;font-size:36px}.service-stack{display:grid;gap:16px}.service-stack .subpage-panel{padding:22px}
 .subpage-actions,.pdp-actions{display:flex;gap:16px;flex-wrap:wrap;margin-top:24px}.kleer-subpage .btn{background:#2c5c34;color:white;border:0;border-radius:28px;padding:14px 22px;text-decoration:none;display:inline-block;font:inherit;cursor:pointer}

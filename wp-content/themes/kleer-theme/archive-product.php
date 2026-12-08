@@ -20,8 +20,9 @@ if (function_exists('wc_get_product_visibility_term_ids')) {
 $sort = isset($_GET['sort']) && is_string($_GET['sort']) ? sanitize_key($_GET['sort']) : 'popularity';
 $ordering = ['popularity' => ['meta_key' => 'total_sales', 'orderby' => 'meta_value_num', 'order' => 'DESC'], 'price' => ['meta_key' => '_price', 'orderby' => 'meta_value_num', 'order' => 'ASC'], 'price-desc' => ['meta_key' => '_price', 'orderby' => 'meta_value_num', 'order' => 'DESC'], 'date' => ['orderby' => 'date', 'order' => 'DESC']];
 $search = isset($_GET['q']) && is_string($_GET['q']) ? sanitize_text_field(wp_unslash($_GET['q'])) : '';
-$page = max(1, isset($_GET['pg']) ? absint($_GET['pg']) : (int) get_query_var('paged'));
-$query = new WP_Query(array_merge(['post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 12, 'paged' => $page, 'tax_query' => $tax_query, 's' => $search], $ordering[$sort] ?? $ordering['popularity']));
+// WordPress updates its global $page while setting up each product.
+$catalog_page = max(1, isset($_GET['pg']) ? absint($_GET['pg']) : (int) get_query_var('paged'));
+$query = new WP_Query(array_merge(['post_type' => 'product', 'post_status' => 'publish', 'posts_per_page' => 12, 'paged' => $catalog_page, 'tax_query' => $tax_query, 's' => $search], $ordering[$sort] ?? $ordering['popularity']));
 ?>
 <main class="container kleer-subpage">
 <h1 class="apple-two-tone-heading">Cửa hàng KLEER. <span>Khám phá trọn bộ công thức chăm sóc da theo từng bước sinh học.</span></h1>
@@ -48,6 +49,6 @@ $query = new WP_Query(array_merge(['post_type' => 'product', 'post_status' => 'p
 <?php while ($query->have_posts()): $query->the_post(); $product = wc_get_product(get_the_ID()); if ($product) { \KleerTheme\product_card($product); } endwhile; wp_reset_postdata(); ?>
 </div>
 <?php if (!$query->found_posts): ?><p>Chưa có sản phẩm phù hợp. Hãy thử thay đổi bộ lọc.</p><?php endif; ?>
-<nav class="catalog-pagination" aria-label="Phân trang sản phẩm"><?php echo wp_kses_post(paginate_links(['base' => add_query_arg('pg', '%#%', remove_query_arg('pg')), 'format' => '', 'current' => $page, 'total' => $query->max_num_pages, 'prev_text' => '←', 'next_text' => '→'])); ?></nav>
+<nav class="catalog-pagination" aria-label="Phân trang sản phẩm"><?php echo wp_kses_post(paginate_links(['base' => add_query_arg('pg', '%#%', remove_query_arg('pg')), 'format' => '', 'current' => $catalog_page, 'total' => $query->max_num_pages, 'prev_text' => '←', 'next_text' => '→'])); ?></nav>
 </main>
 <?php get_footer(); ?>

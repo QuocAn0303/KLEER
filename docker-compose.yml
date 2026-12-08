@@ -1,4 +1,16 @@
 services:
+  # Run scheduled deliveries even when nobody visits the local storefront.
+  cron:
+    extends:
+      service: php
+    image: ${COMPOSE_PROJECT_NAME:-kleer}-php
+    container_name: kleer-cron
+    init: true
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["while true; do php /var/www/html/wp-cron.php; sleep 5; done"]
+    healthcheck:
+      disable: true
+
   # ============================================
   # Nginx - Reverse Proxy
   # ============================================
@@ -56,6 +68,9 @@ services:
       KLEER_CORS_ALLOWED_HEADERS: "${KLEER_CORS_ALLOWED_HEADERS:-Authorization,Content-Type,X-Requested-With,X-WP-Nonce,X-KLEER-Session}"
       KLEER_CORS_ALLOW_CREDENTIALS: "${KLEER_CORS_ALLOW_CREDENTIALS:-false}"
       KLEER_CORS_MAX_AGE: "${KLEER_CORS_MAX_AGE:-86400}"
+      KLEER_ADUU_API_URL: "${KLEER_ADUU_API_URL:-http://host.docker.internal:5173}"
+      KLEER_ADUU_TENANT_KEY: "${KLEER_ADUU_TENANT_KEY:-}"
+      KLEER_ADUU_TIMEOUT: "${KLEER_ADUU_TIMEOUT:-4}"
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_DEBUG', ${WORDPRESS_DEBUG:-false});
         define('WP_DEBUG_LOG', true);
@@ -87,7 +102,7 @@ services:
     container_name: kleer-mariadb
     restart: unless-stopped
     ports:
-      - "3307:3306"
+      - "3306:3306"
     environment:
       MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD}"
       MYSQL_DATABASE: "${MYSQL_DATABASE:-kleer_db}"

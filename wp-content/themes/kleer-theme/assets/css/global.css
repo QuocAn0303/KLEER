@@ -415,6 +415,13 @@ button { cursor: pointer; }
   pointer-events: auto;
 }
 
+/* The active cart owns focus and its checkout button must stay unobstructed. */
+body:has(.cart-drawer.is-open) #kc-launch,
+body:has(.cart-drawer.is-open) #kc-panel {
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
 .cart-drawer__backdrop {
   position: absolute;
   inset: 0;

@@ -566,6 +566,28 @@
     margin-top: 8px;
 }
 
+/* Keep each pair on a shared row even when email suggestions add height. */
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 18px 24px;
+}
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper > .form-row {
+    float: none;
+    clear: none;
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 !important;
+}
+.woocommerce-checkout .woocommerce-billing-fields__field-wrapper > .form-row-wide {
+    grid-column: 1 / -1;
+}
+@media (max-width: 600px) {
+    .woocommerce-checkout .woocommerce-billing-fields__field-wrapper {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
 /* Responsive trên Tablet & Mobile */
 @media (max-width: 960px) {
     .woocommerce-checkout form.checkout.woocommerce-checkout {
