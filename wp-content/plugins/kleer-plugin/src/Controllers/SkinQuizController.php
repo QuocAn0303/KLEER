@@ -6,6 +6,7 @@ namespace Kleer\Controllers;
 
 use Kleer\Controllers\Concerns\ValidatesJsonPayload;
 use Kleer\Repositories\WooCommerceProductRepository;
+use Kleer\Services\LeadWebhookService;
 use Kleer\Services\QuizEngineService;
 use Kleer\Exceptions\RoutineUnavailableException;
 use Kleer\Support\Validation\JsonSchema;
@@ -30,11 +31,15 @@ class SkinQuizController
     use ValidatesJsonPayload;
 
     private QuizEngineService $quizEngineService;
+    private LeadWebhookService $leadWebhookService;
 
-    public function __construct(?QuizEngineService $quizEngineService = null)
-    {
+    public function __construct(
+        ?QuizEngineService $quizEngineService = null,
+        ?LeadWebhookService $leadWebhookService = null
+    ) {
         $this->quizEngineService = $quizEngineService
             ?? new QuizEngineService(new WooCommerceProductRepository());
+        $this->leadWebhookService = $leadWebhookService ?? new LeadWebhookService();
     }
 
     /**
@@ -92,6 +97,13 @@ class SkinQuizController
             $result = $this->presentRecommendedProducts($result);
             if (JsonSchema::validate($result, JsonSchema::fromFile('quiz-submission-response.schema.json'))->isInvalid()) {
                 throw new \RuntimeException('Invalid routine response contract.');
+            }
+            if (!empty($validatedPayload['lead']) && is_array($validatedPayload['lead'])) {
+                $this->leadWebhookService->sendSkinQuizLead(
+                    $validatedPayload['lead'],
+                    $result,
+                    (string) ($validatedPayload['session_id'] ?? '')
+                );
             }
             return new WP_REST_Response($result, 200);
         } catch (\InvalidArgumentException $e) {

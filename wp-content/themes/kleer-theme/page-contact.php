@@ -10,7 +10,8 @@ if (isset($notices[$notice])): ?><p class="contact-notice" role="status"><?php e
 <form class="contact-form" action="<?php echo esc_url(admin_url('admin-post.php')); ?>" method="post">
 <input type="hidden" name="action" value="kleer_contact"><?php wp_nonce_field('kleer_contact'); ?>
 <label>Họ tên<input name="name" required maxlength="120" autocomplete="name"></label>
-<label>Email / Số điện thoại<input name="reply" required maxlength="150" autocomplete="email"></label>
+<label>Số điện thoại<input name="phone" type="tel" required minlength="8" maxlength="20" autocomplete="tel" placeholder="0901 234 567"></label>
+<label>Email (tùy chọn)<input name="email" type="email" maxlength="150" autocomplete="email" placeholder="email@example.com"></label>
 <label>Loại da hiện tại<select name="skin"><option>Chưa xác định</option><?php $terms = get_terms(['taxonomy' => 'pa_skin_type', 'hide_empty' => false]); if (!is_wp_error($terms)): foreach ($terms as $term): ?><option><?php echo esc_html($term->name); ?></option><?php endforeach; endif; ?></select></label>
 <label>Nội dung cần tư vấn<textarea name="message" required maxlength="5000"></textarea></label>
 <button class="btn" type="submit">Gửi yêu cầu tư vấn</button></form></section>

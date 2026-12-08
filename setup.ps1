@@ -1,4 +1,4 @@
-# ============================================
+﻿# ============================================
 # KLEER - Windows Setup Script (setup.ps1)
 # Chạy với: powershell -ExecutionPolicy Bypass -File setup.ps1
 # ============================================
@@ -131,7 +131,7 @@ Write-Host "========================================" -ForegroundColor Green
 Write-Host ""
 Write-Host "  WordPress:  http://localhost:$NGINX_PORT" -ForegroundColor White
 Write-Host "  phpMyAdmin: http://localhost:$PHPMYADMIN_PORT" -ForegroundColor White
-Write-Host "  MariaDB:    localhost:3307 (user: kleer_user, db: kleer_db)" -ForegroundColor White
+Write-Host "  MariaDB:    localhost:3306 (user: kleer_user, db: kleer_db)" -ForegroundColor White
 Write-Host ""
 Write-Host "  Next steps:" -ForegroundColor Yellow
 Write-Host "  1. Open http://localhost:$NGINX_PORT in your browser" -ForegroundColor Yellow
