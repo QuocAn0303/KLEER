@@ -40,10 +40,47 @@ add_action('init', static function (): void {
     add_rewrite_rule('^product/?$', 'index.php?post_type=product', 'top');
 }, 10);
 
+// Independent migration so existing installations also receive legal & policy pages (no 404 footer links).
+add_action('init', static function (): void {
+    if (get_option('kleer_legal_pages_ready_v1') === 'yes') {
+        return;
+    }
+    $legalPages = [
+        'chinh-sach-giao-hang' => 'Chính sách giao hàng',
+        'chinh-sach-bao-mat' => 'Tiêu chuẩn riêng tư & Chính sách bảo mật',
+        'dieu-khoan' => 'Điều khoản sử dụng công thức',
+    ];
+    $createdAny = false;
+    foreach ($legalPages as $slug => $title) {
+        $page = get_page_by_path($slug, OBJECT, 'page');
+        if (!$page) {
+            $id = wp_insert_post([
+                'post_title' => $title,
+                'post_name' => $slug,
+                'post_status' => 'publish',
+                'post_type' => 'page',
+                'comment_status' => 'closed',
+                'ping_status' => 'closed',
+            ], true);
+            if (is_wp_error($id) || !$id) {
+                return;
+            }
+            $createdAny = true;
+        }
+    }
+    if ($createdAny) {
+        flush_rewrite_rules(false);
+    }
+    update_option('kleer_legal_pages_ready_v1', 'yes');
+}, 31);
+
 add_filter('template_include', static function (string $template): string {
-    foreach (['quiz', 'about', 'contact'] as $slug) {
+    foreach (['quiz', 'about', 'contact', 'chinh-sach-giao-hang', 'chinh-sach-bao-mat', 'dieu-khoan'] as $slug) {
         if (is_page($slug)) {
-            return get_template_directory() . '/page-' . $slug . '.php';
+            $candidate = get_template_directory() . '/page-' . $slug . '.php';
+            if (file_exists($candidate)) {
+                return $candidate;
+            }
         }
     }
     return $template;
@@ -51,6 +88,9 @@ add_filter('template_include', static function (string $template): string {
 
 add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style('kleer-subpages', get_template_directory_uri() . '/assets/css/subpages.css', ['kleer-global'], (string) filemtime(__DIR__ . '/../assets/css/subpages.css'));
+    if (is_page(['chinh-sach-giao-hang', 'chinh-sach-bao-mat', 'dieu-khoan'])) {
+        wp_enqueue_style('kleer-shipping-policy', get_template_directory_uri() . '/assets/css/shipping-policy.css', ['kleer-global'], (string) filemtime(__DIR__ . '/../assets/css/shipping-policy.css'));
+    }
     if (is_page('quiz')) {
         wp_enqueue_style('kleer-homepage-style', get_template_directory_uri() . '/assets/css/home.css', ['kleer-global'], KLEER_THEME_VERSION);
     }

@@ -123,6 +123,16 @@ function kleer_default_checkout_country(): string
     return 'VN';
 }
 
+// Không tự điền mã bang nước ngoài (VD: CA) vào ô Tỉnh / Thành phố
+add_filter('default_checkout_billing_state', static fn (): string => '');
+add_filter('default_checkout_shipping_state', static fn (): string => '');
+
+// Hiển thị đầy đủ Phường/Xã + Tỉnh/Thành phố cho định dạng địa chỉ Việt Nam trên Order Received, Email & Admin HPOS
+add_filter('woocommerce_localisation_address_formats', static function (array $formats): array {
+    $formats['VN'] = "{name}\n{company}\n{address_1}\n{city}, {state}\n{country}";
+    return $formats;
+});
+
 add_filter('woocommerce_cart_needs_shipping_address', '__return_false');
 
 /**
