@@ -31,6 +31,24 @@ if (!defined('ABSPATH')) {
 
                 <div class="quiz-result" id="quiz-result" hidden></div>
 
+                <div class="quiz-lead-capture" id="quiz-lead-capture" hidden>
+                    <p class="quiz-lead-capture__title">Nhận phác đồ &amp; tư vấn riêng từ chuyên gia KLEER (tùy chọn)</p>
+                    <div class="quiz-lead-capture__grid">
+                        <label class="quiz-lead-capture__field">
+                            <span>Họ tên</span>
+                            <input type="text" id="quiz-lead-name" maxlength="120" autocomplete="name" placeholder="Nguyễn Văn A">
+                        </label>
+                        <label class="quiz-lead-capture__field">
+                            <span>Số điện thoại</span>
+                            <input type="tel" id="quiz-lead-phone" maxlength="20" autocomplete="tel" placeholder="0901 234 567">
+                        </label>
+                        <label class="quiz-lead-capture__field">
+                            <span>Email (tùy chọn)</span>
+                            <input type="email" id="quiz-lead-email" maxlength="150" autocomplete="email" placeholder="email@example.com">
+                        </label>
+                    </div>
+                </div>
+
                 <label class="quiz-consent" for="quiz-policy-consent">
                     <input type="checkbox" id="quiz-policy-consent" name="policy_accepted">
                     <span>Tôi đồng ý với Chính sách bảo mật của KLEER để nhận phác đồ da cá nhân hóa. KLEER không chia sẻ dữ liệu làn da của bạn cho bên thứ ba.</span>

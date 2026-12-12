@@ -59,6 +59,7 @@ test -f /runtime/wp-content/plugins/woocommerce/woocommerce.php
 chown -R www-data:www-data /runtime
 echo 'Runtime volumes initialized.'
 '@
+        $seedScript = $seedScript -replace "`r`n", "`n"
         try {
             Invoke-Docker -DockerArgs (@('create', '--name', $seedName, '--network', 'none') + $volumeArgs + @('--entrypoint', 'sh', $runtimeInfo.Config.Image, '-c', $seedScript)) | Out-Null
             Invoke-Docker -DockerArgs @('cp', $seedArchive, "${seedName}:/tmp/runtime-seed.tar.gz")

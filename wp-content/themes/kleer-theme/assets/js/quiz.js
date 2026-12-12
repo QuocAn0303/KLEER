@@ -143,6 +143,10 @@
             this.stepCount = document.getElementById('quiz-step-count');
             this.noteEl = document.getElementById('quiz-note');
             this.consent = document.getElementById('quiz-policy-consent');
+            this.leadBox = document.getElementById('quiz-lead-capture');
+            this.leadNameInput = document.getElementById('quiz-lead-name');
+            this.leadPhoneInput = document.getElementById('quiz-lead-phone');
+            this.leadEmailInput = document.getElementById('quiz-lead-email');
             this.leaves = document.getElementById('quiz-leaves');
 
             this.index = 0;
@@ -313,22 +317,74 @@
 
         finish() {
             this.isTransitioning = false;
-            this.updateProgress();
-
-            const submitButton = document.createElement('button');
-            submitButton.type = 'button';
-            submitButton.id = 'quiz-submit-btn';
-            submitButton.className = 'quiz-submit-btn';
-            submitButton.textContent = 'XEM KẾT QUẢ PHÁC ĐỒ';
-            submitButton.addEventListener('click', () => this.submit());
-            this.stage.appendChild(submitButton);
-
-            if (this.consent && this.consent.checked) {
-                this.submit();
-                return;
+            if (this.progressFill) {
+                this.progressFill.style.width = '100%';
+            }
+            if (this.progressTrack) {
+                this.progressTrack.setAttribute('aria-valuenow', '100');
             }
 
-            this.setNote('Vui lòng đồng ý với Chính sách bảo mật để nhận phác đồ da cá nhân hóa.');
+            if (this.leadBox) {
+                this.leadBox.hidden = false;
+            }
+
+            let submitButton = document.getElementById('quiz-submit-btn');
+            if (!submitButton) {
+                submitButton = document.createElement('button');
+                submitButton.type = 'button';
+                submitButton.id = 'quiz-submit-btn';
+                submitButton.className = 'quiz-submit-btn';
+                submitButton.textContent = 'XEM KẾT QUẢ PHÁC ĐỒ';
+                submitButton.addEventListener('click', () => this.submit());
+                this.stage.appendChild(submitButton);
+            }
+
+            if (this.consent && !this.consent.checked) {
+                this.setNote('Vui lòng đồng ý với Chính sách bảo mật để nhận phác đồ da cá nhân hóa.');
+            } else {
+                this.setNote('Bạn có thể nhập thông tin nhận tư vấn (tùy chọn) và nhấn Xem kết quả phác đồ.');
+            }
+        }
+
+        collectLeadPayload() {
+            const fullName = this.leadNameInput ? this.leadNameInput.value.trim() : '';
+            const rawPhone = this.leadPhoneInput ? this.leadPhoneInput.value.trim() : '';
+            const email = this.leadEmailInput ? this.leadEmailInput.value.trim() : '';
+
+            if (!fullName && !rawPhone && !email) {
+                return { provided: false, lead: null };
+            }
+
+            if (!fullName) {
+                return {
+                    provided: true,
+                    error: 'Vui lòng nhập Họ tên hoặc để trống cả 3 ô thông tin tư vấn.',
+                    focusEl: this.leadNameInput,
+                };
+            }
+
+            const normalizedPhone = rawPhone.replace(/[\s.\-()]+/g, '');
+            if (!/^\+?[0-9]{8,15}$/.test(normalizedPhone)) {
+                return {
+                    provided: true,
+                    error: 'Số điện thoại cần có 8–15 chữ số (hoặc để trống thông tin tư vấn).',
+                    focusEl: this.leadPhoneInput,
+                };
+            }
+
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                return {
+                    provided: true,
+                    error: 'Địa chỉ email chưa đúng định dạng.',
+                    focusEl: this.leadEmailInput,
+                };
+            }
+
+            const lead = { full_name: fullName, phone: normalizedPhone };
+            if (email) {
+                lead.email = email;
+            }
+            return { provided: true, lead };
         }
 
         async submit() {
@@ -339,6 +395,15 @@
             if (this.consent && !this.consent.checked) {
                 this.setNote('Vui lòng đồng ý với Chính sách bảo mật để nhận phác đồ da cá nhân hóa.');
                 this.consent.focus();
+                return;
+            }
+
+            const leadResult = this.collectLeadPayload();
+            if (leadResult.error) {
+                this.setNote(leadResult.error);
+                if (leadResult.focusEl) {
+                    leadResult.focusEl.focus();
+                }
                 return;
             }
 
@@ -362,6 +427,9 @@
                     answer: this.answers[question.id],
                 })),
             };
+            if (leadResult.lead) {
+                payload.lead = leadResult.lead;
+            }
 
             try {
                 const response = await fetch(this.endpoint, {
@@ -409,6 +477,9 @@
             }
 
             this.stage.hidden = true;
+            if (this.leadBox) {
+                this.leadBox.hidden = true;
+            }
             this.result.hidden = false;
             this.setNote('');
 

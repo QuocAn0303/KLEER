@@ -110,6 +110,30 @@
           "description": "Duong dan trang gui den Quiz. Tuy chon."
         }
       }
+    },
+    "lead": {
+      "type": "object",
+      "description": "Thong tin khach hang tuy chon de dong bo Lead sang Aduu CRM.",
+      "additionalProperties": false,
+      "required": [
+        "full_name",
+        "phone"
+      ],
+      "properties": {
+        "full_name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "phone": {
+          "type": "string",
+          "pattern": "^[0-9+ ().\\-]{8,20}$"
+        },
+        "email": {
+          "type": "string",
+          "maxLength": 150
+        }
+      }
     }
   }
 }
