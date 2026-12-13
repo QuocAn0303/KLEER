@@ -60,11 +60,11 @@ if [[ ! -f "${PROD_ENV}" ]]; then
     log "QUAN TRONG: doi password + WordPress Salt truoc khi len production."
     cp .env.example "${PROD_ENV}"
 
-    SECRET_PASSWORD="$(openssl rand -base64 24)"
-    salt_url="https://api.wordpress.org/secret-key/1.1/salt/"
+    SECRET_PASSWORD="$(openssl rand -hex 24)"
 
     sed -i "s|^MYSQL_ROOT_PASSWORD=.*|MYSQL_ROOT_PASSWORD=${SECRET_PASSWORD}|" "${PROD_ENV}"
     sed -i "s|^MYSQL_PASSWORD=.*|MYSQL_PASSWORD=${SECRET_PASSWORD}|" "${PROD_ENV}"
+    sed -i "s|^WORDPRESS_DB_PASSWORD=.*|WORDPRESS_DB_PASSWORD=${SECRET_PASSWORD}|" "${PROD_ENV}"
     sed -i "s|^MYSQL_USER=.*|MYSQL_USER=kleer_user|" "${PROD_ENV}"
     sed -i "s|^WP_SITEURL=.*|WP_SITEURL=https://${DOMAIN}|" "${PROD_ENV}"
     sed -i "s|^WP_HOME=.*|WP_HOME=https://${DOMAIN}|" "${PROD_ENV}"
@@ -74,12 +74,11 @@ if [[ ! -f "${PROD_ENV}" ]]; then
     sed -i "s|^KLEER_CORS_ALLOWED_ORIGINS=.*|KLEER_CORS_ALLOWED_ORIGINS=https://${DOMAIN}|" "${PROD_ENV}"
     sed -i "s|^WORDPRESS_DEBUG=.*|WORDPRESS_DEBUG=false|" "${PROD_ENV}"
 
-    # WordPress Salt lay tu api.wordpress.org
-    if command -v curl >/dev/null 2>&1; then
-        curl -fsSL "${salt_url}" >> "${PROD_ENV}"
-    else
-        warn "Khong co curl. Tu lay salt tai ${salt_url} va them vao cuoi ${PROD_ENV}."
-    fi
+    # Sinh 8 WordPress Salts ngau nhien rieng biet thay the truc tiep placeholder
+    for salt_key in AUTH_KEY SECURE_AUTH_KEY LOGGED_IN_KEY NONCE_KEY AUTH_SALT SECURE_AUTH_SALT LOGGED_IN_SALT NONCE_SALT; do
+        salt_val="$(openssl rand -hex 32)"
+        sed -i "s|^${salt_key}=.*|${salt_key}=${salt_val}|" "${PROD_ENV}"
+    done
 
     chmod 600 "${PROD_ENV}"
     log "Da tao ${PROD_ENV}. KIEM TRA LAI NO TRUOC KHI TIEP TUC."
@@ -117,10 +116,10 @@ docker compose --env-file "${PROD_ENV}" -f docker-compose.yml -f docker-compose.
 # ============================================
 # 6. Lay chung thu
 # ============================================
-log "Lay chung thu Let's Encrypt cho ${DOMAIN}..."
+log "Lay chung thu Let's Encrypt cho ${DOMAIN} (standalone tren cong 80 truoc khi khoi dong nginx HTTPS)..."
 
 if docker compose --env-file "${PROD_ENV}" -f docker-compose.yml -f docker-compose.prod.yml \
-     run --rm --entrypoint "certbot certonly --webroot -w /var/www/certbot -d ${DOMAIN} --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring" certbot; then
+     run --rm -p 80:80 --entrypoint "certbot certonly --standalone -d ${DOMAIN} --non-interactive --agree-tos --register-unsafely-without-email --keep-until-expiring" certbot; then
     log "Chung thu san co."
 else
     die "Lay chung thu that bai. Kiem tra: DNS da tro ve may chu chua? Cong 80 da mo chua?"
