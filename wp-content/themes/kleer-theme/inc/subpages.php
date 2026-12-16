@@ -75,7 +75,6 @@ add_action('init', static function (): void {
 }, 31);
 
 add_filter('template_include', static function (string $template): string {
-<<<<<<< HEAD
     foreach (['quiz', 'about', 'contact', 'chinh-sach-giao-hang', 'chinh-sach-bao-mat', 'dieu-khoan', 'doi-tra'] as $slug) {
         if (is_page($slug)) {
             $candidate = get_template_directory() . '/page-' . $slug . '.php';

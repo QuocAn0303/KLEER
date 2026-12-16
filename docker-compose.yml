@@ -71,6 +71,9 @@ services:
       KLEER_ADUU_API_URL: "${KLEER_ADUU_API_URL:-http://host.docker.internal:5173}"
       KLEER_ADUU_TENANT_KEY: "${KLEER_ADUU_TENANT_KEY:-}"
       KLEER_ADUU_TIMEOUT: "${KLEER_ADUU_TIMEOUT:-4}"
+      # Public URL of the site. Drives WP_HOME/WP_SITEURL in wp-config.php so every
+      # generated link uses this host. Change it in .env to move the site elsewhere.
+      KLEER_SITE_URL: "${KLEER_SITE_URL:-http://localhost}"
       WORDPRESS_CONFIG_EXTRA: |
         define('WP_DEBUG', ${WORDPRESS_DEBUG:-false});
         define('WP_DEBUG_LOG', true);
@@ -78,8 +81,8 @@ services:
         define('SCRIPT_DEBUG', false);
         define('FS_METHOD', 'direct');
         define('UPLOADS', 'wp-content/uploads');
-        define('WP_HOME', '${WP_HOME:-http://localhost:80}');
-        define('WP_SITEURL', '${WP_SITEURL:-http://localhost:80}');
+        define('WP_HOME', '${KLEER_SITE_URL:-http://localhost}');
+        define('WP_SITEURL', '${KLEER_SITE_URL:-http://localhost}');
     depends_on:
       mariadb:
         condition: service_healthy
