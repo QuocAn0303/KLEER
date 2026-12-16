@@ -28,7 +28,22 @@ $item = \Kleer\Support\ProductCardPresenter::present($product);
 <?php else: woocommerce_template_single_add_to_cart(); endif; ?>
 <a class="btn" href="<?php echo esc_url(home_url('/quiz/')); ?>">Chẩn đoán độ hợp da</a>
 </section></div>
-<div class="pdp-details"><section class="subpage-panel"><h2>Thành phần & Công dụng chi tiết</h2><?php the_content(); ?></section>
+<div class="pdp-details"><section class="subpage-panel"><h2>Thành phần & Công dụng chi tiết</h2><?php the_content(); ?>
+<?php $inci_list = (string) $product->get_meta('_kleer_inci_list'); $inci_source = (string) $product->get_meta('_kleer_inci_source'); ?>
+<?php if ($inci_list !== ''): ?>
+<h3>Bảng thành phần INCI đầy đủ</h3>
+<table class="shop_table pdp-inci-table"><thead><tr><th scope="col">Danh sách thành phần theo thứ tự công bố</th></tr></thead><tbody><tr><td><?php echo nl2br(esc_html($inci_list)); ?></td></tr></tbody></table>
+<?php if ($inci_source !== ''): ?><p><a href="<?php echo esc_url($inci_source); ?>" target="_blank" rel="noopener noreferrer">Nguồn thành phần sản phẩm</a></p><?php endif; ?>
+<p>Thành phần có thể thay đổi theo phiên bản sản phẩm. Đối chiếu với bao bì trước khi sử dụng.</p>
+<?php else: ?><p>Chưa có danh sách INCI đầy đủ được xác minh cho sản phẩm này. Vui lòng xem trên bao bì.</p><?php endif; ?>
+<?php $active_ingredients = wc_get_product_terms($product->get_id(), 'pa_active_ingredient', ['fields' => 'names']); ?>
+<?php if (!is_wp_error($active_ingredients) && $active_ingredients): ?>
+<h3>Hoạt chất nổi bật</h3>
+<table class="shop_table"><thead><tr><th scope="col">STT</th><th scope="col">Thành phần / Hoạt chất</th></tr></thead><tbody>
+<?php foreach ($active_ingredients as $index => $ingredient): ?><tr><td><?php echo esc_html($index + 1); ?></td><td><?php echo esc_html($ingredient); ?></td></tr><?php endforeach; ?>
+</tbody></table>
+<p>Các hoạt chất được dùng để phân loại sản phẩm, không thay thế bảng INCI đầy đủ.</p>
+<?php endif; ?></section>
 <section class="subpage-panel"><h2>Vị trí trong Routine</h2><p><?php echo esc_html($item['step']); ?></p><ol><li>Làm sạch</li><li>Cân bằng</li><li>Đặc trị</li><li>Dưỡng ẩm · Chống nắng vào ban ngày</li></ol><p>Giỏ hàng tự động giảm 15% khi đủ từ 3 bước Routine khác nhau, kèm cảnh báo tương tác hoạt chất.</p></section></div>
 <h2>Sản phẩm kết hợp cùng Routine</h2><div class="related-routine-grid">
 <?php

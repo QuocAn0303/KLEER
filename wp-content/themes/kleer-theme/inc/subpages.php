@@ -65,7 +65,7 @@ add_action('init', static function (): void {
 }, 31);
 
 add_filter('template_include', static function (string $template): string {
-    foreach (['quiz', 'about', 'contact'] as $slug) {
+    foreach (['quiz', 'about', 'contact', 'doi-tra'] as $slug) {
         if (is_page($slug)) {
             return get_template_directory() . '/page-' . $slug . '.php';
         }
@@ -73,13 +73,23 @@ add_filter('template_include', static function (string $template): string {
     return $template;
 }, 1000);
 
+add_action('init', static function (): void {
+    if (get_option('kleer_returns_page_ready_v1') === 'yes') return;
+    if (!get_page_by_path('doi-tra', OBJECT, 'page')) {
+        $id = wp_insert_post(['post_title' => 'Đổi trả & Store Credit', 'post_name' => 'doi-tra', 'post_status' => 'publish', 'post_type' => 'page', 'comment_status' => 'closed'], true);
+        if (is_wp_error($id) || !$id) return;
+        flush_rewrite_rules(false);
+    }
+    update_option('kleer_returns_page_ready_v1', 'yes');
+}, 32);
+
 add_action('wp_enqueue_scripts', static function (): void {
     wp_enqueue_style('kleer-subpages', get_template_directory_uri() . '/assets/css/subpages.css', ['kleer-global'], (string) filemtime(__DIR__ . '/../assets/css/subpages.css'));
     if (is_page('chinh-sach-giao-hang')) {
         wp_enqueue_style('kleer-shipping-policy', get_template_directory_uri() . '/assets/css/shipping-policy.css', ['kleer-storefront'], (string) filemtime(__DIR__ . '/../assets/css/shipping-policy.css'));
     }
     if (is_page('quiz')) {
-        wp_enqueue_style('kleer-homepage-style', get_template_directory_uri() . '/assets/css/home.css', ['kleer-global'], KLEER_THEME_VERSION);
+        wp_enqueue_style('kleer-homepage-style', get_template_directory_uri() . '/assets/css/home.css', ['kleer-global'], (string) filemtime(__DIR__ . '/../assets/css/home.css'));
     }
     wp_enqueue_script('kleer-subpages', get_template_directory_uri() . '/assets/js/subpages.js', [], (string) filemtime(__DIR__ . '/../assets/js/subpages.js'), true);
 }, 30);

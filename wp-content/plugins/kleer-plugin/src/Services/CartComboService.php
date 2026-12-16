@@ -246,7 +246,7 @@ class CartComboService
 
         return [
             'has_conflict' => true,
-            'message' => __('Lưu ý từ chuyên gia da liễu KLEER: Giỏ hàng của bạn đang có cả BHA/AHA và Retinol thực vật. Bạn vẫn có thể đặt mua bình thường, nhưng hãy dùng cách ngày (chẵn/lẻ) hoặc khác buổi để tránh quá tải màng ẩm nhé.', 'kleer-plugin'),
+            'message' => __('Giỏ hàng có cả AHA/BHA và Retinoid. Kiểm tra hướng dẫn sử dụng của từng sản phẩm trước khi kết hợp trong cùng routine. Bạn có thể điều chỉnh giỏ hàng trước khi thanh toán.', 'kleer-plugin'),
         ];
     }
 
@@ -446,36 +446,7 @@ class CartComboService
             return [];
         }
 
-        $hasAcid = false;
-        $hasRetinoid = false;
-
-        foreach ($cart->get_cart_contents() as $cartItem) {
-            $productId = $cartItem['product_id'] ?? ($cartItem['variation_id'] ?? 0);
-            $productId = absint($productId);
-            if ($productId <= 0) {
-                continue;
-            }
-
-            if ($this->productHasAcid($productId)) {
-                $hasAcid = true;
-            }
-            if ($this->productHasRetinoid($productId)) {
-                $hasRetinoid = true;
-            }
-
-            if ($hasAcid && $hasRetinoid) {
-                break;
-            }
-        }
-
-        if ($hasAcid && $hasRetinoid) {
-            return [
-                'has_conflict' => true,
-                'message' => __('Lưu ý từ chuyên gia da liễu KLEER: Giỏ hàng của bạn đang có cả BHA/AHA và Retinol thực vật. Bạn vẫn có thể đặt mua bình thường, nhưng hãy dùng cách ngày (chẵn/lẻ) hoặc khác buổi để tránh quá tải màng ẩm nhé.', 'kleer-plugin'),
-            ];
-        }
-
-        return ['has_conflict' => false];
+        return $this->scanIngredientConflicts($cart->get_cart_contents());
     }
 
     public function renderConflictNotice(): void
@@ -485,9 +456,9 @@ class CartComboService
             return;
         }
 
-        $message = $conflict['message'] ?? __('Lưu ý da liễu: Routine của bạn đang chứa AHA/BHA và Retinol dùng chung thời điểm có thể gây kích ứng da. Hãy cân nhắc dùng xen kẽ sáng/tối hoặc cách ngày.', 'kleer-plugin');
+        $message = $conflict['message'] ?? __('Kiểm tra hướng dẫn sử dụng của từng sản phẩm trước khi kết hợp hoạt chất trong cùng routine.', 'kleer-plugin');
         ?>
-        <div class="woocommerce-info kleer-ingredient-conflict-notice" style="border-left-color: #ff9800; background: #fff3e0;">
+        <div class="woocommerce-info kleer-ingredient-conflict-notice" role="note" style="border-left-color: #ff9800; background: #fff3e0;">
             <strong><?php echo esc_html__('Cảnh báo xung đột hoạt chất', 'kleer-plugin'); ?>:</strong>
             <?php echo esc_html($message); ?>
         </div>

@@ -36,6 +36,13 @@ $registered_deactivation_hooks = [];
 $flushed_rewrite_rules_count = 0;
 $deleted_transients = [];
 
+if (!function_exists('add_shortcode')) {
+    function add_shortcode(string $tag, callable $callback): void
+    {
+        $GLOBALS['registered_shortcodes'][$tag] = $callback;
+    }
+}
+
 if (!function_exists('add_action')) {
     function add_action(string $hook, callable $callback): void
     {

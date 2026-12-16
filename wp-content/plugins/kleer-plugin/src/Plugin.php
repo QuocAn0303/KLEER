@@ -159,6 +159,8 @@ final class Plugin
         (new CatalogFilterService())->register();
         (new \Kleer\Services\ContactService())->register();
         (new \Kleer\Services\InstantRefundService())->register();
+        (new \Kleer\Services\ReturnRequestService())->register();
+        (new \Kleer\Services\ProductIngredientsService())->register();
 
         $this->orderWebhookService = new OrderWebhookService();
         $this->orderWebhookService->register();

@@ -440,6 +440,7 @@
   pointer-events: none;
   z-index: 1;
   overflow: hidden;
+  opacity: 0.08;
 }
 
 .kleer-white-leaf {
