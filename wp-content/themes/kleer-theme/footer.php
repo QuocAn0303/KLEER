@@ -23,7 +23,7 @@
                     <h4 class="footer__col-title">HỖ TRỢ</h4>
                     <ul class="footer__links">
                         <li><a href="<?php echo esc_url(home_url('/chinh-sach-giao-hang/')); ?>">Chính sách giao hàng</a></li>
-                        <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Đổi trả dễ dàng</a></li>
+                        <li><a href="<?php echo esc_url(home_url('/doi-tra/')); ?>">Đổi trả & Store Credit</a></li>
                         <li><a href="<?php echo esc_url(home_url('/quiz/')); ?>">Tư vấn loại da</a></li>
                         <li><a href="<?php echo esc_url(home_url('/contact/')); ?>">Liên hệ hỗ trợ</a></li>
                     </ul>

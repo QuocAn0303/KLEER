@@ -759,18 +759,19 @@ final class InstantRefundService
         $email = isset($_POST['email']) && is_string($_POST['email']) ? sanitize_email(wp_unslash($_POST['email'])) : '';
         $tracking = isset($_POST['tracking']) && is_string($_POST['tracking']) ? sanitize_text_field(wp_unslash($_POST['tracking'])) : '';
         $id = isset($_POST['order_id']) && is_scalar($_POST['order_id']) ? absint($_POST['order_id']) : 0;
+        $reason = isset($_POST['reason']) && is_string($_POST['reason']) ? sanitize_textarea_field(wp_unslash($_POST['reason'])) : '';
         $rate_key = 'kleer_credit_rate_' . hash('sha256', (string) ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $email);
         if (!get_transient($rate_key) && is_email($email) && $id && strlen($tracking) >= 4 && strlen($tracking) <= 100) {
             set_transient($rate_key, 1, 5 * MINUTE_IN_SECONDS);
             try {
-                $this->issue($id, $email, $tracking);
+                (new ReturnRequestService())->request($id, $email, $tracking, $reason);
             } catch (\Throwable $error) {
                 if (function_exists('wc_get_logger')) {
                     wc_get_logger()->error('Store credit request failed for order ' . $id, ['source' => 'kleer-credit']);
                 }
             }
         }
-        wp_safe_redirect(add_query_arg('kleer_notice', $result, home_url('/contact/')));
+        wp_safe_redirect(add_query_arg('kleer_notice', $result, home_url(get_page_by_path('doi-tra') ? '/doi-tra/' : '/contact/')));
         exit;
     }
 
@@ -792,7 +793,10 @@ final class InstantRefundService
                 return false;
             }
             $completed = $order->get_date_completed();
-            if (!$order->has_status('completed') || !$completed || $completed->getTimestamp() > time() || time() - $completed->getTimestamp() > 7 * DAY_IN_SECONDS || (float) $order->get_total() <= 0 || (float) $order->get_total_refunded() > 0 || $order->get_currency() !== get_woocommerce_currency()) {
+            $request = $order->get_meta('_kleer_return_request');
+            if (!is_array($request) || !in_array($request['status'] ?? '', ['approved', 'issued'], true)) return false;
+            $requestedAt = (int) ($request['requested_at'] ?? 0);
+            if (!$order->has_status('completed') || !$completed || $completed->getTimestamp() > time() || $requestedAt > time() || $requestedAt < $completed->getTimestamp() || $requestedAt - $completed->getTimestamp() > 7 * DAY_IN_SECONDS || (float) ($request['amount'] ?? 0) !== (float) $order->get_total() || ($request['currency'] ?? '') !== $order->get_currency() || (float) $order->get_total() <= 0 || (float) $order->get_total_refunded() > 0 || $order->get_currency() !== get_woocommerce_currency()) {
                 return false;
             }
             $code = 'KLR-CREDIT-' . $id . '-' . substr(hash_hmac('sha256', 'kleer-credit|' . $id, wp_salt('auth')), 0, 20);
@@ -823,6 +827,9 @@ final class InstantRefundService
             $order->update_meta_data('_kleer_return_tracking', $tracking);
             $order->update_meta_data(self::META_RETURN_TRACKING_CODE, $tracking);
             $order->update_meta_data(self::META_STORE_CREDIT_COUPON_CODE, $coupon->get_code());
+            $request['status'] = 'issued';
+            $request['issued_at'] = $request['issued_at'] ?? time();
+            $order->update_meta_data('_kleer_return_request', $request);
             $order->save();
             $sent = wp_mail($order->get_billing_email(), 'KLEER · Store Credit đơn #' . $id, sprintf("Mã Store Credit: %s\nGiá trị: %s %s\nMã dùng một lần, áp dụng với email đặt hàng.\nMua sắm: %s", $coupon->get_code(), $order->get_total(), $order->get_currency(), wc_get_page_permalink('shop')));
             if ($sent) {

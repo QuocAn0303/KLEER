@@ -99,7 +99,7 @@ function enqueue_assets(): void
             'kleer-homepage-style',
             get_template_directory_uri() . '/assets/css/home.css',
             ['kleer-global'],
-            KLEER_THEME_VERSION
+            (string) filemtime(__DIR__ . '/assets/css/home.css')
         );
     }
 
