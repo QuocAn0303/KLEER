@@ -66,7 +66,7 @@ Mọi quy trình nghiệp vụ của KLEER được thiết kế dựa trên **4
   1. **Mức độ Cơ bản (Basic Level – Phân tích & Thiết kế Hệ thống):**
      * Khảo sát và phân tích yêu cầu người dùng, xác định đầy đủ 10 yêu cầu chức năng (`FR-01` $\rightarrow$ `FR-10`) và 6 nhóm yêu cầu phi chức năng (`NFR-01` $\rightarrow$ `NFR-06`).
      * Mô hình hóa trọn vẹn 6 chức năng cốt lõi bằng đủ **5 loại biểu đồ UML 2.5**: *Activity Diagram, Use Case Diagram (kèm Use Case Tổng thể & Đặc tả 8 trường), Class Diagram, Sequence Diagram, và State Machine Diagram*.
-     * Thiết kế CSDL quan hệ chuẩn hóa **3NF** (8 bảng luận lý) kèm ánh xạ vật lý sang **WooCommerce HPOS**, thiết kế giao diện UI/UX (Desktop/Mobile + Admin Dashboard + Logic điều hướng) và kiến trúc hệ thống **3-Tier + Layered OOP**.
+     * Thiết kế CSDL quan hệ chuẩn hóa **3NF** (8 bảng luận lý) kèm ánh xạ vật lý sang **WooCommerce HPOS**, thiết kế giao diện UI/UX (6 màn hình Khách hàng Desktop/Mobile + giao diện quản trị `/wp-admin` tích hợp HPOS & Logic điều hướng) và kiến trúc hệ thống **3-Tier + Layered OOP**.
   2. **Mức độ Ứng dụng (Applied Level – Phát triển & Kiểm thử Prototype):**
      * Xây dựng nguyên mẫu web chạy thật đóng gói bằng **Docker Compose** (Web Proxy, PHP, MariaDB, Redis, Cron, Mailpit, phpMyAdmin) với kho dữ liệu thật **513 SKU** và 100% mã nguồn giao diện tùy biến (`kleer-theme`, không dùng Page Builder).
      * Phát triển bộ 3 plugin nghiệp vụ theo **kiến trúc phân lớp (Layered OOP)** chuẩn PSR-4 (`kleer-plugin`, `kleer-payments`, `kleer-mailer`) trên nền tảng WordPress/WooCommerce, tích hợp đa cổng thanh toán (**COD, VietQR EMVCo/NAPAS 247, VNPay Sandbox HMAC-SHA512**), vùng vận chuyển nội địa (**Shipping Zones**), quản lý đơn **HPOS**, hóa đơn HTML QR qua SMTP và hoàn tiền nhanh **Store Credit 3 bước**.
@@ -610,22 +610,23 @@ flowchart LR
     Cart --> Checkout["Thanh toán tinh gọn 6 trường (/checkout/)"]
     Checkout -->|"COD / VietQR / VNPay"| ThankYou["Xác nhận đơn (/order-received/) + Email QR"]
     ThankYou -->|"<= 7 ngày (Bước 1)"| ReturnReq["Yêu cầu Trả hàng"]
-    ReturnReq -->|"Bước 2: Admin duyệt HPOS"| Admin["Admin Dashboard (wc-orders + Meta Box)"]
+    ReturnReq -->|"Bước 2: Admin duyệt HPOS"| Admin["Quản trị /wp-admin (HPOS wc-orders + Meta Box)"]
     Admin -->|"Bước 3: Nhập vận đơn trả"| Credit["Nhận ngay Store Credit 100% + Email HTML"]
     Credit -->|"Dán mã mua đơn mới"| Shop
 ```
 
-#### 4.3.3. Danh mục 8 Màn hình Giao diện Cốt lõi (6 Màn hình Khách hàng + 2 Màn hình Admin Dashboard)
+#### 4.3.3. Danh mục Giao diện Cốt lõi (6 Màn hình Khách hàng tự thiết kế & Giao diện Quản trị `/wp-admin`)
+*(Lưu ý phạm vi UI/UX: Nhóm tập trung thiết kế 100% giao diện phía Khách hàng trên `kleer-theme`; phần quản trị vận hành sử dụng trực tiếp trang **`/wp-admin`** chuẩn của WordPress/WooCommerce kết hợp tùy biến Meta Box duyệt đổi trả HPOS và 4 trục Taxonomy, không xây dựng trang Admin Dashboard riêng).*
 1. **Màn hình 1 – Trang chủ (`/`):** Hero Banner dẫn thẳng vào *Skin Quiz*, quy trình 3 bước chọn Routine và kệ sản phẩm lọc nhanh AJAX. *Ý tưởng UX:* Dẫn hướng trực diện vào giá trị cốt lõi Guided Selling ngay màn hình đầu tiên.
 2. **Màn hình 2 – SPA Skin Quiz & Kết quả Routine (`/quiz/`):** Thanh tiến trình `1/6 -> 6/6`, thẻ câu hỏi dễ chạm trên mobile và màn hình kết quả hồ sơ da kèm nút **"Thêm trọn bộ vào giỏ hàng (Giảm 15%)"**.
 3. **Màn hình 3 – Trang Danh mục (`/shop/`) & Bộ lọc Đa tiêu chí:** Lưới ảnh sản phẩm vuông $1:1$ (`.webp`) kèm bộ lọc 4 trục Taxonomy, tìm kiếm, sắp xếp và phân trang rõ ràng.
 4. **Màn hình 4 – Trang Chi tiết Sản phẩm (PDP):** Hiển thị Badge loại da & bước Routine, hộp **Bảng thành phần INCI**, cảnh báo hoạt chất mạnh và khu vực gợi ý sản phẩm cùng chu trình không xung đột.
 5. **Màn hình 5 – Ngăn kéo Liquid Glass & Trang Giỏ hàng (`/cart/`):** Thanh tiến trình 3 bước, banner trạng thái ưu đãi **Combo Routine -15%**, ô nhập mã giảm giá (`min-width: 220px`) và **Thẻ cảnh báo xung đột hoạt chất**.
 6. **Màn hình 6 – Trang Thanh toán (`/checkout/`), VietQR & Panel Đổi trả 3 bước:** Form tinh gọn 6 trường, bộ chọn địa chỉ hành chính VN 2 cấp 2025, phí vận chuyển tự động, 3 cổng thanh toán tiếng Việt đầy đủ dấu và Box **Đổi trả 7 ngày & Hoàn tiền nhanh Store Credit** trên trang chi tiết đơn hàng.
-7. **Màn hình 7 – Admin Dashboard Đơn hàng HPOS (`wc-orders`) & Meta Box Duyệt Đổi trả:** Danh sách đơn hàng HPOS tốc độ cao, trang chi tiết đơn hàng đầy đủ địa chỉ Phường/Xã – Tỉnh/Thành, Order Notes tự động và Meta Box **`KLEER – Đổi trả & Hoàn tiền nhanh Store Credit`** với nút **"Duyệt trả hàng" / "Từ chối"**.
-8. **Màn hình 8 – Admin Quản trị Sản phẩm 4 trục Taxonomy & Các trang Chính sách Footer (`/chinh-sach-giao-hang/`, `/chinh-sach-bao-mat/`, `/dieu-khoan/`):** Quản lý 513 SKU theo thuộc tính da liễu và hệ thống trang pháp lý minh bạch, chuẩn cấu trúc sidebar + mục lục dính.
+7. **Màn hình 7 – Quản trị Đơn hàng HPOS trên `/wp-admin` (`wc-orders`) & Meta Box Duyệt Đổi trả:** Kế thừa giao diện `/wp-admin` của WooCommerce HPOS, hiển thị danh sách đơn tốc độ cao, địa chỉ Phường/Xã – Tỉnh/Thành, Order Notes tự động và Meta Box tùy biến **`KLEER – Đổi trả & Hoàn tiền nhanh Store Credit`** với nút **"Duyệt trả hàng" / "Từ chối"**.
+8. **Màn hình 8 – Quản trị Sản phẩm 4 trục Taxonomy trên `/wp-admin` & Các trang Chính sách Footer (`/chinh-sach-giao-hang/`, `/chinh-sach-bao-mat/`, `/dieu-khoan/`):** Quản lý 513 SKU theo thuộc tính da liễu trong `/wp-admin` và hệ thống trang pháp lý minh bạch phía khách hàng, chuẩn cấu trúc sidebar + mục lục dính.
 
-* **[VỊ TRÍ CHÈN CÁC HÌNH UI/UX 4.3 TRÊN GOOGLE DOCS]:** *(Chèn 8 màn hình Desktop/Mobile & Admin Dashboard từ thư mục `4. THIẾT KẾ HỆ THỐNG/Danh mục 6 Màn hình Giao diện Cốt lõi/`).*
+* **[VỊ TRÍ CHÈN CÁC HÌNH UI/UX 4.3 TRÊN GOOGLE DOCS]:** *(Chèn 6 màn hình Khách hàng Desktop/Mobile từ thư mục `4. THIẾT KẾ HỆ THỐNG/Danh mục 6 Màn hình Giao diện Cốt lõi/` kèm ảnh chụp màn hình quản trị `/wp-admin` HPOS & Taxonomy).*
 
 ---
 
