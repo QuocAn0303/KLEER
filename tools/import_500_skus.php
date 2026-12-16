@@ -152,6 +152,20 @@ while (($row = fgetcsv($handle)) !== false) {
     $tags_str      = isset($header_map['Tags']) ? trim($row[$header_map['Tags']]) : '';
     $image_fn      = isset($header_map['Images']) ? trim($row[$header_map['Images']]) : '';
     $routine_step  = isset($header_map['Taxonomy: routine_step']) ? trim($row[$header_map['Taxonomy: routine_step']]) : '';
+    if ($routine_step === '' && $categories_str !== '') {
+        $primary_cat = trim(explode(',', $categories_str)[0]);
+        $cat_to_step = [
+            'Chăm sóc da > Tẩy Trang' => 'makeup_remover',
+            'Chăm sóc da > Sữa Rửa Mặt' => 'cleanser',
+            'Chăm sóc da > Toner' => 'toner',
+            'Chăm sóc da > Serum' => 'serum',
+            'Chăm sóc da > Dưỡng Ẩm' => 'moisturizer',
+            'Chăm sóc da > Chống Nắng' => 'sunscreen',
+        ];
+        if (isset($cat_to_step[$primary_cat])) {
+            $routine_step = $cat_to_step[$primary_cat];
+        }
+    }
     $skin_type     = isset($header_map['Taxonomy: skin_type']) ? trim($row[$header_map['Taxonomy: skin_type']]) : '';
     $skin_concern  = isset($header_map['Taxonomy: skin_concern']) ? trim($row[$header_map['Taxonomy: skin_concern']]) : '';
     $active_ing    = isset($header_map['Attribute 1 value(s)']) ? trim($row[$header_map['Attribute 1 value(s)']]) : '';

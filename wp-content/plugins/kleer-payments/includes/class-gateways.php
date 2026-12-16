@@ -74,9 +74,9 @@ class Gateways {
 			'woocommerce_cod_settings',
 			array(
 				'enabled'      => 'yes',
-				'title'        => __( 'Thanh toan khi nhan hang (COD)', 'kleer-payments' ),
-				'description'  => __( 'Ban thanh toan tien mat cho nhan vien giao hang. Vui long chuan bi tien mat.', 'kleer-payments' ),
-				'instructions' => __( 'Khach tra tien mat khi nhan hang.', 'kleer-payments' ),
+				'title'        => __( 'Thanh toán khi nhận hàng (COD)', 'kleer-payments' ),
+				'description'  => __( 'Bạn thanh toán tiền mặt cho nhân viên giao hàng khi nhận sản phẩm.', 'kleer-payments' ),
+				'instructions' => __( 'Khách trả tiền mặt khi nhận hàng.', 'kleer-payments' ),
 				'enable_for_methods' => array(),
 				// COD chi hien khi gio hang can van chuyen; shop chua cau hinh phuong thuc ship (L06)
 				// thi gio hang bi coi la "khong can ship" va COD bi an. Dat 'yes' de COD luon hien.
@@ -88,8 +88,8 @@ class Gateways {
 			'woocommerce_bacs_settings',
 			array(
 				'enabled'      => 'yes',
-				'title'        => __( 'Chuyen khoan ngan hang (QR VietQR)', 'kleer-payments' ),
-				'description'  => __( 'Chuyen khoan qua so tai khoan cua KLEER. QR se hien o trang cam on don.', 'kleer-payments' ),
+				'title'        => __( 'Chuyển khoản ngân hàng (QR VietQR)', 'kleer-payments' ),
+				'description'  => __( 'Chuyển khoản qua số tài khoản của KLEER. Mã QR VietQR sẽ hiển thị ở trang cảm ơn đơn hàng.', 'kleer-payments' ),
 				'instructions' => '',
 			)
 		);

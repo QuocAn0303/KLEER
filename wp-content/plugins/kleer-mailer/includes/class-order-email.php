@@ -37,6 +37,7 @@ class Order_Email {
 	public function register(): void {
 		add_action( 'woocommerce_order_status_processing', array( $this, 'on_processing' ), 20, 2 );
 		add_action( 'woocommerce_order_status_on-hold', array( $this, 'on_hold' ), 20, 2 );
+		add_action( 'kleer_instant_refund_issued', array( $this, 'on_store_credit_issued' ), 20, 3 );
 		add_action( 'phpmailer_init', array( $this, 'attach_inline' ), 20, 1 );
 
 		// Tranh khach nhan 2 email trung (WooCommerce mac dinh + hoa don KLEER).
@@ -44,6 +45,111 @@ class Order_Email {
 			add_filter( 'woocommerce_email_enabled_customer_processing_order', '__return_false' );
 			add_filter( 'woocommerce_email_enabled_customer_on_hold_order', '__return_false' );
 		}
+	}
+
+	/**
+	 * Lang nghe su kien phat hanh Store Credit tu InstantRefundService (L07).
+	 *
+	 * @param int            $order_id    ID don hang goc.
+	 * @param string         $coupon_code Ma Store Credit vua cap.
+	 * @param \WC_Order|null $order       Doi tuong don hang (tuy chon).
+	 */
+	public function on_store_credit_issued( $order_id, string $coupon_code, $order = null ): void {
+		$this->send_store_credit_email( (int) $order_id, $coupon_code, $order instanceof \WC_Order ? $order : null );
+	}
+
+	/**
+	 * Gui email HTML cap ma Store Credit 100% gia tri don hang (co co chong gui trung).
+	 */
+	public function send_store_credit_email( int $order_id, string $coupon_code, ?\WC_Order $order = null ): bool {
+		$target_order = $order instanceof \WC_Order
+			? $order
+			: ( function_exists( 'wc_get_order' ) ? wc_get_order( $order_id ) : null );
+
+		if ( ! $target_order instanceof \WC_Order ) {
+			return false;
+		}
+
+		$meta_key = '_kleer_store_credit_email_sent';
+		if ( '' !== (string) $target_order->get_meta( $meta_key ) ) {
+			return false;
+		}
+
+		$to = (string) $target_order->get_billing_email();
+		if ( ! is_email( $to ) ) {
+			$target_order->add_order_note( 'KLEER Mailer: khong gui email Store Credit vi dia chi email khach khong hop le.' );
+			$target_order->save();
+
+			return false;
+		}
+
+		$store       = function_exists( 'get_bloginfo' ) ? wp_specialchars_decode( (string) get_bloginfo( 'name' ), ENT_QUOTES ) : 'KLEER';
+		$store       = '' !== trim( $store ) ? $store : 'KLEER';
+		$number      = method_exists( $target_order, 'get_order_number' ) ? (string) $target_order->get_order_number() : (string) $order_id;
+		$amount_text = self::money( (float) $target_order->get_total() );
+		$tracking    = (string) $target_order->get_meta( '_kleer_return_tracking_code' );
+		$shop_url    = function_exists( 'wc_get_page_permalink' ) ? (string) wc_get_page_permalink( 'shop' ) : home_url( '/shop/' );
+		$subject     = sprintf( '[%s] Hoàn tiền nhanh 100%% – Mã Store Credit cho đơn hàng #%s', $store, $number );
+
+		$html = sprintf(
+			'<!DOCTYPE html><html lang="vi"><body style="margin:0;padding:24px;background:#faf8f5;font-family:Inter,Arial,sans-serif;color:#1f2937;">'
+			. '<div style="max-width:600px;margin:0 auto;background:#ffffff;border:1px solid #e5e7eb;border-radius:12px;overflow:hidden;">'
+			. '<div style="background:#2c4a3e;color:#ffffff;padding:24px 28px;"><h1 style="margin:0;font-size:20px;">%s · Hoàn tiền nhanh Store Credit</h1></div>'
+			. '<div style="padding:28px;">'
+			. '<p style="margin-top:0;">Chào bạn,</p>'
+			. '<p>Hệ thống đã tiếp nhận mã vận đơn gửi trả hàng <strong>%s</strong> cho đơn hàng <strong>#%s</strong> và phát hành ngay mã <strong>Store Credit trị giá 100%% đơn hàng</strong>:</p>'
+			. '<div style="margin:20px 0;padding:18px;background:#faf8f5;border:2px dashed #2c4a3e;border-radius:10px;text-align:center;">'
+			. '<div style="font-size:12px;color:#4b5563;text-transform:uppercase;letter-spacing:1px;">Mã Store Credit của bạn</div>'
+			. '<div style="font-size:24px;font-weight:700;font-family:monospace;color:#2c4a3e;margin:8px 0;">%s</div>'
+			. '<div style="font-size:16px;font-weight:600;">Mệnh giá: %s</div>'
+			. '</div>'
+			. '<ul style="padding-left:18px;color:#374151;line-height:1.6;">'
+			. '<li>Mã áp dụng giảm trực tiếp toàn bộ giỏ hàng (dùng 01 lần).</li>'
+			. '<li>Ràng buộc bảo mật theo email đặt hàng: <strong>%s</strong>.</li>'
+			. '<li>Dán mã trực tiếp tại trang Giỏ hàng hoặc Thanh toán trên KLEER.</li>'
+			. '</ul>'
+			. '<p style="margin-top:24px;text-align:center;"><a href="%s" style="display:inline-block;padding:12px 24px;background:#2c4a3e;color:#ffffff;text-decoration:none;border-radius:8px;font-weight:600;">Sử dụng Store Credit mua sắm ngay</a></p>'
+			. '</div></div></body></html>',
+			esc_html( $store ),
+			esc_html( '' !== $tracking ? $tracking : 'Đã xác nhận' ),
+			esc_html( $number ),
+			esc_html( $coupon_code ),
+			esc_html( $amount_text ),
+			esc_html( $to ),
+			esc_url( $shop_url )
+		);
+
+		$alt = implode(
+			"\n",
+			array(
+				sprintf( '[%s] Hoàn tiền nhanh 100%% cho đơn hàng #%s', $store, $number ),
+				'Mã Store Credit: ' . $coupon_code,
+				'Mệnh giá: ' . $amount_text,
+				'Mã vận đơn trả hàng: ' . ( '' !== $tracking ? $tracking : 'Đã xác nhận' ),
+				'Áp dụng 1 lần cho email: ' . $to,
+				'Mua sắm ngay: ' . $shop_url,
+			)
+		);
+
+		self::$pending = array(
+			'inline' => array(),
+			'alt'    => $alt,
+		);
+
+		$headers = array( 'Content-Type: text/html; charset=UTF-8' );
+		$sent    = (bool) wp_mail( $to, $subject, $html, $headers );
+
+		self::$pending = null;
+
+		if ( $sent ) {
+			$target_order->update_meta_data( $meta_key, gmdate( 'c' ) );
+			$target_order->add_order_note( sprintf( 'KLEER Mailer: đã gửi email Store Credit (%s) tới %s.', $coupon_code, $to ) );
+		} else {
+			$target_order->add_order_note( sprintf( 'KLEER Mailer: gửi email Store Credit (%s) thất bại.', $coupon_code ) );
+		}
+		$target_order->save();
+
+		return $sent;
 	}
 
 	/**

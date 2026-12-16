@@ -8,7 +8,11 @@ use Kleer\Endpoints\HealthEndpoints;
 use Kleer\Endpoints\SkinQuizEndpoints;
 use Kleer\Services\CartComboService;
 use Kleer\Services\CatalogFilterService;
+use Kleer\Services\ContactService;
+use Kleer\Services\HposService;
+use Kleer\Services\InstantRefundService;
 use Kleer\Services\OrderWebhookService;
+use Kleer\Services\ShippingZoneService;
 use Kleer\Support\Cache\CacheInvalidation;
 use Kleer\Support\Cache\KleerCache;
 use Kleer\Support\Cache\WooCommerceCompatibility;
@@ -36,6 +40,10 @@ final class Plugin
     private ?TaxonomyRegistry $taxonomyRegistry = null;
 
     private ?CartComboService $cartComboService = null;
+
+    private ?HposService $hposService = null;
+
+    private ?InstantRefundService $instantRefundService = null;
 
     private ?OrderWebhookService $orderWebhookService = null;
 
@@ -156,9 +164,17 @@ final class Plugin
         $this->cartComboService = new CartComboService();
         $this->cartComboService->register();
 
+        $this->hposService = new HposService();
+        $this->hposService->register();
+
+        $this->instantRefundService = new InstantRefundService();
+        $this->instantRefundService->register();
+
+        (new ShippingZoneService())->register();
+
         (new CatalogFilterService())->register();
-        (new \Kleer\Services\ContactService())->register();
-        (new \Kleer\Services\InstantRefundService())->register();
+        (new ContactService())->register();
+        (new InstantRefundService())->register();
         (new \Kleer\Services\ReturnRequestService())->register();
         (new \Kleer\Services\ProductIngredientsService())->register();
 
@@ -195,6 +211,16 @@ final class Plugin
     public function cartComboService(): ?CartComboService
     {
         return $this->cartComboService;
+    }
+
+    public function hposService(): ?HposService
+    {
+        return $this->hposService;
+    }
+
+    public function instantRefundService(): ?InstantRefundService
+    {
+        return $this->instantRefundService;
     }
 
     public function orderWebhookService(): ?OrderWebhookService

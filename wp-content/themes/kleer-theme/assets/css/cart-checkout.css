@@ -612,3 +612,15 @@
     }
 }
 
+
+
+/* === Polish: Cart Coupon input width & Checkout notice icon spacing === */
+.woocommerce-cart table.cart td.actions .coupon .input-text {
+    min-width: 220px;
+    width: auto;
+}
+
+.woocommerce-info,
+.woocommerce-message {
+    padding-left: 3.2em !important;
+}

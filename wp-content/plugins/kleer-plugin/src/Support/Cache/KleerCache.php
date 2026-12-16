@@ -24,6 +24,7 @@ class KleerCache
     private bool $persistent;
     private int $database;
     private string $prefix;
+    private ?string $password;
 
     /** @var array<string, mixed> */
     private array $runtime = [];
@@ -47,7 +48,8 @@ class KleerCache
         float $timeout = 1.0,
         bool $persistent = false,
         int $database = 0,
-        string $prefix = 'kleer:'
+        string $prefix = 'kleer:',
+        ?string $password = null
     ) {
         $this->host = $host;
         $this->port = $port;
@@ -55,6 +57,7 @@ class KleerCache
         $this->persistent = $persistent;
         $this->database = $database;
         $this->prefix = $prefix;
+        $this->password = ($password !== null && $password !== '') ? $password : null;
 
         $this->connect();
     }
@@ -64,9 +67,21 @@ class KleerCache
         $host = getenv('REDIS_HOST') ?: '127.0.0.1';
         $port = (int) (getenv('REDIS_PORT') ?: 6379);
         $timeout = (float) (getenv('REDIS_TIMEOUT') ?: 1.0);
+        $persistentRaw = strtolower((string) (getenv('REDIS_PERSISTENT') ?: 'false'));
+        $persistent = in_array($persistentRaw, ['1', 'true', 'yes', 'on'], true);
+        $database = (int) (getenv('REDIS_DATABASE') ?: 0);
         $prefix = (string) (getenv('REDIS_PREFIX') ?: 'kleer:');
+        $password = getenv('REDIS_PASSWORD');
 
-        return new self($host, $port, $timeout, false, 0, $prefix);
+        return new self(
+            $host,
+            $port,
+            $timeout,
+            $persistent,
+            $database,
+            $prefix,
+            is_string($password) && $password !== '' ? $password : null
+        );
     }
 
     private function connect(): void
@@ -79,9 +94,16 @@ class KleerCache
 
         try {
             $this->redis = new \Redis();
-            $success = $this->redis->connect($this->host, $this->port, $this->timeout);
+            $success = $this->persistent
+                ? $this->redis->pconnect($this->host, $this->port, $this->timeout)
+                : $this->redis->connect($this->host, $this->port, $this->timeout);
 
             if ($success) {
+                if ($this->password !== null && !$this->redis->auth($this->password)) {
+                    $this->connected = false;
+                    $this->unavailableReason = 'Redis authentication failed';
+                    return;
+                }
                 if ($this->database > 0) {
                     $this->redis->select($this->database);
                 }
@@ -287,12 +309,15 @@ class KleerCache
         return false;
     }
 
-    public function flush(string $group): bool
+    public function flush(?string $group = null): bool
     {
-        $pattern = $this->prefix . $group . ':*';
+        $prefixMatch = ($group !== null && $group !== '')
+            ? ($this->prefix . $group . ':')
+            : $this->prefix;
+        $pattern = $prefixMatch . '*';
 
         foreach (array_keys($this->runtime) as $k) {
-            if (str_starts_with($k, $this->prefix . $group . ':')) {
+            if (str_starts_with($k, $prefixMatch)) {
                 unset($this->runtime[$k]);
             }
         }
