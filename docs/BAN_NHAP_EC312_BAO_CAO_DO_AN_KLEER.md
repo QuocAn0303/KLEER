@@ -20,7 +20,7 @@
 | STT | Họ và Tên | MSSV | Vai trò dự án (Role) | Phần phụ trách trong Báo cáo & Hệ thống |
 | :-: | :--- | :---: | :--- | :--- |
 | **1** | **Nguyễn Tấn Phát** | *(Điền MSSV)* | Nhóm trưởng (PO & BA) | Phụ trách **Chương 1** (Giới thiệu), **Chương 2** (Phân tích yêu cầu & Khảo sát), **Mục 3.2** (Use Case Tổng thể `L00`), **Chương 5** (Demo & Báo cáo), **Chương 6**, **Chương 7**, **Phụ lục** & Tổng hợp Báo cáo. |
-| **2** | **Lê Nguyễn Quốc An** | *(Điền MSSV)* | Scrum Master & DevOps | Phụ trách **Chương 4** (Thiết kế hệ thống: 4.1 Kiến trúc 3-Tier & Microkernel OOP, 4.2 Thiết kế CSDL 3NF & WooCommerce HPOS, 4.3 Thiết kế UI/UX tổng thể) & Hạ tầng Docker/Redis/CI-CD (`L09`). |
+| **2** | **Lê Nguyễn Quốc An** | *(Điền MSSV)* | Scrum Master & DevOps | Phụ trách **Chương 4** (Thiết kế hệ thống: 4.1 Kiến trúc 3-Tier & Layered OOP, 4.2 Thiết kế CSDL 3NF & WooCommerce HPOS, 4.3 Thiết kế UI/UX tổng thể) & Hạ tầng Docker/Redis/CI-CD (`L09`). |
 | **3** | **Bùi Hiếu Nhân** | *(Điền MSSV)* | Plugin Dev 1 (Backend Quiz, REST) | Phụ trách **Chương 3 – Chức năng 1:** *Tư vấn Routine (Skin Quiz v4 & REST API `L01`)* (Mục 3.1.1 $\rightarrow$ 3.6.1). |
 | **4** | **Lâm Trúc Uyên** | *(Điền MSSV)* | Theme Dev 1 (Catalog, UI) | Phụ trách **Chương 3 – Chức năng 2:** *Danh mục Sản phẩm (Catalog, PDP & Bộ lọc AJAX `L02`)* (Mục 3.1.2 $\rightarrow$ 3.6.2). |
 | **5** | **Huỳnh Ngọc Nhã Uyên** | *(Điền MSSV)* | Theme Dev 2 (Cart/Quiz UX) | Phụ trách **Chương 3 – Chức năng 3:** *Giỏ hàng Thông minh (1-Click Routine 15% & Cảnh báo xung đột hoạt chất `L03`)* (Mục 3.1.3 $\rightarrow$ 3.6.3). |
@@ -48,7 +48,7 @@ Xuất phát từ thực tiễn đó, nhóm lựa chọn đề tài **“Thiết
 * **Đối tượng người dùng mục tiêu:**
   * **Khách hàng cuối (End Users):** Gen Z (18–27 tuổi) và nhân viên văn phòng (24–35 tuổi) cần mua mỹ phẩm chính hãng an toàn, tiết kiệm thời gian chọn Routine.
   * **Quản trị viên cửa hàng (Store Admin):** Quản lý danh mục 513 SKU theo 4 trục thuộc tính da liễu, xử lý đơn hàng trên WooCommerce HPOS, xét duyệt đổi trả 3 bước và vận hành tác vụ tự động RPA.
-  * **Đội ngũ phát triển & vận hành (Developer / DevOps):** Triển khai, giám sát hiệu năng Redis/HPOS và mở rộng module plugin theo kiến trúc Microkernel OOP.
+  * **Đội ngũ phát triển & vận hành (Developer / DevOps):** Triển khai, giám sát hiệu năng Redis/HPOS và mở rộng module plugin theo kiến trúc phân lớp (Layered OOP) chuẩn PSR-4.
 
 ### 1.2. Hệ thống Nguồn Tham chiếu Thực tế (Reference Framework)
 Mọi quy trình nghiệp vụ của KLEER được thiết kế dựa trên **4 nguồn tham chiếu thực tế** đã vận hành thành công trong nước và quốc tế:
@@ -69,7 +69,7 @@ Mọi quy trình nghiệp vụ của KLEER được thiết kế dựa trên **4
      * Thiết kế CSDL quan hệ chuẩn hóa **3NF** (8 bảng luận lý) kèm ánh xạ vật lý sang **WooCommerce HPOS**, thiết kế giao diện UI/UX (Desktop/Mobile + Admin Dashboard + Logic điều hướng) và kiến trúc hệ thống **3-Tier + Layered OOP**.
   2. **Mức độ Ứng dụng (Applied Level – Phát triển & Kiểm thử Prototype):**
      * Xây dựng nguyên mẫu web chạy thật đóng gói bằng **Docker Compose** (Web Proxy, PHP, MariaDB, Redis, Cron, Mailpit, phpMyAdmin) với kho dữ liệu thật **513 SKU** và 100% mã nguồn giao diện tùy biến (`kleer-theme`, không dùng Page Builder).
-     * Ứng dụng **kiến trúc Microkernel (Plugin-based)** chuẩn PSR-4 (`kleer-plugin`, `kleer-payments`, `kleer-mailer`), tích hợp đa cổng thanh toán (**COD, VietQR EMVCo/NAPAS 247, VNPay Sandbox HMAC-SHA512**), vùng vận chuyển nội địa (**Shipping Zones**), quản lý đơn **HPOS**, hóa đơn HTML QR qua SMTP và hoàn tiền nhanh **Store Credit 3 bước**.
+     * Phát triển bộ 3 plugin nghiệp vụ theo **kiến trúc phân lớp (Layered OOP)** chuẩn PSR-4 (`kleer-plugin`, `kleer-payments`, `kleer-mailer`) trên nền tảng WordPress/WooCommerce, tích hợp đa cổng thanh toán (**COD, VietQR EMVCo/NAPAS 247, VNPay Sandbox HMAC-SHA512**), vùng vận chuyển nội địa (**Shipping Zones**), quản lý đơn **HPOS**, hóa đơn HTML QR qua SMTP và hoàn tiền nhanh **Store Credit 3 bước**.
      * Thực hiện kiểm thử tự động toàn diện (280+ PHP CLI unit tests, 513/513 kiểm tra toàn vẹn dữ liệu, kiểm thử Redis thật và kiểm thử E2E trên trình duyệt).
   3. **Mức độ Nâng cao (Advanced / Research Level – Đổi mới Sáng tạo & Tự động hóa):**
      * Ứng dụng **hệ thống gợi ý cá nhân hóa (Personalized Recommendation Engine)** qua thuật toán Skin Quiz v4 có cơ chế lọc hoạt chất mạnh cho da nhạy cảm và **Safe Fallback**, kết hợp **Cảnh báo xung đột hoạt chất INCI** tự động trên giỏ hàng.
@@ -435,12 +435,12 @@ Hệ thống tổ chức theo kiến trúc phân lớp OOP thực tế trong 3 p
 | **Layered Architecture** | Phân tầng logic theo trách nhiệm: Presentation – Routing – Controller – Service – Repository – Data. | Shopee Web App (Frontend + Service Layer + DB) | **Áp dụng bên trong `kleer-plugin`** giúp cách ly nghiệp vụ khỏi WordPress hooks và chạy được 280+ CLI unit test không cần DB. |
 | **Tiered Architecture (3-Tier)** | Tách tầng theo triển khai vật lý (Web Proxy / Application Server / Data & Cache Tier). | Hệ thống đặt hàng web + API server + DB | **Áp dụng ở tầng hạ tầng Docker Compose** (`nginx` $\rightarrow$ `php:8.2-fpm` $\rightarrow$ `mariadb:10.11` + `redis`). |
 | **Microservices** | Mỗi dịch vụ độc lập hoàn toàn về runtime và cơ sở dữ liệu, giao tiếp qua API/Message Bus. | Shopify, Amazon, Tiki | Chi phí vận hành, đồng bộ giao dịch phân tán (Saga/2PC) vượt quá quy mô B2C giai đoạn đầu. |
-| **Microkernel (Plugin-based)** | Lõi hệ thống tối giản, mở rộng toàn bộ tính năng nghiệp vụ qua các Plugin cắm rời độc lập. | Odoo E-commerce, Magento, WooCommerce | **Áp dụng ở tầng ứng dụng:** Nhân WordPress/WooCommerce + 3 plugin độc lập (`kleer-plugin`, `kleer-payments`, `kleer-mailer`) + 1 custom theme (`kleer-theme`). |
+| **Microkernel (Plugin-based)** | Lõi hệ thống tối giản, mở rộng toàn bộ tính năng nghiệp vụ qua các Plugin cắm rời độc lập. | Odoo E-commerce, Magento, WooCommerce | Được nền tảng WordPress/WooCommerce hỗ trợ sẵn ở cơ chế mở rộng plugin; tuy nhiên nhóm chọn mô hình hóa kiến trúc mã nguồn theo **Layered OOP** để làm rõ luồng xử lý và tách biệt tầng nghiệp vụ. |
 | **Cloud-based / SaaS** | Ứng dụng đa người thuê (Multi-tenant) triển khai hoàn toàn trên nền tảng đám mây. | Shopify Cloud, Salesforce Commerce Cloud | Định hướng mở rộng giai đoạn sau (nhiều cửa hàng mỹ phẩm cùng dùng chung nền tảng). |
 
 *Bảng 4.1. So sánh 6 mô hình kiến trúc TMĐT và định hướng kết hợp của KLEER.*
 
-**Kết luận lựa chọn:** KLEER kết hợp **3-Tier Deployment Architecture** (ở tầng vật lý Docker) + **Microkernel (Plugin-based) & Layered OOP Architecture** (ở tầng mã nguồn), đạt được đồng thời: tốc độ phát triển cao, bảo trì độc lập từng phân hệ, hiệu năng tốt nhờ HPOS + Redis và dễ dàng mở rộng lên Cloud/Microservices về sau.
+**Kết luận lựa chọn:** KLEER kết hợp **3-Tier Deployment Architecture** (ở tầng hạ tầng vật lý Docker Compose – Hình 4.1.1) và **Layered OOP Architecture** (ở tầng mã nguồn plugin trên nền tảng WordPress/WooCommerce – Hình 4.1.2), đạt được đồng thời: tốc độ phát triển cao, bảo trì độc lập từng phân hệ, hiệu năng tốt nhờ HPOS + Redis và dễ dàng mở rộng lên Cloud/Microservices về sau.
 
 #### 4.1.2. Kiến trúc Triển khai Vật lý 3 Tầng (3-Tier Docker Architecture)
 * **File sơ đồ:** `L09_System_Architecture_3Tier.drawio` (và `.png`)
