@@ -22,8 +22,8 @@
 | **1** | **Nguyễn Tấn Phát** | *(Điền MSSV)* | Nhóm trưởng (PO & BA) | Phụ trách **Chương 1** (Giới thiệu), **Chương 2** (Phân tích yêu cầu & Khảo sát), **Mục 3.2** (Use Case Tổng thể `L00`), **Chương 5** (Demo & Báo cáo), **Chương 6**, **Chương 7**, **Phụ lục** & Tổng hợp Báo cáo. |
 | **2** | **Lê Nguyễn Quốc An** | *(Điền MSSV)* | Scrum Master & DevOps | Phụ trách **Chương 4** (Thiết kế hệ thống: 4.1 Kiến trúc 3-Tier & Layered OOP, 4.2 Thiết kế CSDL 3NF & WooCommerce HPOS, 4.3 Thiết kế UI/UX tổng thể) & Hạ tầng Docker/Redis/CI-CD (`L09`). |
 | **3** | **Bùi Hiếu Nhân** | *(Điền MSSV)* | Plugin Dev 1 (Backend Quiz, REST) | Phụ trách **Chương 3 – Chức năng 1:** *Tư vấn Routine (Skin Quiz v4 & REST API `L01`)* (Mục 3.1.1 $\rightarrow$ 3.6.1). |
-| **4** | **Lâm Trúc Uyên** | *(Điền MSSV)* | Theme Dev 1 (Catalog, UI) | Phụ trách **Chương 3 – Chức năng 2:** *Danh mục Sản phẩm (Catalog, PDP & Bộ lọc AJAX `L02`)* (Mục 3.1.2 $\rightarrow$ 3.6.2). |
-| **5** | **Huỳnh Ngọc Nhã Uyên** | *(Điền MSSV)* | Theme Dev 2 (Cart/Quiz UX) | Phụ trách **Chương 3 – Chức năng 3:** *Giỏ hàng Thông minh (1-Click Routine 15% & Cảnh báo xung đột hoạt chất `L03`)* (Mục 3.1.3 $\rightarrow$ 3.6.3). |
+| **4** | **Huỳnh Ngọc Nhã Uyên** | *(Điền MSSV)* | Theme Dev 1 (Catalog, UI) | Phụ trách **Chương 3 – Chức năng 2:** *Danh mục Sản phẩm (Catalog, PDP & Bộ lọc AJAX `L02`)* (Mục 3.1.2 $\rightarrow$ 3.6.2). |
+| **5** | **Lâm Trúc Uyên** | *(Điền MSSV)* | Theme Dev 2 (Cart/Quiz UX) | Phụ trách **Chương 3 – Chức năng 3:** *Giỏ hàng Thông minh (1-Click Routine 15% & Cảnh báo xung đột hoạt chất `L03`)* (Mục 3.1.3 $\rightarrow$ 3.6.3). |
 | **6** | **Trần Ngọc Minh Tuyền** | *(Điền MSSV)* | Integration Dev (Payment, Mail, API) | Phụ trách **Chương 3 – Chức năng 4:** *Thanh toán Trực tuyến (COD, VietQR, VNPay Sandbox `L04`)* (Mục 3.1.4 $\rightarrow$ 3.6.4) & Tự động hóa REST API Postman/Newman (`L10`). |
 | **7** | **Nguyễn Minh Trí** | *(Điền MSSV)* | Plugin Dev 2 (HPOS, Data) | Phụ trách **Chương 3 – Chức năng 5:** *Xử lý Đơn hàng (HPOS Fulfillment & Email Hóa đơn QR `L05`)* (Mục 3.1.5 $\rightarrow$ 3.6.5). |
 | **8** | **Nguyễn Ngọc Thảo Uyên** | *(Điền MSSV)* | QA & Automation | Phụ trách **Chương 3 – Chức năng 6:** *Hoàn tiền Store Credit (Đổi trả 7 ngày & Hoàn tiền nhanh 3 bước `L07`)* (Mục 3.1.6 $\rightarrow$ 3.6.6) & Kiểm thử tự động E2E/RPA (`L02`/`L03`/`L10`). |
@@ -193,8 +193,8 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | Mã Chức năng | Tên Chức năng Nghiệp vụ | Thành viên phụ trách | Nguồn Reference đối chiếu |
 | :---: | :--- | :--- | :--- |
 | **Chức năng 1** | **Tư vấn Routine (`L01`)** | **Bùi Hiếu Nhân** | **Curology** (`curology.com`) & **INCIDecoder** |
-| **Chức năng 2** | **Danh mục Sản phẩm (`L02`)** | **Lâm Trúc Uyên** | **Hasaki Beauty & Clinic** (`hasaki.vn`) & **INCIDecoder** |
-| **Chức năng 3** | **Giỏ hàng Thông minh (`L03`)** | **Huỳnh Ngọc Nhã Uyên** | **INCIDecoder** & `CartComboService.php` |
+| **Chức năng 2** | **Danh mục Sản phẩm (`L02`)** | **Huỳnh Ngọc Nhã Uyên** | **Hasaki Beauty & Clinic** (`hasaki.vn`) & **INCIDecoder** |
+| **Chức năng 3** | **Giỏ hàng Thông minh (`L03`)** | **Lâm Trúc Uyên** | **INCIDecoder** & `CartComboService.php` |
 | **Chức năng 4** | **Thanh toán Trực tuyến (`L04`)** | **Trần Ngọc Minh Tuyền** | **Hasaki.vn**, **VNPay Sandbox (`HMAC-SHA512`)** & **Napas VietQR** |
 | **Chức năng 5** | **Xử lý Đơn hàng (`L05`)** | **Nguyễn Minh Trí** | **Hasaki.vn** & **WooCommerce HPOS** |
 | **Chức năng 6** | **Hoàn tiền Store Credit (`L07`)** | **Nguyễn Ngọc Thảo Uyên** | **Shopee Việt Nam** (`help.shopee.vn`) & **Hasaki.vn** |
@@ -213,7 +213,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 * **[VỊ TRÍ CHÈN HÌNH 3.1.1]:** `![Hình 3.1.1 - Activity Diagram Chức năng 1: Tư vấn Routine](L01_Activity_Quiz_Routine.png)`
 
 #### 3.1.2. Activity Diagram – Chức năng 2: Danh mục Sản phẩm (`L02`)
-* **Phụ trách:** Lâm Trúc Uyên — **File:** `L02_Activity_Catalog_Filter.drawio` / `.png`
+* **Phụ trách:** Huỳnh Ngọc Nhã Uyên — **File:** `L02_Activity_Catalog_Filter.drawio` / `.png`
 * **3 Swimlanes (`Khách hàng`, `Giao diện Danh mục (Catalog UI)`, `Hệ thống Lọc & Đệm (CatalogFilterService & Redis)`):**
   1. Khách hàng vào trang Cửa hàng (có thể xem thẳng lưới sản phẩm phân trang hoặc chọn tổ hợp lọc theo *Loại da, Vấn đề da, Bước Routine, Hoạt chất INCI*, từ khóa, sắp xếp, khoảng giá).
   2. Giao diện đồng bộ tham số trên URL và gửi yêu cầu truy vấn dữ liệu (lọc theo trang danh mục hoặc lọc nhanh AJAX trên trang chủ).
@@ -221,7 +221,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 * **[VỊ TRÍ CHÈN HÌNH 3.1.2]:** `![Hình 3.1.2 - Activity Diagram Chức năng 2: Danh mục Sản phẩm](L02_Activity_Catalog_Filter.png)`
 
 #### 3.1.3. Activity Diagram – Chức năng 3: Giỏ hàng Thông minh (`L03`)
-* **Phụ trách:** Huỳnh Ngọc Nhã Uyên — **File:** `L03_Activity_Cart_Combo_Conflict.drawio` / `.png`
+* **Phụ trách:** Lâm Trúc Uyên — **File:** `L03_Activity_Cart_Combo_Conflict.drawio` / `.png`
 * **3 Swimlanes (`Khách hàng`, `Giao diện Giỏ hàng`, `Hệ thống Giỏ hàng (CartComboService & WC_Cart)`):**
   1. Khách hàng bấm **1-Click Add Routine** từ kết quả Quiz hoặc thêm/cập nhật số lượng sản phẩm lẻ vào giỏ.
   2. Hệ thống xác thực mã bảo mật chống giả mạo (trả lỗi `403` nếu không hợp lệ) và kiểm tra tồn kho từng sản phẩm.
@@ -291,7 +291,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Exception Flow** | **EF-01 (Sai định dạng dữ liệu / thiếu câu hỏi / chưa đồng thuận):** Trả về lỗi `400 Bad Request` kèm chi tiết trường vi phạm.<br>**EF-02 (Sai nguồn truy cập / mã bảo mật):** Trả về lỗi `403 Forbidden`.<br>**EF-03 (Kho sản phẩm trống hoàn toàn hoặc hệ thống tạm gián đoạn):** Trả về lỗi `503 Service Unavailable` kèm nút "Thử lại". |
 
 #### 3.3.2. Đặc tả Use Case – Chức năng 2: Danh mục Sản phẩm (`UC-02`)
-*(Phụ trách: Lâm Trúc Uyên – Tham chiếu: **Hasaki.vn** & **INCIDecoder**)*
+*(Phụ trách: Huỳnh Ngọc Nhã Uyên – Tham chiếu: **Hasaki.vn** & **INCIDecoder**)*
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -305,7 +305,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Exception Flow** | **EF-01 (Không có sản phẩm khớp tổ hợp lọc quá hẹp):** Hiển thị trạng thái rỗng thân thiện kèm nút "Xóa bộ lọc" và gợi ý chuyển sang làm bài Skin Quiz. |
 
 #### 3.3.3. Đặc tả Use Case – Chức năng 3: Giỏ hàng Thông minh (`UC-03`)
-*(Phụ trách: Huỳnh Ngọc Nhã Uyên – Tham chiếu: **INCIDecoder** & `CartComboService.php`)*
+*(Phụ trách: Lâm Trúc Uyên – Tham chiếu: **INCIDecoder** & `CartComboService.php`)*
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -369,10 +369,10 @@ Hệ thống tổ chức theo kiến trúc phân lớp OOP thực tế trong 3 p
 1. **Chức năng 1 – Tư vấn Routine (Bùi Hiếu Nhân – `L01_Class_Diagram.drawio`):**
    * `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` (`JsonSchema`, `ValidatesJsonPayload`) $\rightarrow$ `QuizEngineService` (`QuizQuestions`) $\rightarrow$ `QuizProductRepositoryInterface` $\triangleleft--$ `WooCommerceProductRepository` / `RoutineProductRepository` $\rightarrow$ `Product`, `KleerCache`, `RoutineUnavailableException`.
    * **[VỊ TRÍ CHÈN HÌNH 3.4.1]:** `![Hình 3.4.1 - Class Diagram Chức năng 1: Tư vấn Routine](L01_Class_Diagram.png)`
-2. **Chức năng 2 – Danh mục Sản phẩm (Lâm Trúc Uyên – `L02_Class_Diagram.drawio`):**
+2. **Chức năng 2 – Danh mục Sản phẩm (Huỳnh Ngọc Nhã Uyên – `L02_Class_Diagram.drawio`):**
    * `TaxonomyRegistry`, `CatalogFilterService`, `WooCommerceProductRepository`, `KleerCache`, `CacheInvalidation`, `ProductCardPresenter`.
    * **[VỊ TRÍ CHÈN HÌNH 3.4.2]:** `![Hình 3.4.2 - Class Diagram Chức năng 2: Danh mục Sản phẩm](L02_Class_Diagram.png)`
-3. **Chức năng 3 – Giỏ hàng Thông minh (Huỳnh Ngọc Nhã Uyên – `L03_Class_Diagram.drawio`):**
+3. **Chức năng 3 – Giỏ hàng Thông minh (Lâm Trúc Uyên – `L03_Class_Diagram.drawio`):**
    * `CartComboService` (xử lý 1-Click Add, cập nhật giỏ, tính chiết khấu 15% Combo và quét xung đột hoạt chất) tương tác trực tiếp với `WC_Cart` & `WC_Product`.
    * **[VỊ TRÍ CHÈN HÌNH 3.4.3]:** `![Hình 3.4.3 - Class Diagram Chức năng 3: Giỏ hàng Thông minh](L03_Class_Diagram.png)`
 4. **Chức năng 4 – Thanh toán Trực tuyến (Trần Ngọc Minh Tuyền – `L04_Class_Diagram.drawio`):**
@@ -743,8 +743,8 @@ Hệ thống chạy thực tế trên **Docker Compose** (7 containers: `kleer-n
 | :--- | :--- | :--- | :---: |
 | **Nguyễn Tấn Phát** | Mục 3.2 – Use Case Tổng thể | `L00_Overall_UseCase_Diagram.drawio` / `.png` | ⏳ Cần xuất `.png` & up lên Folder 3 |
 | **Bùi Hiếu Nhân** | Chức năng 1 – Tư vấn Routine (`L01`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ✅ Đủ `.drawio` + `.png` *(cần đóng góp ý Feedback)* |
-| **Lâm Trúc Uyên** | Chức năng 2 – Danh mục Sản phẩm (`L02`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ⚠️ Đủ file nhưng cần xuất lại `.png` **Light Mode** |
-| **Huỳnh Ngọc Nhã Uyên** | Chức năng 3 – Giỏ hàng Thông minh (`L03`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ✅ Đủ `.drawio` + `.png` *(cần đóng góp ý Feedback)* |
+| **Huỳnh Ngọc Nhã Uyên** | Chức năng 2 – Danh mục Sản phẩm (`L02`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ⚠️ Đủ file nhưng cần xuất lại `.png` **Light Mode** |
+| **Lâm Trúc Uyên** | Chức năng 3 – Giỏ hàng Thông minh (`L03`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ✅ Đủ `.drawio` + `.png` *(cần đóng góp ý Feedback)* |
 | **Trần Ngọc Minh Tuyền** | Chức năng 4 – Thanh toán Trực tuyến (`L04`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ✅ Đủ `.drawio` + `.png` *(đồng bộ tên lớp)* |
 | **Nguyễn Minh Trí** | Chức năng 5 – Xử lý Đơn hàng (`L05`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ✅ Đủ file `_Corrected_BW` *(chuẩn hóa tên `L05_*`)* |
 | **Nguyễn Ngọc Thảo Uyên** | Chức năng 6 – Hoàn tiền Store Credit (`L07`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | ✅ Đủ `.drawio` + `.png` *(chỉnh layout Sequence/Class)* |
