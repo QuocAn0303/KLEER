@@ -20,9 +20,11 @@ declare(strict_types=1);
  * Toan bo secret (URL, API key) doc tu bien moi truong, KHONG hardcode.
  */
 
-defined('ABSPATH') || exit;
+if (PHP_SAPI !== 'cli' && !defined('ABSPATH')) {
+    exit;
+}
 
-require_once __DIR__ . '/../../../../../wp-load.php';
+require_once dirname(__DIR__, 4) . '/wp-load.php';
 
 use Kleer\Services\OdooClient;
 use Kleer\Services\OdooStoreCreditService;
@@ -94,7 +96,7 @@ final class KleerAutoApproveStoreCredit
                 // DU DIEN KIEN: cap nhat trang thai
                 $vals = [
                     'x_studio_u_ieu_kien_7_ngay' => true,
-                    'x_studio_trang_thai_xu_ly' => 'Da cap ma',
+                    'x_studio_trang_thai_xu_ly' => 'Đã cấp mã',
                 ];
                 if ($daCoMa === '') {
                     $vals['x_studio_ma_store_credit'] = $this->generateStoreCreditCode();
@@ -121,7 +123,7 @@ final class KleerAutoApproveStoreCredit
                 // QUA 7 NGAY HOAC CHUA CO VAN DON: khong cap ma
                 $vals = [
                     'x_studio_u_ieu_kien_7_ngay' => false,
-                    'x_studio_trang_thai_xu_ly' => 'Tu choi',
+                    'x_studio_trang_thai_xu_ly' => 'Từ chối',
                 ];
                 $res = $this->client->call($model, 'write', [
                     'ids' => [$id],
@@ -157,7 +159,7 @@ final class KleerAutoApproveStoreCredit
     {
         $domain = [
             '|',
-            ['x_studio_trang_thai_xu_ly', '!=', 'Da cap ma'],
+            ['x_studio_trang_thai_xu_ly', '!=', 'Đã cấp mã'],
             ['x_studio_trang_thai_xu_ly', '=', false],
         ];
 
