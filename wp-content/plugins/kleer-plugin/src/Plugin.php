@@ -11,6 +11,7 @@ use Kleer\Services\CatalogFilterService;
 use Kleer\Services\ContactService;
 use Kleer\Services\HposService;
 use Kleer\Services\InstantRefundService;
+use Kleer\Services\OdooOrderSyncService;
 use Kleer\Services\OrderWebhookService;
 use Kleer\Services\ShippingZoneService;
 use Kleer\Support\Cache\CacheInvalidation;
@@ -46,6 +47,8 @@ final class Plugin
     private ?InstantRefundService $instantRefundService = null;
 
     private ?OrderWebhookService $orderWebhookService = null;
+
+    private ?OdooOrderSyncService $odooOrderSyncService = null;
 
 
     /**
@@ -181,6 +184,9 @@ final class Plugin
         $this->orderWebhookService = new OrderWebhookService();
         $this->orderWebhookService->register();
 
+        $this->odooOrderSyncService = new OdooOrderSyncService();
+        $this->odooOrderSyncService->register();
+
         (new HealthEndpoints())->register();
         (new SkinQuizEndpoints())->register();
     }
@@ -226,5 +232,10 @@ final class Plugin
     public function orderWebhookService(): ?OrderWebhookService
     {
         return $this->orderWebhookService;
+    }
+
+    public function odooOrderSyncService(): ?OdooOrderSyncService
+    {
+        return $this->odooOrderSyncService;
     }
 }

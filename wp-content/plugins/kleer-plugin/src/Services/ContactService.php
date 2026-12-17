@@ -6,10 +6,14 @@ defined('ABSPATH') || exit;
 final class ContactService
 {
     private LeadWebhookService $leadWebhookService;
+    private OdooLeadWebhookService $odooLeadWebhookService;
 
-    public function __construct(?LeadWebhookService $leadWebhookService = null)
-    {
+    public function __construct(
+        ?LeadWebhookService $leadWebhookService = null,
+        ?OdooLeadWebhookService $odooLeadWebhookService = null
+    ) {
         $this->leadWebhookService = $leadWebhookService ?? new LeadWebhookService();
+        $this->odooLeadWebhookService = $odooLeadWebhookService ?? new OdooLeadWebhookService();
     }
 
     public function register(): void
@@ -90,7 +94,10 @@ final class ContactService
         }
 
         $leadResult = $this->leadWebhookService->sendContactLead($fields);
+        $odooResult = $this->odooLeadWebhookService->sendContactLead($fields);
 
-        return ($mailSent || !empty($leadResult['sent'])) ? 'contact_sent' : 'contact_error';
+        return ($mailSent || !empty($leadResult['sent']) || !empty($odooResult['sent']))
+            ? 'contact_sent'
+            : 'contact_error';
     }
 }
