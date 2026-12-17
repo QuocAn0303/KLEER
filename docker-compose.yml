@@ -76,6 +76,7 @@ services:
       KLEER_ODOO_LEAD_WEBHOOK_URL: "${KLEER_ODOO_LEAD_WEBHOOK_URL:-}"
       KLEER_ODOO_TEAM_ID: "${KLEER_ODOO_TEAM_ID:-1}"
       KLEER_ODOO_TIMEOUT: "${KLEER_ODOO_TIMEOUT:-15}"
+      KLEER_ODOO_STORE_CREDIT_MODEL: "${KLEER_ODOO_STORE_CREDIT_MODEL:-}"
       # Public URL of the site. Drives WP_HOME/WP_SITEURL in wp-config.php so every
       # generated link uses this host. Change it in .env to move the site elsewhere.
       KLEER_SITE_URL: "${KLEER_SITE_URL:-http://localhost}"

@@ -1,0 +1,99 @@
+{
+  "name": "KLEER – Won Opportunity → Telegram + Odoo Note (B5.4 / A7e–f)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "kleer-odoo-won",
+        "responseMode": "onReceived",
+        "responseData": "success"
+      },
+      "id": "1",
+      "name": "Webhook: Odoo Won Opportunity",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1.1,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{$env.TELEGRAM_CHAT_ID}}",
+        "text": "={{'🎉 *KLEER – Cơ hội thắng (Won) trên Odoo*\n\n👤 Người tạo: ' + $json.create_uid[1] + '\n🤝 Cơ hội: ' + $json.name + '\n🏢 Khách hàng: ' + ($json.partner_id ? $json.partner_id[1] : 'Chưa có') + '\n💰 Doanh thu dự kiến: ' + $json.expected_revenue + ' ' + ($json.currency_id ? $json.currency_id[1] : 'VND') + '\n📅 Ngày thắng: ' + $json.date_won + '\n🔗 Đơn tham chiếu: ' + ($json.client_order_ref || '-') + '\n\nNội dung đã được ghi log chatter lên crm.lead trên Odoo.'}}",
+        "additionalFields": {}
+      },
+      "id": "2",
+      "name": "Telegram: Gửi chúc mừng",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion: 1",
+      "position": [460, 300],
+      "credentials": {
+        "telegramApi": {
+          "id": "1",
+          "name": "KLEER Telegram Bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "={{$env.ODOO_BASE_URL}}/json/2/crm.lead/create",
+        "method": "POST",
+        "authentication": "genericAuthType",
+        "genericAuthType": "headerAuth",
+        "sendBody": true,
+        "bodyContentType": "json",
+        "jsonParameters": true,
+        "options": {},
+        "body": "={{{\n  'vals_list': [[\n    {\n      'name': 'Telegram log: ' + $json.name,\n      'description': 'Đã gửi chúc mừng Telegram cho cơ hội Won: ' + $json.name + '. Người tạo: ' + $json.create_uid[1] + '. Khách hàng: ' + ($json.partner_id ? $json.partner_id[1] : 'Chưa có') + '. Doanh thu: ' + $json.expected_revenue + ' ' + ($json.currency_id ? $json.currency_id[1] : 'VND') + '.',\n      'team_id': {{$env.ODOO_TEAM_ID || 1}},\n      'type': 'lead'\n    }\n  ]]\n}}}",
+        "headerParameters": [
+          {
+            "name": "Authorization",
+            "value": "={{'bearer ' + $env.ODOO_API_KEY}}"
+          },
+          {
+            "name": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          }
+        ],
+        "responseFormat": "json"
+      },
+      "id": "3",
+      "name": "HTTP Request: Ghi log note lên crm.lead",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.1,
+      "position": [680, 300],
+      "credentials": {}
+    }
+  ],
+  "connections": {
+    "Webhook: Odoo Won Opportunity": {
+      "main": [
+        [
+          {
+            "node": "Telegram: Gửi chúc mừng",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Telegram: Gửi chúc mừng": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request: Ghi log note lên crm.lead",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {},
+  "versionId": "1",
+  "meta": {
+    "instanceId": "00000000-0000-0000-0000-000000000000",
+    "frontendVersion": "1.0.0"
+  },
+  "id": "kleer-won-telegram-workflow",
+  "tags": []
+}

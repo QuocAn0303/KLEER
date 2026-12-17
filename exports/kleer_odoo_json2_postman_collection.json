@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "KLEER Odoo JSON-2 API – crm.lead (B5.3)",
+    "description": "Collection test JSON-2 API Odoo trên model crm.lead. Toan bo secret su dung bien Postman: {{odoo_base_url}}, {{odoo_api_key}}. KHONG chua key/token thuc.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "1. search_read – Lấy danh sách cơ hội Won",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{odoo_api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"crm.lead\",\n  \"method\": \"search_read\",\n  \"kwargs\": {\n    \"domain\": [[\"stage_id\", \"=\", \"Won\"]],\n    \"fields\": [\"id\", \"name\", \"partner_id\", \"expected_revenue\", \"date_won\", \"client_order_ref\", \"team_id\"],\n    \"limit\": 10\n  }\n}"
+        },
+        "url": {
+          "raw": "{{odoo_base_url}}/json/2/crm.lead/search_read",
+          "host": ["{{odoo_base_url}}"],
+          "path": ["json", "2", "crm.lead", "search_read"]
+        },
+        "description": "Goi JSON-2 crm.lead/search_read lay danh sach cac co hoi o trang thai Won (da dong)."
+      }
+    },
+    {
+      "name": "2. create – Tạo lead \"Lead tạo từ Postman\"",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{odoo_api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"crm.lead\",\n  \"method\": \"create\",\n  \"kwargs\": {\n    \"vals_list\": [{\n      \"name\": \"Lead tạo từ Postman\",\n      \"contact_name\": \"KLEER Demo\",\n      \"email_from\": \"demo.kleer@example.com\",\n      \"description\": \"Lead test tao tu Postman collection B5.3. KHONG xoa.\",\n      \"team_id\": 1,\n      \"type\": \"lead\"\n    }]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{odoo_base_url}}/json/2/crm.lead/create",
+          "host": ["{{odoo_base_url}}"],
+          "path": ["json", "2", "crm.lead", "create"]
+        },
+        "description": "Tao mot crm.lead moi qua JSON-2 create. Ket qua tra ve ID lead da tao de dung cho request tiep theo."
+      }
+    },
+    {
+      "name": "3. write – Đổi expected_revenue",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{odoo_api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"crm.lead\",\n  \"method\": \"write\",\n  \"kwargs\": {\n    \"ids\": [{{lead_id}}],\n    \"vals\": {\n      \"expected_revenue\": 5000000,\n      \"description\": \"Cap nhat tu Postman B5.3 – doi expected_revenue.\"\n    }\n  }\n}"
+        },
+        "url": {
+          "raw": "{{odoo_base_url}}/json/2/crm.lead/write",
+          "host": ["{{odoo_base_url}}"],
+          "path": ["json", "2", "crm.lead", "write"]
+        },
+        "description": "Cap nhat expected_revenue cua lead (id can duoc lay tu ket qua request 2). Thay {{lead_id}} bang ID lead thuc te."
+      }
+    },
+    {
+      "name": "4. Request cố tình lỗi (ví dụ)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json; charset=utf-8"
+          },
+          {
+            "key": "Authorization",
+            "value": "Bearer {{odoo_api_key}}"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"model\": \"crm.lead\",\n  \"method\": \"create\",\n  \"kwargs\": {\n    \"vals_list\": [{\n      \"name\": \"Lead lỗi test\",\n      \"email_from\": \"khong-phai-email\"\n    }]\n  }\n}"
+        },
+        "url": {
+          "raw": "{{odoo_base_url}}/json/2/crm.lead/create",
+          "host": ["{{odoo_base_url}}"],
+          "path": ["json", "2", "crm.lead", "create"]
+        },
+        "description": "Request co tinh loi: gui email_from khong hop le ('khong-phai-email'). Odoo co the tra loi HTTP 200 nhan da nhan nhung ko tao record neu co ràng buoc, hoac HTTP 400/500 neu co validation.\n\nNguyen nhan: payload thieu cac field bat buoc hoac email khong dung dinh dang.\nCach sua: Bo sung email hop le va cac field bat buoc (vd: name, partner_id, team_id), kiem tra tra lai Odoo server log."
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "odoo_base_url",
+      "value": "https://edu-uit-crm-aurafarming.odoo.com",
+      "type": "any"
+    },
+    {
+      "key": "odoo_api_key",
+      "value": "<NHAP_API_KEY_TAI_DAY>",
+      "type": "any"
+    },
+    {
+      "key": "lead_id",
+      "value": "1",
+      "type": "any"
+    }
+  ]
+}

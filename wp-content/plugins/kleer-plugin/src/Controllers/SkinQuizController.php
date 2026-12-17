@@ -7,6 +7,7 @@ namespace Kleer\Controllers;
 use Kleer\Controllers\Concerns\ValidatesJsonPayload;
 use Kleer\Repositories\WooCommerceProductRepository;
 use Kleer\Services\LeadWebhookService;
+use Kleer\Services\OdooLeadWebhookService;
 use Kleer\Services\QuizEngineService;
 use Kleer\Exceptions\RoutineUnavailableException;
 use Kleer\Support\Validation\JsonSchema;
@@ -32,14 +33,17 @@ class SkinQuizController
 
     private QuizEngineService $quizEngineService;
     private LeadWebhookService $leadWebhookService;
+    private OdooLeadWebhookService $odooLeadWebhookService;
 
     public function __construct(
         ?QuizEngineService $quizEngineService = null,
-        ?LeadWebhookService $leadWebhookService = null
+        ?LeadWebhookService $leadWebhookService = null,
+        ?OdooLeadWebhookService $odooLeadWebhookService = null
     ) {
         $this->quizEngineService = $quizEngineService
             ?? new QuizEngineService(new WooCommerceProductRepository());
         $this->leadWebhookService = $leadWebhookService ?? new LeadWebhookService();
+        $this->odooLeadWebhookService = $odooLeadWebhookService ?? new OdooLeadWebhookService();
     }
 
     /**
@@ -132,6 +136,22 @@ class SkinQuizController
                     $result,
                     (string) ($validatedPayload['session_id'] ?? '')
                 );
+
+                try {
+                    $odooLeadResult = $this->odooLeadWebhookService->sendQuizLead(
+                        $validatedPayload['lead'],
+                        $result
+                    );
+                    if (empty($odooLeadResult['sent']) && ($odooLeadResult['reason'] ?? '') !== 'not_configured') {
+                        $this->logOdoo(
+                            'warning',
+                            'Không gửi được lead Skin Quiz sang Odoo: ' . (string) ($odooLeadResult['reason'] ?? 'unknown')
+                        );
+                    }
+                } catch (\Throwable $e) {
+                    // Fail-open: Odoo lỗi/timeout không được làm hỏng kết quả Skin Quiz.
+                    $this->logOdoo('error', 'Lỗi gửi lead Skin Quiz sang Odoo: ' . $e->getMessage());
+                }
             }
             return new WP_REST_Response($result, 200);
         } catch (\InvalidArgumentException $e) {
@@ -241,5 +261,20 @@ class SkinQuizController
             'status' => 400,
             'errors' => [['pointer' => $pointer, 'keyword' => 'quiz_answers', 'message' => $message]],
         ]);
+    }
+
+    /**
+     * Ghi log tích hợp Odoo vào source kleer-odoo (fail-open nếu logger không khả dụng).
+     */
+    private function logOdoo(string $level, string $message): void
+    {
+        if (function_exists('wc_get_logger')) {
+            wc_get_logger()->log($level, $message, ['source' => 'kleer-odoo']);
+            return;
+        }
+
+        if (function_exists('error_log')) {
+            error_log('[kleer-odoo][' . $level . '] ' . $message);
+        }
     }
 }

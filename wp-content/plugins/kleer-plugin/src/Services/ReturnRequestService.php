@@ -28,6 +28,8 @@ final class ReturnRequestService
         }
         $lock = 'kleer_credit_lock_' . $id;
         if (!add_option($lock, time(), '', false)) return false;
+        $requestData = [];
+        $savedOrder = null;
         try {
             $order = wc_get_order($id);
             if (!$order || !hash_equals(strtolower($order->get_billing_email()), strtolower($email))) return false;
@@ -35,18 +37,103 @@ final class ReturnRequestService
             if (is_array($existing) && !empty($existing['status'])) return true;
             $completed = $order->get_date_completed();
             if (!$order->has_status('completed') || !$completed || $completed->getTimestamp() > time() || time() - $completed->getTimestamp() > 7 * DAY_IN_SECONDS || (float) $order->get_total_refunded() > 0 || (float) $order->get_total() <= 0 || $order->get_currency() !== get_woocommerce_currency() || $order->get_meta('_kleer_credit_coupon_id')) return false;
-            $order->update_meta_data(self::META, [
+            $requestData = [
                 'token' => wp_generate_uuid4(), 'status' => 'pending', 'requested_at' => time(),
                 'tracking' => $tracking, 'reason' => $reason, 'amount' => $order->get_total(),
                 'currency' => $order->get_currency(), 'decision_note' => '',
-            ]);
+            ];
+            $order->update_meta_data(self::META, $requestData);
             $order->update_meta_data('_kleer_return_tracking', $tracking);
             $order->update_meta_data('_kleer_return_reason', $reason);
             $order->save();
             $order->add_order_note('KLEER: Tiếp nhận yêu cầu đổi trả, chờ duyệt. Lý do: ' . $reason . '. Mã vận đơn trả: ' . $tracking);
+            $savedOrder = $order;
             return true;
         } finally {
             delete_option($lock);
+            if ($savedOrder !== null && $requestData !== []) {
+                $this->notifyOdooStoreCredit($savedOrder, $requestData);
+            }
+        }
+    }
+
+    /**
+     * Đẩy yêu cầu đổi trả sang Odoo Studio (model Store Credit trong .env).
+     * Fail-open: lỗi Odoo không làm hỏng thao tác gửi form của khách.
+     *
+     * @param array<string, mixed> $request
+     */
+    private function notifyOdooStoreCredit(object $order, array $request): void
+    {
+        try {
+            if (!class_exists(OdooStoreCreditService::class)) {
+                return;
+            }
+            $service = new OdooStoreCreditService();
+            if (!$service->isConfigured()) {
+                return;
+            }
+
+            $orderId = method_exists($order, 'get_id') ? (int) $order->get_id() : 0;
+            $firstName = method_exists($order, 'get_billing_first_name') ? (string) $order->get_billing_first_name() : '';
+            $lastName = method_exists($order, 'get_billing_last_name') ? (string) $order->get_billing_last_name() : '';
+            $customerName = method_exists($order, 'get_formatted_billing_full_name')
+                ? (string) $order->get_formatted_billing_full_name()
+                : trim($firstName . ' ' . $lastName);
+
+            $result = $service->sendReturnRequest([
+                'order_id' => $orderId,
+                'order_number' => method_exists($order, 'get_order_number') ? (string) $order->get_order_number() : (string) $orderId,
+                'customer_name' => $customerName,
+                'email' => method_exists($order, 'get_billing_email') ? (string) $order->get_billing_email() : '',
+                'phone' => method_exists($order, 'get_billing_phone') ? (string) $order->get_billing_phone() : '',
+                'reason' => (string) ($request['reason'] ?? ''),
+                'tracking' => (string) ($request['tracking'] ?? ''),
+                'amount' => (float) ($request['amount'] ?? 0),
+                'currency' => (string) ($request['currency'] ?? ''),
+                'status' => (string) ($request['status'] ?? 'pending'),
+                'requested_at' => (int) ($request['requested_at'] ?? 0),
+            ]);
+
+            if (method_exists($order, 'update_meta_data')) {
+                if (!empty($result['sent'])) {
+                    $order->update_meta_data('_kleer_odoo_store_credit_sync_status', 'synced');
+                    $order->update_meta_data('_kleer_odoo_store_credit_channel', (string) ($result['channel'] ?? 'json2'));
+                    if (!empty($result['recordId'])) {
+                        $order->update_meta_data('_kleer_odoo_store_credit_record_id', (string) $result['recordId']);
+                    }
+                    if (!empty($result['requestCode'])) {
+                        $order->update_meta_data('_kleer_odoo_store_credit_code', (string) $result['requestCode']);
+                    }
+                } else {
+                    $order->update_meta_data(
+                        '_kleer_odoo_store_credit_sync_status',
+                        'failed:' . (string) ($result['reason'] ?? 'unknown')
+                    );
+                }
+                if (method_exists($order, 'save_meta_data')) {
+                    $order->save_meta_data();
+                } elseif (method_exists($order, 'save')) {
+                    $order->save();
+                }
+            }
+
+            if (empty($result['sent'])) {
+                $this->logOdoo('warning', 'Không gửi được yêu cầu Store Credit sang Odoo: ' . (string) ($result['reason'] ?? 'unknown'));
+            }
+        } catch (\Throwable $e) {
+            $this->logOdoo('error', 'Lỗi gửi yêu cầu Store Credit sang Odoo: ' . $e->getMessage());
+        }
+    }
+
+    private function logOdoo(string $level, string $message): void
+    {
+        if (function_exists('wc_get_logger')) {
+            wc_get_logger()->log($level, $message, ['source' => 'kleer-odoo']);
+            return;
+        }
+        if (function_exists('error_log')) {
+            error_log('[kleer-odoo][' . $level . '] ' . $message);
         }
     }
 
