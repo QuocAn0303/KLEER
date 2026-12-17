@@ -93,7 +93,35 @@ class SkinQuizController
                 }
             }
 
-            $result = $this->quizEngineService->processSubmission($validatedPayload, $version);
+            $tier = null;
+            if (method_exists($request, 'get_param')) {
+                $paramTier = $request->get_param('tier');
+                if (is_string($paramTier)) {
+                    $candidateTier = strtolower(trim($paramTier));
+                    if ($candidateTier !== '') {
+                        if (!in_array($candidateTier, QuizEngineService::VALID_TIERS, true)) {
+                            return new WP_Error(
+                                'kleer_invalid_tier',
+                                __('Mức ngân sách không hợp lệ. Chỉ chấp nhận "budget", "balanced" hoặc "premium".', 'kleer-plugin'),
+                                [
+                                    'status' => 400,
+                                ]
+                            );
+                        }
+                        $tier = $candidateTier;
+                    }
+                } elseif ($paramTier !== null) {
+                    return new WP_Error(
+                        'kleer_invalid_tier',
+                        __('Mức ngân sách không hợp lệ. Chỉ chấp nhận "budget", "balanced" hoặc "premium".', 'kleer-plugin'),
+                        [
+                            'status' => 400,
+                        ]
+                    );
+                }
+            }
+
+            $result = $this->quizEngineService->processSubmission($validatedPayload, $version, $tier);
             $result = $this->presentRecommendedProducts($result);
             if (JsonSchema::validate($result, JsonSchema::fromFile('quiz-submission-response.schema.json'))->isInvalid()) {
                 throw new \RuntimeException('Invalid routine response contract.');
@@ -160,7 +188,7 @@ class SkinQuizController
             $products[$index]['cardBottomBg'] = $card['cardBottomBg'];
             $products[$index]['cardAccent'] = $card['cardAccent'];
             $products[$index]['image'] = $card['image'];
-            $products[$index]['skinLabel'] = $card['skinLabel'];
+            $products[$index]['skinLabel'] = $this->localizeSkinLabel($card['skinTypes'] ?? [], (string) $card['skinLabel']);
             $products[$index]['inciBadge'] = $card['inciBadge'];
             $products[$index]['inciGroup'] = $card['inciGroup'];
             $products[$index]['priceFormatted'] = $card['priceFormatted'];
@@ -169,6 +197,42 @@ class SkinQuizController
         $result['data']['recommended_products'] = $products;
 
         return $result;
+    }
+
+    /**
+     * Chuẩn hóa nhãn loại da hiển thị cho khách hàng từ slug taxonomy.
+     *
+     * @param list<string> $skinSlugs
+     */
+    private function localizeSkinLabel(array $skinSlugs, string $fallback): string
+    {
+        $labels = [
+            'sensitive'      => 'Da nhạy cảm',
+            'dry'            => 'Da khô',
+            'combination'    => 'Da hỗn hợp',
+            'oily'           => 'Da dầu',
+            'normal'         => 'Da thường',
+            'all_skin_types' => 'Mọi loại da',
+        ];
+
+        $localized = [];
+        foreach ($skinSlugs as $slug) {
+            $slug = strtolower(trim((string) $slug));
+            if (isset($labels[$slug]) && !in_array($labels[$slug], $localized, true)) {
+                $localized[] = $labels[$slug];
+            }
+        }
+
+        if (in_array('Mọi loại da', $localized, true) || count($localized) >= 5) {
+            return 'Mọi loại da';
+        }
+
+        if ($localized === []) {
+            $fallback = trim($fallback);
+            return $fallback !== '' ? $fallback : 'Mọi loại da';
+        }
+
+        return implode(' · ', array_slice($localized, 0, 2));
     }
 
     private function answerError(string $pointer, string $message): WP_Error

@@ -3,7 +3,7 @@
  * Path: wp-content/themes/kleer-theme/assets/js/quiz.js
  *
  * Layer: Frontend Presentation / REST API Integration
- * Contract: POST /wp-json/kleer/v1/skin-quiz?version=v4
+ * Contract: POST /wp-json/kleer/v1/skin-quiz?version=v4[&tier=budget|balanced|premium]
  *           questions q1..q6, option codes 1A..6C (khớp QuizQuestions::getV4Questions()).
  */
 (function () {
@@ -85,6 +85,13 @@
         sunscreen: 'Chống nắng',
     };
 
+    const TIERS = [
+        { key: null, label: 'Tất cả', hint: 'Mọi mức giá' },
+        { key: 'budget', label: 'Tiết kiệm', hint: 'Đến 150.000đ' },
+        { key: 'balanced', label: 'Cân bằng', hint: '150.000đ – 350.000đ' },
+        { key: 'premium', label: 'Cao cấp', hint: 'Trên 350.000đ' },
+    ];
+
     const LETTERS = ['A', 'B', 'C', 'D', 'E'];
     const SKIN_SLUG_BY_TYPE = {
         oily: 'da-dau',
@@ -94,13 +101,35 @@
         sensitive: 'da-nhay-cam',
     };
 
+    const SAFE_DISCLAIMER = 'Gợi ý được cá nhân hóa theo câu trả lời của bạn và chỉ mang tính tham khảo, không thay thế tư vấn của bác sĩ da liễu. Hãy thử sản phẩm trên một vùng da nhỏ trước khi dùng cho toàn mặt.';
+    const INTERNAL_DISCLAIMER_PATTERN = /(bản nháp|phê duyệt|\bpo\b|draft|approval)/i;
+
     const escapeHtml = (value) => {
         const map = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;' };
         return String(value === null || value === undefined ? '' : value)
             .replace(/[&<>"']/g, (character) => map[character]);
     };
 
+    const decoder = document.createElement('textarea');
+    const decodeEntities = (value) => {
+        decoder.innerHTML = String(value === null || value === undefined ? '' : value);
+        return decoder.value;
+    };
+
     const formatMoney = (value) => `${Math.round(Number(value) || 0).toLocaleString('vi-VN')}đ`;
+
+    const safeHex = (value, fallback) => {
+        const text = String(value || '').trim();
+        return /^#[0-9a-f]{3,8}$/i.test(text) ? text : fallback;
+    };
+
+    const sanitizeDisclaimer = (value) => {
+        const text = decodeEntities(value || '').trim();
+        if (!text || INTERNAL_DISCLAIMER_PATTERN.test(text)) {
+            return SAFE_DISCLAIMER;
+        }
+        return text;
+    };
 
     const LEAF_PATH = 'M20.5 3.5C20.5 3.5 13.5 3.5 8.5 8.5C3.5 13.5 2.5 21.5 2.5 21.5C2.5 21.5 10.5 20.5 15.5 15.5C20.5 10.5 20.5 3.5 20.5 3.5Z';
     const LEAF_STEM = 'M2.5 21.5L11.5 12.5';
@@ -153,9 +182,11 @@
             this.answers = {};
             this.isTransitioning = false;
             this.isSubmitting = false;
+            this.isTierLoading = false;
+            this.selectedTier = null;
+            this.currentData = null;
 
             this.cfg = window.kleerAjax || {};
-            this.endpoint = this.buildEndpoint();
         }
 
         init() {
@@ -178,15 +209,18 @@
             }
         }
 
-        buildEndpoint() {
+        buildEndpoint(tier = null) {
             const base = this.cfg.rest_url || '/wp-json/kleer/v1/';
 
             try {
                 const url = new URL(`${String(base).replace(/\/+$/, '')}/skin-quiz`, window.location.origin);
                 url.searchParams.set('version', 'v4');
+                if (tier) {
+                    url.searchParams.set('tier', tier);
+                }
                 return url.toString();
             } catch (error) {
-                return '/wp-json/kleer/v1/skin-quiz?version=v4';
+                return `/wp-json/kleer/v1/skin-quiz?version=v4${tier ? `&tier=${encodeURIComponent(tier)}` : ''}`;
             }
         }
 
@@ -387,6 +421,52 @@
             return { provided: true, lead };
         }
 
+        buildPayload(lead = null) {
+            const payload = {
+                session_id: this.sessionId(),
+                consent: { policy_accepted: true, marketing_opt_in: false },
+                context: {
+                    locale: 'vi-VN',
+                    device: window.innerWidth < 768 ? 'mobile' : (window.innerWidth < 1024 ? 'tablet' : 'desktop'),
+                },
+                answers: QUESTIONS.map((question) => ({
+                    question_id: question.id,
+                    answer: this.answers[question.id],
+                })),
+            };
+            if (lead) {
+                payload.lead = lead;
+            }
+            return payload;
+        }
+
+        async requestRoutine(tier, lead = null) {
+            const payload = this.buildPayload(lead);
+            const response = await fetch(this.buildEndpoint(tier), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'X-WP-Nonce': this.cfg.rest_nonce || '',
+                    'X-KLEER-Session': payload.session_id,
+                },
+                body: JSON.stringify(payload),
+            });
+
+            const json = await response.json().catch(() => null);
+
+            if (!response.ok) {
+                const message = (json && (json.message || (json.data && json.data.message)))
+                    || `Máy chủ trả về lỗi HTTP ${response.status}.`;
+                throw new Error(message);
+            }
+
+            if (!json || json.status !== 'ok' || !json.data) {
+                throw new Error('Dữ liệu phác đồ trả về không đúng định dạng.');
+            }
+
+            return json.data;
+        }
+
         async submit() {
             if (this.isSubmitting) {
                 return;
@@ -408,52 +488,17 @@
             }
 
             this.isSubmitting = true;
-            this.setNote('Đang phân tích câu trả lời và xây dựng Routine phù hợp...');
+            this.setNote('Đang phân tích câu trả lời và xây dựng phác đồ phù hợp...');
 
             const submitButton = document.getElementById('quiz-submit-btn');
             if (submitButton) {
                 submitButton.disabled = true;
-            }
-
-            const payload = {
-                session_id: this.sessionId(),
-                consent: { policy_accepted: true, marketing_opt_in: false },
-                context: {
-                    locale: 'vi-VN',
-                    device: window.innerWidth < 768 ? 'mobile' : (window.innerWidth < 1024 ? 'tablet' : 'desktop'),
-                },
-                answers: QUESTIONS.map((question) => ({
-                    question_id: question.id,
-                    answer: this.answers[question.id],
-                })),
-            };
-            if (leadResult.lead) {
-                payload.lead = leadResult.lead;
+                submitButton.textContent = 'ĐANG PHÂN TÍCH...';
             }
 
             try {
-                const response = await fetch(this.endpoint, {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        'X-WP-Nonce': this.cfg.rest_nonce || '',
-                        'X-KLEER-Session': payload.session_id,
-                    },
-                    body: JSON.stringify(payload),
-                });
-
-                const json = await response.json().catch(() => null);
-
-                if (!response.ok) {
-                    const message = (json && json.message) || `Máy chủ trả về lỗi HTTP ${response.status}.`;
-                    throw new Error(message);
-                }
-
-                if (!json || json.status !== 'ok' || !json.data) {
-                    throw new Error('Dữ liệu phác đồ trả về không đúng định dạng.');
-                }
-
-                this.renderResult(json.data);
+                const data = await this.requestRoutine(this.selectedTier, leadResult.lead);
+                this.renderResult(data, this.selectedTier, { scroll: true });
             } catch (error) {
                 console.error('[KLEER] quiz submission failed:', error);
                 this.setNote(`${error.message} Vui lòng thử lại sau ít phút.`);
@@ -467,14 +512,122 @@
             }
         }
 
-        renderResult(data) {
-            const profile = data.skin_profile || {};
-            const products = Array.isArray(data.recommended_products) ? data.recommended_products : [];
-            const warnings = Array.isArray(data.warnings) ? data.warnings : [];
+        buildResultHeading(profile) {
+            const label = decodeEntities(profile.label || '').trim();
+            const sensitiveBadge = profile.is_sensitive
+                ? '<span class="quiz-result__profile-badge">Ưu tiên dịu nhẹ</span>'
+                : '';
 
+            return `
+                <div class="quiz-result__heading">
+                    <p class="quiz-result__eyebrow">PHÁC ĐỒ CÁ NHÂN HÓA</p>
+                    <h3 class="quiz-result__title">Phác đồ dành riêng cho bạn</h3>
+                    <div class="quiz-result__profile">
+                        <span class="quiz-result__profile-dot" aria-hidden="true"></span>
+                        <span>${escapeHtml(label || 'Hồ sơ làn da của bạn')}</span>
+                        ${sensitiveBadge}
+                    </div>
+                </div>
+            `;
+        }
+
+        buildTierSelector(activeTier, disabled = false) {
+            const activeKey = activeTier || '';
+            return `
+                <div class="quiz-tier">
+                    <div class="quiz-tier__head">
+                        <span class="quiz-tier__label">Mức ngân sách</span>
+                        <span class="quiz-tier__hint">Chọn mức phù hợp để điều chỉnh phác đồ</span>
+                    </div>
+                    <div class="quiz-tier__options" role="group" aria-label="Mức ngân sách">
+                        ${TIERS.map((tier) => {
+                            const key = tier.key || '';
+                            const pressed = key === activeKey;
+                            return `
+                                <button type="button"
+                                    class="quiz-tier__btn"
+                                    data-tier="${escapeHtml(key)}"
+                                    aria-pressed="${pressed ? 'true' : 'false'}"
+                                    ${disabled ? 'disabled' : ''}>
+                                    <strong>${escapeHtml(tier.label)}</strong>
+                                    <span>${escapeHtml(tier.hint)}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        renderTierLoading(tier) {
+            const profile = (this.currentData && this.currentData.skin_profile) || {};
+            this.result.innerHTML = `
+                ${this.buildResultHeading(profile)}
+                ${this.buildTierSelector(tier, true)}
+                <div class="quiz-result__loading" aria-busy="true" aria-live="polite">
+                    <p class="quiz-result__loading-text">Đang điều chỉnh phác đồ theo mức ngân sách...</p>
+                    <div class="quiz-skeleton-grid" aria-hidden="true">
+                        <div class="quiz-skeleton-card"></div>
+                        <div class="quiz-skeleton-card"></div>
+                        <div class="quiz-skeleton-card"></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        renderProductCard(product, index) {
+            const stepKey = String(product.routine_step || '');
+            const stepLabel = STEP_NAMES[stepKey] || 'Chăm sóc da';
+            const name = decodeEntities(product.name || 'Sản phẩm');
+            const image = typeof product.image === 'string' ? product.image : '';
+            const price = Number(product.price) || 0;
+            const priceLabel = decodeEntities(product.priceFormatted || '').trim()
+                || (price > 0 ? formatMoney(price) : 'Liên hệ');
+            const skinLabel = decodeEntities(product.skinLabel || '').trim();
+            const inciBadge = decodeEntities(product.inciBadge || '').trim();
+            const reason = decodeEntities(product.reason || '').trim();
+            const top = safeHex(product.cardTopBg, '#dce8dc');
+            const bottom = safeHex(product.cardBottomBg, '#6f9177');
+            const accent = safeHex(product.cardAccent, '#1e4627');
+
+            return `
+                <article class="quiz-product-card"
+                    style="--quiz-card-top:${top};--quiz-card-bottom:${bottom};--quiz-card-accent:${accent}">
+                    <div class="quiz-product-card__media">
+                        <span class="quiz-product-card__step">Bước ${index + 1}</span>
+                        ${image
+                            ? `<img src="${escapeHtml(image)}" alt="${escapeHtml(name)}" loading="lazy" decoding="async">`
+                            : '<span class="quiz-product-card__placeholder" aria-hidden="true">KLEER</span>'}
+                    </div>
+                    <div class="quiz-product-card__body">
+                        <p class="quiz-product-card__eyebrow">${escapeHtml(stepLabel)}</p>
+                        <h4 class="quiz-product-card__name">${escapeHtml(name)}</h4>
+                        ${(skinLabel || inciBadge) ? `
+                            <div class="quiz-product-card__chips">
+                                ${skinLabel ? `<span class="quiz-chip">${escapeHtml(skinLabel)}</span>` : ''}
+                                ${inciBadge ? `<span class="quiz-chip quiz-chip--inci">${escapeHtml(inciBadge)}</span>` : ''}
+                            </div>
+                        ` : ''}
+                        ${reason ? `<p class="quiz-product-card__reason">${escapeHtml(reason)}</p>` : ''}
+                        <div class="quiz-product-card__footer">
+                            <span class="quiz-product-card__price">${escapeHtml(priceLabel)}</span>
+                        </div>
+                    </div>
+                </article>
+            `;
+        }
+
+        renderResult(data, tier = null, options = {}) {
             if (!this.result) {
                 return;
             }
+
+            const profile = data.skin_profile || {};
+            const products = Array.isArray(data.recommended_products) ? data.recommended_products : [];
+
+            this.currentData = data;
+            this.selectedTier = tier;
+            this.root.classList.add('is-result-mode');
 
             this.stage.hidden = true;
             if (this.leadBox) {
@@ -487,58 +640,193 @@
                 this.progressFill.style.width = '100%';
             }
 
-            const itemsHtml = products.length
-                ? products.map((product, index) => {
-                    const step = STEP_NAMES[product.routine_step] || product.routine_step || 'Chăm sóc da';
-                    const meta = [product.inciBadge, product.skinLabel].filter(Boolean).join(' · ');
-                    const price = Number(product.price) > 0 ? formatMoney(product.price) : '';
-                    return `
-                        <li class="quiz-result__item">
-                            <span class="quiz-result__step">Bước ${index + 1} · ${escapeHtml(step)}</span>
-                            <span class="quiz-result__name">${escapeHtml(product.name)}</span>
-                            <span class="quiz-result__price">${escapeHtml(price)}</span>
-                            ${meta ? `<span class="quiz-result__meta">${escapeHtml(meta)}</span>` : ''}
-                        </li>
-                    `;
-                }).join('')
-                : '<li class="quiz-result__item"><span class="quiz-result__name">Kho sản phẩm đang được cập nhật. Vui lòng quay lại sau ít phút.</span></li>';
-
-            const warningsHtml = warnings.length
-                ? `<div class="quiz-result__warn">${warnings.map((warning) => escapeHtml(warning)).join('<br>')}</div>`
+            const noticeHtml = options.notice
+                ? `<div class="quiz-result__notice" role="alert">${escapeHtml(options.notice)}</div>`
                 : '';
+            const tierSelector = this.buildTierSelector(tier);
+            const shopUrl = escapeHtml(this.cfg.shop_url || '/shop/');
+
+            let contentHtml;
+            if (products.length) {
+                const total = products.reduce((sum, product) => sum + (Number(product.price) || 0), 0);
+                const discountHint = products.length >= 3
+                    ? '<span class="quiz-result__save">Giảm 15% khi thêm trọn bộ</span>'
+                    : '';
+                contentHtml = `
+                    <div class="quiz-products">
+                        ${products.map((product, index) => this.renderProductCard(product, index)).join('')}
+                    </div>
+                    <div class="quiz-result__summary">
+                        <div>
+                            <span class="quiz-result__summary-label">Tạm tính · ${products.length} sản phẩm</span>
+                            <strong class="quiz-result__total">${escapeHtml(formatMoney(total))}</strong>
+                            ${discountHint}
+                        </div>
+                        <p class="quiz-result__summary-note">Thêm trọn bộ vào giỏ để giữ đúng các bước trong phác đồ. Bạn có thể điều chỉnh số lượng trước khi thanh toán.</p>
+                    </div>
+                    <div class="quiz-result__actions">
+                        <button type="button" class="quiz-submit-btn" id="quiz-add-bundle">
+                            THÊM TRỌN BỘ VÀO GIỎ
+                        </button>
+                        <button type="button" class="quiz-result__btn-ghost" id="quiz-restart">
+                            LÀM LẠI CHẨN ĐOÁN
+                        </button>
+                        <a class="quiz-result__link" href="${shopUrl}">Xem tất cả sản phẩm</a>
+                    </div>
+                `;
+            } else {
+                contentHtml = `
+                    <div class="quiz-result__empty">
+                        <p class="quiz-result__empty-title">Chưa có sản phẩm phù hợp ở mức ngân sách này</p>
+                        <p class="quiz-result__empty-desc">Bạn có thể chọn mức ngân sách khác ở phía trên hoặc làm lại chẩn đoán để nhận gợi ý phù hợp.</p>
+                        <div class="quiz-result__actions quiz-result__actions--center">
+                            <button type="button" class="quiz-result__btn-ghost" id="quiz-restart">
+                                LÀM LẠI CHẨN ĐOÁN
+                            </button>
+                            <a class="quiz-result__link" href="${shopUrl}">Xem tất cả sản phẩm</a>
+                        </div>
+                    </div>
+                `;
+            }
 
             this.result.innerHTML = `
-                <div class="quiz-result__head">
-                    <h3 class="quiz-result__title">Phác đồ dành riêng cho bạn</h3>
-                    <span class="quiz-result__label">${escapeHtml(profile.label || 'Hồ sơ làn da')}</span>
-                </div>
-                <ul class="quiz-result__list">${itemsHtml}</ul>
-                ${warningsHtml}
-                <div class="quiz-result__actions">
-                    <button type="button" class="quiz-submit-btn" id="quiz-add-bundle" ${products.length ? '' : 'disabled'}>
-                        THÊM TRỌN BỘ VÀO ROUTINE (1 CHẠM)
-                    </button>
-                    <a class="btn btn--white" href="${escapeHtml(this.cfg.shop_url || '/shop/')}">XEM TẤT CẢ SẢN PHẨM</a>
-                </div>
-                <p class="quiz-result__disclaimer">${escapeHtml(data.disclaimer || 'Vui lòng thử trước sản phẩm 24 giờ trên vùng da quai hàm.')}</p>
+                ${this.buildResultHeading(profile)}
+                ${noticeHtml}
+                ${tierSelector}
+                ${contentHtml}
+                <p class="quiz-result__disclaimer">${escapeHtml(sanitizeDisclaimer(data.disclaimer))}</p>
             `;
 
-            const bundleButton = this.result.querySelector('#quiz-add-bundle');
-            if (bundleButton) {
-                bundleButton.addEventListener('click', () => {
-                    const ids = products
-                        .map((product) => parseInt(product.id, 10))
-                        .filter((id) => Number.isInteger(id) && id > 0);
+            this.bindTierButtons();
+            this.bindResultActions(products);
 
-                    if (ids.length && window.KleerCart && typeof window.KleerCart.addBundle === 'function') {
-                        window.KleerCart.addBundle(ids);
-                    }
+            if (options.scroll) {
+                window.requestAnimationFrame(() => {
+                    this.result.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
             }
 
             this.applySkinMatch(profile);
-
             window.dispatchEvent(new CustomEvent('kleer:quizCompleted', { detail: data }));
+        }
+
+        bindTierButtons(disabled = false) {
+            if (!this.result) {
+                return;
+            }
+            this.result.querySelectorAll('.quiz-tier__btn').forEach((button) => {
+                button.addEventListener('click', () => {
+                    if (disabled || this.isTierLoading) {
+                        return;
+                    }
+                    const rawTier = button.getAttribute('data-tier') || '';
+                    const nextTier = rawTier === '' ? null : rawTier;
+                    this.changeTier(nextTier);
+                });
+            });
+        }
+
+        bindResultActions(products) {
+            const bundleButton = this.result.querySelector('#quiz-add-bundle');
+            if (bundleButton) {
+                bundleButton.addEventListener('click', async () => {
+                    const ids = products
+                        .map((product) => parseInt(product.id, 10))
+                        .filter((id) => Number.isInteger(id) && id > 0);
+
+                    if (!ids.length) {
+                        return;
+                    }
+
+                    if (window.KleerCart && typeof window.KleerCart.addBundle === 'function') {
+                        const originalLabel = bundleButton.textContent;
+                        bundleButton.disabled = true;
+                        bundleButton.textContent = 'ĐANG THÊM VÀO GIỎ...';
+                        try {
+                            await window.KleerCart.addBundle(ids);
+                            bundleButton.textContent = 'ĐÃ THÊM VÀO GIỎ';
+                            window.setTimeout(() => {
+                                if (bundleButton.isConnected) {
+                                    bundleButton.disabled = false;
+                                    bundleButton.textContent = originalLabel;
+                                }
+                            }, 1800);
+                        } catch (error) {
+                            bundleButton.disabled = false;
+                            bundleButton.textContent = originalLabel;
+                        }
+                    }
+                });
+            }
+
+            const restartButton = this.result.querySelector('#quiz-restart');
+            if (restartButton) {
+                restartButton.addEventListener('click', () => this.restart());
+            }
+        }
+
+        async changeTier(tier) {
+            if (this.isTierLoading || this.selectedTier === tier || !this.currentData) {
+                return;
+            }
+
+            const previousData = this.currentData;
+            const previousTier = this.selectedTier;
+
+            this.isTierLoading = true;
+            this.selectedTier = tier;
+            this.renderTierLoading(tier);
+
+            try {
+                const data = await this.requestRoutine(tier, null);
+                this.isTierLoading = false;
+                this.renderResult(data, tier);
+            } catch (error) {
+                console.error('[KLEER] tier switch failed:', error);
+                this.isTierLoading = false;
+                this.selectedTier = previousTier;
+                this.renderResult(previousData, previousTier, {
+                    notice: 'Không thể tải mức ngân sách này. Vui lòng thử lại.',
+                });
+            }
+        }
+
+        restart() {
+            this.answers = {};
+            this.index = 0;
+            this.isTransitioning = false;
+            this.isSubmitting = false;
+            this.isTierLoading = false;
+            this.selectedTier = null;
+            this.currentData = null;
+
+            this.root.classList.remove('is-result-mode');
+            this.result.hidden = true;
+            this.result.innerHTML = '';
+            this.stage.hidden = false;
+            this.stage.classList.remove('is-fading-out', 'is-fading-in-prep');
+
+            const existingSubmit = document.getElementById('quiz-submit-btn');
+            if (existingSubmit) {
+                existingSubmit.remove();
+            }
+
+            if (this.leadBox) {
+                this.leadBox.hidden = true;
+            }
+            if (this.leadNameInput) {
+                this.leadNameInput.value = '';
+            }
+            if (this.leadPhoneInput) {
+                this.leadPhoneInput.value = '';
+            }
+            if (this.leadEmailInput) {
+                this.leadEmailInput.value = '';
+            }
+
+            this.setNote('');
+            this.renderQuestion(0);
+            this.root.scrollIntoView({ behavior: 'smooth', block: 'start' });
         }
 
         applySkinMatch(profile) {

@@ -168,6 +168,24 @@ class WooCommerceProductRepository implements QuizProductRepositoryInterface
 
         $catalog = [];
 
+        $stepLabels = [
+            'makeup_remover' => 'Tẩy trang',
+            'cleanser'       => 'Làm sạch',
+            'toner'          => 'Toner',
+            'serum'          => 'Serum',
+            'treatment'      => 'Đặc trị',
+            'moisturizer'    => 'Dưỡng ẩm',
+            'sunscreen'      => 'Chống nắng',
+        ];
+        $concernLabels = [
+            'acne'       => 'mụn',
+            'dark_spots' => 'thâm sạm',
+            'aging'      => 'lão hóa',
+            'pores'      => 'lỗ chân lông',
+            'soothing'   => 'làm dịu da',
+            'hydration'  => 'cấp ẩm',
+        ];
+
         foreach ($wcProducts as $p) {
             $id = $p->get_id();
 
@@ -234,6 +252,12 @@ class WooCommerceProductRepository implements QuizProductRepositoryInterface
                 || in_array('sensitive', $skinTypes, true)
                 || (function_exists('get_post_meta') && $this->metaFlag(get_post_meta($id, '_kleer_gentle_fallback', true)));
 
+            $localizedConcerns = $this->localizedTermList($concerns, $concernLabels);
+            $stepReason = sprintf('Phù hợp cho bước %s trong phác đồ của bạn', $stepLabels[$step] ?? $step);
+            if ($localizedConcerns !== []) {
+                $stepReason .= ', hỗ trợ ' . implode(', ', array_slice($localizedConcerns, 0, 2));
+            }
+
             $catalog[] = [
                 'id'                 => $id,
                 'name'               => $p->get_name(),
@@ -247,7 +271,7 @@ class WooCommerceProductRepository implements QuizProductRepositoryInterface
                 'active_ingredients' => $activeIngredients,
                 'image_url'          => $imageUrl,
                 'permalink'          => $permalink,
-                'reason'             => sprintf('Sản phẩm chuẩn WooCommerce khớp với bước %s.', $step),
+                'reason'             => $stepReason . '.',
             ];
         }
 
@@ -294,5 +318,21 @@ class WooCommerceProductRepository implements QuizProductRepositoryInterface
     private function metaFlag(mixed $value): bool
     {
         return in_array(strtolower(trim((string) $value)), ['1', 'yes', 'true', 'on'], true);
+    }
+
+    /**
+     * @param list<string> $terms
+     * @param array<string, string> $labels
+     * @return list<string>
+     */
+    private function localizedTermList(array $terms, array $labels): array
+    {
+        $out = [];
+        foreach ($terms as $term) {
+            if (isset($labels[$term])) {
+                $out[] = $labels[$term];
+            }
+        }
+        return array_values(array_unique($out));
     }
 }

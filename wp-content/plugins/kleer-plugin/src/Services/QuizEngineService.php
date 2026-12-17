@@ -21,11 +21,16 @@ defined('ABSPATH') || exit;
  *                 truy vấn sản phẩm theo Custom Taxonomies và thực thi Safe Fallback.
  *                 Hỗ trợ đồng thời:
  *                   - v1: Chuẩn 5 câu hỏi hiện hành (legacy).
- *                   - v4: Bản nháp 6 câu / 27 lựa chọn của PO (đang dùng trên UI để nghiệm thu).
+ *                   - v4: Phiên bản 6 câu / 27 lựa chọn (giữ định danh v4-draft để tương thích hợp đồng API).
+ *                 Hỗ trợ lọc theo mức ngân sách budget/balanced/premium cho v4.
  * Boundary: Không xử lý HTTP request/response trực tiếp; có thể tái sử dụng qua CLI/REST/GraphQL.
  */
 class QuizEngineService
 {
+    public const VALID_TIERS = ['budget', 'balanced', 'premium'];
+    private const TIER_BUDGET_MAX = 150000;
+    private const TIER_BALANCED_MAX = 350000;
+
     private ?ProductRepositoryInterface $repository;
 
     /**
@@ -59,18 +64,20 @@ class QuizEngineService
      *
      * @param array<string, mixed> $payload Dữ liệu gửi lên đã được validate qua JSON Schema
      * @param string|null $version Phiên bản nghiệp vụ ('v1' hoặc 'v4')
+     * @param string|null $tier Mức ngân sách cho v4: 'budget' | 'balanced' | 'premium' (null = không lọc giá)
      * @return array<string, mixed>
      */
-    public function processSubmission(array $payload, ?string $version = null): array
+    public function processSubmission(array $payload, ?string $version = null, ?string $tier = null): array
     {
         $resolvedVersion = $version ?? (string) ($payload['version'] ?? 'v1');
+        $tier = self::normalizeTier($tier);
         $answers = is_array($payload['answers'] ?? null) ? $payload['answers'] : [];
 
         // Ràng buộc nghiệp vụ: validate câu hỏi & đáp án hợp lệ, reject payload sai
         $this->validateSubmissionAnswers($answers, $resolvedVersion);
 
         if ($resolvedVersion === 'v4') {
-            return $this->processSubmissionV4($payload);
+            return $this->processSubmissionV4($payload, $tier);
         }
 
         return $this->processSubmissionV1($payload);
@@ -236,15 +243,16 @@ class QuizEngineService
     }
 
     /**
-     * Xử lý luồng v4 (Bản nháp 6 câu / 27 lựa chọn của PO Phát).
+     * Xử lý luồng v4 (6 câu / 27 lựa chọn, có lọc ngân sách tùy chọn).
      *
      * @param array<string, mixed> $payload
      * @return array<string, mixed>
      */
-    public function processSubmissionV4(array $payload): array
+    public function processSubmissionV4(array $payload, ?string $tier = null): array
     {
         $answers = is_array($payload['answers'] ?? null) ? $payload['answers'] : [];
         $eval = $this->calculateSkinProfileV4($answers);
+        $tier = self::normalizeTier($tier);
 
         $catalog = $this->resolveCatalog(true);
 
@@ -254,7 +262,8 @@ class QuizEngineService
             $eval['primary_concern'],
             $eval['routine_steps_requested'],
             $eval['uses_sunscreen_makeup'],
-            $catalog
+            $catalog,
+            $tier
         );
 
         $submissionId = $this->generateSubmissionId($payload['session_id'] ?? '');
@@ -278,7 +287,7 @@ class QuizEngineService
                 'recommended_products' => $recommendation['products'],
                 'missing_steps' => $recommendation['missing_steps'],
                 'warnings' => $recommendation['warnings'],
-                'disclaimer' => 'Bản nháp phác đồ 6 bước v4 (đang chờ PO Nguyễn Tấn Phát phê duyệt chính thức). Vui lòng thử trước sản phẩm 24h trên vùng da quai hàm.',
+                'disclaimer' => 'Gợi ý được cá nhân hóa theo câu trả lời của bạn và chỉ mang tính tham khảo, không thay thế tư vấn của bác sĩ da liễu. Hãy thử sản phẩm trên một vùng da nhỏ trước khi dùng cho toàn mặt.',
             ],
         ];
     }
@@ -368,7 +377,7 @@ class QuizEngineService
             'dark_spots' => 'Thâm / Nám',
             'aging'      => 'Lão hóa',
             'pores'      => 'Lỗ chân lông',
-            'none'       => 'Không',
+            'none'       => 'Duy trì da khỏe',
         ];
 
         $code = $primarySkinType . '_' . $primaryConcern . ($isSensitive ? '_sensitive' : '');
@@ -399,6 +408,7 @@ class QuizEngineService
      * Đề xuất Routine 2..6 bước theo đúng quy tắc chọn bước và xếp hạng v4.
      *
      * @param list<array<string, mixed>> $catalog
+     * @param string|null $tier Mức ngân sách tùy chọn: 'budget' | 'balanced' | 'premium'
      * @return array{selected_steps: list<string>, products: list<array<string, mixed>>, missing_steps: list<string>, warnings: list<string>}
      */
     public function recommendRoutineV4(
@@ -407,8 +417,11 @@ class QuizEngineService
         string $primaryConcern,
         int $requestedSteps,
         bool $usesSunscreenMakeup,
-        array $catalog
+        array $catalog,
+        ?string $tier = null
     ): array {
+        $tier = self::normalizeTier($tier);
+
         // 1. Xác định hạng nền của từng bước
         // Sữa rửa mặt (1), Chống nắng (2), Tẩy trang (2.1), Serum (3), Toner (4), Dưỡng ẩm (5)
         $stepRanks = [
@@ -475,7 +488,8 @@ class QuizEngineService
                 $isSensitive,
                 $primaryConcern,
                 $catalog,
-                $selectedProductIds
+                $selectedProductIds,
+                $tier
             );
 
             if ($product !== null) {
@@ -517,6 +531,7 @@ class QuizEngineService
      *
      * @param list<array<string, mixed>> $catalog
      * @param list<int> $excludeIds
+     * @param string|null $tier
      * @return array<string, mixed>|null
      */
     private function findBestProductForStepV4(
@@ -525,10 +540,14 @@ class QuizEngineService
         bool $isSensitive,
         string $primaryConcern,
         array $catalog,
-        array $excludeIds
+        array $excludeIds,
+        ?string $tier = null
     ): ?array {
-        // Lọc sản phẩm đúng bước, phù hợp loại da khách và chưa chọn
-        $candidates = array_values(array_filter($catalog, static function (array $item) use ($step, $skinType, $excludeIds): bool {
+        // Lọc sản phẩm đúng bước, đúng ngân sách, phù hợp loại da khách và chưa chọn
+        $candidates = array_values(array_filter($catalog, static function (array $item) use ($step, $skinType, $excludeIds, $tier): bool {
+            if (!self::productMatchesTier((int) ($item['price'] ?? 0), $tier)) {
+                return false;
+            }
             $primaryStep = (string) ($item['routine_step'] ?? '');
             $secondaryStep = (string) ($item['secondary_step'] ?? '');
 
@@ -902,5 +921,34 @@ class QuizEngineService
         }
 
         return (int) (abs(crc32($sessionId)) % 900000) + 100000;
+    }
+
+    private static function normalizeTier(?string $tier): ?string
+    {
+        if ($tier === null) {
+            return null;
+        }
+
+        $tier = strtolower(trim($tier));
+        if ($tier === '') {
+            return null;
+        }
+
+        if (!in_array($tier, self::VALID_TIERS, true)) {
+            throw new \InvalidArgumentException(sprintf('Mức ngân sách không hợp lệ "%s". Chỉ chấp nhận budget, balanced hoặc premium.', $tier));
+        }
+
+        return $tier;
+    }
+
+    private static function productMatchesTier(int $price, ?string $tier): bool
+    {
+        return match ($tier) {
+            null => true,
+            'budget' => $price <= self::TIER_BUDGET_MAX,
+            'balanced' => $price > self::TIER_BUDGET_MAX && $price <= self::TIER_BALANCED_MAX,
+            'premium' => $price > self::TIER_BALANCED_MAX,
+            default => true,
+        };
     }
 }

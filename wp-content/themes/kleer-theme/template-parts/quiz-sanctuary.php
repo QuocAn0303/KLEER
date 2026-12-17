@@ -16,6 +16,11 @@ if (!defined('ABSPATH')) {
                 <p class="quiz-sanctuary__eyebrow">CHẨN ĐOÁN DA · 6 CÂU HỎI</p>
                 <h2 class="quiz-sanctuary__title">Làn da của bạn đang cần gì?</h2>
                 <p class="quiz-sanctuary__desc">Sáu câu hỏi ngắn để nhận phác đồ chăm sóc da unisex tối giản, khoa học, kèm danh sách sản phẩm gợi ý từ chuyên gia KLEER.</p>
+                <ul class="quiz-sanctuary__meta" aria-label="Thông tin bài chẩn đoán">
+                    <li>6 câu hỏi</li>
+                    <li>Khoảng 2 phút</li>
+                    <li>Cá nhân hóa theo ngân sách</li>
+                </ul>
 
                 <div class="quiz-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quiz-progress-track">
                     <div class="quiz-progress-fill" id="quiz-progress-fill"></div>
@@ -29,7 +34,7 @@ if (!defined('ABSPATH')) {
                     aria-live="polite"
                 ></div>
 
-                <div class="quiz-result" id="quiz-result" hidden></div>
+                <div class="quiz-result" id="quiz-result" aria-live="polite" hidden></div>
 
                 <div class="quiz-lead-capture" id="quiz-lead-capture" hidden>
                     <p class="quiz-lead-capture__title">Nhận phác đồ &amp; tư vấn riêng từ chuyên gia KLEER (tùy chọn)</p>

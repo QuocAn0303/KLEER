@@ -152,7 +152,7 @@ function enqueue_assets(): void
             'kleer-quiz',
             get_template_directory_uri() . '/assets/js/quiz.js',
             ['kleer-routine-cart'],
-            KLEER_THEME_VERSION,
+            (string) filemtime(__DIR__ . '/assets/js/quiz.js'),
             true
         );
     }
