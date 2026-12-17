@@ -3,7 +3,10 @@
  * KLEER - Import 500+ SKUs into WooCommerce
  *
  * Chạy trực tiếp qua PHP CLI:
- * docker exec kleer-php php /var/www/html/tools/import_500_skus.php
+ * docker exec kleer-php php /var/www/html/tools/import_500_skus.php [đường-dẫn-csv]
+ *
+ * Mặc định dùng data/woocommerce_500_skus.csv; có thể truyền file CSV khác
+ * (ví dụ data/woocommerce_quiz_46_skus.csv) làm tham số đầu tiên.
  */
 
 // Đảm bảo không giới hạn bộ nhớ và thời gian thực thi cho import
@@ -108,13 +111,13 @@ foreach ($webp_files as $file) {
 echo "   -> Tổng số ảnh WebP sẵn sàng: " . count($image_map) . " (Tạo mới: {$new_attachments})\n";
 
 // 3. Đọc CSV và Import sản phẩm
-$csv_file = __DIR__ . '/../data/woocommerce_500_skus.csv';
+$csv_file = $argv[1] ?? __DIR__ . '/../data/woocommerce_500_skus.csv';
 if (!file_exists($csv_file)) {
     echo "[ERROR] File CSV không tồn tại: {$csv_file}\n";
     exit(1);
 }
 
-echo "\n[3/4] Bắt đầu đọc và nạp sản phẩm từ woocommerce_500_skus.csv...\n";
+echo "\n[3/4] Bắt đầu đọc và nạp sản phẩm từ " . basename($csv_file) . "...\n";
 $handle = fopen($csv_file, 'r');
 if (!$handle) {
     echo "[ERROR] Không thể mở file CSV!\n";
@@ -324,6 +327,13 @@ echo "\n[4/4] Tối ưu và cập nhật các bảng chỉ mục WooCommerce...\
 wc_update_product_lookup_tables();
 wc_delete_product_transients();
 delete_transient('wc_products_onsale');
+
+if (class_exists(\Kleer\Support\Cache\KleerCache::class)) {
+    $cache = \Kleer\Support\Cache\KleerCache::fromEnvironment();
+    $cache->flush(\Kleer\Support\Cache\KleerCache::GROUP_PRODUCTS);
+    $cache->flush(\Kleer\Support\Cache\KleerCache::GROUP_API);
+    $cache->flushRuntime();
+}
 
 echo "\n========================================\n";
 echo "           KẾT QUẢ IMPORT               \n";
