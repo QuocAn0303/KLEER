@@ -20,14 +20,14 @@
 
 | STT | Họ và Tên | MSSV | Vai trò dự án (Role) | Phần phụ trách trong Báo cáo & Hệ thống |
 | :-: | :--- | :---: | :--- | :--- |
-| **1** | **Nguyễn Tấn Phát** | *(Điền MSSV)* | Nhóm trưởng (PO & BA) | Phụ trách **Chương 1** (Giới thiệu), **Chương 2** (Phân tích yêu cầu & Khảo sát), **Mục 3.1** (Use Case Tổng thể), **Chương 5** (Demo & Báo cáo), **Chương 6**, **Chương 7**, **Phụ lục** & Tổng hợp Báo cáo. |
+| **1** | **Nguyễn Tấn Phát** | *(Điền MSSV)* | Nhóm trưởng (PO & BA) | Phụ trách **Chương 1** (Giới thiệu), **Chương 2** (Phân tích yêu cầu & Khảo sát), **Mục 3.2** (Use Case Tổng thể), **Chương 5** (Demo và Báo cáo), **Chương 6**, **Chương 7**, **Phụ lục** & Tổng hợp Báo cáo. |
 | **2** | **Lê Nguyễn Quốc An** | *(Điền MSSV)* | Scrum Master & DevOps | Phụ trách **Chương 4** (Thiết kế hệ thống: 4.1 Kiến trúc 3-Tier & Layered OOP, 4.2 Thiết kế CSDL 3NF & WooCommerce HPOS, 4.3 Thiết kế UI/UX tổng thể) & Hạ tầng Docker/Redis/CI-CD. |
-| **3** | **Bùi Hiếu Nhân** | *(Điền MSSV)* | Plugin Dev 1 (Backend Quiz, REST) | Phụ trách **Chương 3 – Mục 3.2 (Chức năng 1):** *Tư vấn Routine (Skin Quiz & REST API)*. |
-| **4** | **Huỳnh Ngọc Nhã Uyên** | *(Điền MSSV)* | Theme Dev 1 (Catalog, UI) | Phụ trách **Chương 3 – Mục 3.3 (Chức năng 2):** *Danh mục Sản phẩm (Catalog, PDP & Bộ lọc AJAX)*. |
-| **5** | **Lâm Trúc Uyên** | *(Điền MSSV)* | Theme Dev 2 (Cart/Quiz UX) | Phụ trách **Chương 3 – Mục 3.4 (Chức năng 3):** *Giỏ hàng Thông minh (1-Click Routine 15% & Cảnh báo xung đột hoạt chất)*. |
-| **6** | **Trần Ngọc Minh Tuyền** | *(Điền MSSV)* | Integration Dev (Payment, Mail, API) | Phụ trách **Chương 3 – Mục 3.5 (Chức năng 4):** *Thanh toán Trực tuyến (COD, VietQR, VNPay Sandbox)* & Tự động hóa REST API Postman/Newman. |
-| **7** | **Nguyễn Minh Trí** | *(Điền MSSV)* | Plugin Dev 2 (HPOS, Data) | Phụ trách **Chương 3 – Mục 3.6 (Chức năng 5):** *Xử lý Đơn hàng (HPOS Fulfillment & Email Hóa đơn QR)*. |
-| **8** | **Nguyễn Ngọc Thảo Uyên** | *(Điền MSSV)* | QA & Automation | Phụ trách **Chương 3 – Mục 3.7 (Chức năng 6):** *Hoàn tiền Store Credit (Đổi trả 7 ngày & Hoàn tiền nhanh 3 bước)* & Kiểm thử tự động E2E/RPA. |
+| **3** | **Bùi Hiếu Nhân** | *(Điền MSSV)* | Plugin Dev 1 (Backend Quiz, REST) | Phụ trách **Chương 3 – Chức năng 1:** *Tư vấn Routine (Skin Quiz & REST API)* (Mục 3.1.1 $\rightarrow$ 3.6.1). |
+| **4** | **Huỳnh Ngọc Nhã Uyên** | *(Điền MSSV)* | Theme Dev 1 (Catalog, UI) | Phụ trách **Chương 3 – Chức năng 2:** *Danh mục Sản phẩm (Catalog, PDP & Bộ lọc AJAX)* (Mục 3.1.2 $\rightarrow$ 3.6.2). |
+| **5** | **Lâm Trúc Uyên** | *(Điền MSSV)* | Theme Dev 2 (Cart/Quiz UX) | Phụ trách **Chương 3 – Chức năng 3:** *Giỏ hàng Thông minh (1-Click Routine 15% & Cảnh báo xung đột hoạt chất)* (Mục 3.1.3 $\rightarrow$ 3.6.3). |
+| **6** | **Trần Ngọc Minh Tuyền** | *(Điền MSSV)* | Integration Dev (Payment, Mail, API) | Phụ trách **Chương 3 – Chức năng 4:** *Thanh toán Trực tuyến (COD, VietQR, VNPay Sandbox)* (Mục 3.1.4 $\rightarrow$ 3.6.4) & Tự động hóa REST API Postman/Newman. |
+| **7** | **Nguyễn Minh Trí** | *(Điền MSSV)* | Plugin Dev 2 (HPOS, Data) | Phụ trách **Chương 3 – Chức năng 5:** *Xử lý Đơn hàng (HPOS Fulfillment & Email Hóa đơn QR)* (Mục 3.1.5 $\rightarrow$ 3.6.5). |
+| **8** | **Nguyễn Ngọc Thảo Uyên** | *(Điền MSSV)* | QA & Automation | Phụ trách **Chương 3 – Chức năng 6:** *Hoàn tiền Store Credit (Đổi trả 7 ngày & Hoàn tiền nhanh 3 bước)* (Mục 3.1.6 $\rightarrow$ 3.6.6) & Kiểm thử tự động E2E/RPA. |
 
 > *Ghi chú phân công:* Theo khung môn học EC312, 6 thành viên trực tiếp đảm nhận 6 chức năng cốt lõi độc lập trong Chương 3 (mỗi thành viên phụ trách trọn bộ 5 biểu đồ UML 2.5 + đặc tả Use Case cho 1 chức năng), 1 thành viên phụ trách kiến trúc/CSDL/UI-UX/DevOps (Chương 4) và Nhóm trưởng tổng hợp yêu cầu, Use Case tổng thể, kịch bản Demo End-to-End và hoàn thiện báo cáo.
 
@@ -94,9 +94,9 @@ Mọi quy trình nghiệp vụ của KLEER được thiết kế dựa trên **4
 Báo cáo gồm 7 chương và 3 phụ lục theo đúng cấu trúc chuẩn của học phần EC312:
 * **Chương 1 – Giới thiệu:** Lý do chọn đề tài, 4 nguồn tham chiếu thực tế, mục tiêu nghiên cứu 3 cấp độ và phạm vi hệ thống.
 * **Chương 2 – Phân tích yêu cầu:** Mô tả bài toán, Lean Canvas, SWOT, khảo sát nhu cầu người dùng thực tế, 10 yêu cầu chức năng (FR) và 6 yêu cầu phi chức năng (NFR).
-* **Chương 3 – Mô hình hóa hệ thống:** Trình bày Use Case tổng thể và mô hình hóa trọn vẹn **6 chức năng cốt lõi** theo từng phân hệ phụ trách (mỗi chức năng gồm Đặc tả Use Case 8 trường và đủ 5 loại biểu đồ UML 2.5: *Use Case, Activity, Class, Sequence, State Machine*).
+* **Chương 3 – Mô hình hóa hệ thống:** Hệ thống hóa đầy đủ 5 loại biểu đồ UML 2.5 (*Activity, Use Case tổng thể & đặc tả 8 trường, Class, Sequence, State Machine*) cho **6 chức năng cốt lõi**.
 * **Chương 4 – Thiết kế hệ thống:** So sánh 6 mô hình kiến trúc, thiết kế 3-Tier Docker & Layered OOP, thiết kế CSDL 2 tầng (3NF + HPOS) và thiết kế UI/UX (Sitemap, 6 màn hình khách hàng + giao diện quản trị `/wp-admin`).
-* **Chương 5 – Demo & Báo cáo kết quả thực nghiệm:** Chuẩn hóa kho 513 SKU, kịch bản Demo End-to-End 7 luồng (gồm cả RPA) và bảng tổng hợp kết quả kiểm thử thực tế.
+* **Chương 5 – Demo và Báo cáo:** Chuẩn hóa kho 513 SKU, kịch bản Demo End-to-End 7 luồng (gồm cả RPA) và bảng tổng hợp kết quả kiểm thử thực tế.
 * **Chương 6 – Kết luận và hướng phát triển:** Tổng kết kết quả, điểm sáng tạo, so sánh KLEER với Shopee/Hasaki/Curology và 4 hướng mở rộng.
 * **Chương 7 – Tài liệu tham khảo & Phụ lục:** Danh mục trích dẫn chuẩn `[1]`–`[10]`, Danh mục REST/AJAX Endpoints (Phụ lục A), Checklist bàn giao sơ đồ (Phụ lục B) và Nhật ký làm việc nhóm (Phụ lục C).
 
@@ -164,24 +164,24 @@ Nhóm thực hiện khảo sát thực tế qua Google Form từ ngày **15/12/2
 
 ### 2.3. Các yêu cầu chức năng (Functional Requirements)
 
-| Mã YC | Tên yêu cầu chức năng | Mô tả chi tiết nghiệp vụ | Chức năng Ch3 | Nguồn tham chiếu (REF) |
-| :---: | :--- | :--- | :---: | :--- |
-| **FR-01** | **Trắc nghiệm Chẩn đoán Da (Skin Quiz)** | Giao diện trắc nghiệm tương tác 6 câu hỏi khảo sát độ dầu/khô, mức nhạy cảm, vấn đề da ưu tiên, độ dài Routine (2–6 bước), thói quen chống nắng/trang điểm và xác nhận đồng thuận chính sách. | Chức năng 1 | **Curology** (`curology.com`) |
-| **FR-02** | **Đề xuất Phác đồ Cá nhân hóa (Routine Engine)** | Chấm điểm trọng số từ câu trả lời (ưu tiên khi hòa điểm: *Nhạy cảm > Khô > Hỗn hợp > Dầu > Thường*), tự động loại bỏ sản phẩm chứa hoạt chất mạnh khi mức nhạy cảm cao ($\ge 4$), và kích hoạt cơ chế dự phòng an toàn (**Safe Fallback**) với sản phẩm lành tính khi hết hàng. | Chức năng 1 | **Curology** & **INCIDecoder** |
-| **FR-03** | **Khám phá Danh mục & Xem Chi tiết Sản phẩm (Catalog & PDP)** | Hiển thị danh mục **513 SKU** phân trang chuẩn UX, trang chi tiết sản phẩm (PDP) hiển thị nhãn phân loại da liễu, bảng thành phần đầy đủ (Full INCI), cảnh báo hoạt chất mạnh và sản phẩm gợi ý bổ sung không xung đột. | Chức năng 2 | **Hasaki** (`hasaki.vn`) |
-| **FR-04** | **Lọc Sản phẩm Đa tiêu chí (Catalog Multi-Filter & AJAX)** | Lọc kết hợp theo *Loại da*, *Vấn đề da*, *Bước Routine*, *Hoạt chất INCI*, *Sắp xếp*, *Tìm kiếm* và *Khoảng giá*, đồng bộ tham số URL. | Chức năng 2 | **Hasaki** & **INCIDecoder** |
-| **FR-05** | **Thêm nhanh Trọn bộ Routine vào Giỏ (1-Click Routine to Cart)** | Thêm đồng loạt 2–6 sản phẩm từ kết quả Quiz vào giỏ hàng qua AJAX chỉ với 1 lần nhấn, cập nhật ngăn kéo giỏ hàng không tải lại trang. | Chức năng 3 | **Curology** |
-| **FR-06** | **Chiết khấu Tự động Combo Routine 15% (Dynamic Bundle Discount)** | Tự động đếm số bước dưỡng da khác nhau trong giỏ; khi đạt **$\ge 3$ bước**, tự động áp dụng mức giảm **15% Combo Routine**; tự động gỡ bỏ nếu giảm xuống $< 3$ bước. | Chức năng 3 | Guided Bundling |
-| **FR-07** | **Cảnh báo Xung đột Hoạt chất (Ingredient Conflict Warning)** | Quét danh sách hoạt chất của toàn bộ sản phẩm trong giỏ; hiển thị cảnh báo mềm tại ngăn kéo giỏ hàng, trang Giỏ hàng và trang Thanh toán khi phát hiện đồng thời **AHA/BHA** và **Retinoids**. | Chức năng 3 | **INCIDecoder** (`incidecoder.com`) |
-| **FR-08** | **Đặt hàng, Tính phí Vận chuyển & Thanh toán Đa kênh** | Form Checkout tinh gọn 6 trường + chọn địa giới VN 2 cấp 2025, tính phí ship theo 2 vùng (TP.HCM `20.000₫` / Toàn quốc `35.000₫` / Freeship $\ge 500.000₫$) và 3 cổng thanh toán: **COD**, **VietQR EMVCo/NAPAS 247**, **VNPay Sandbox (`HMAC-SHA512`)**. | Chức năng 4 | **Hasaki**, **VNPay**, **Napas VietQR** |
-| **FR-09** | **Quản lý Vòng đời Đơn hàng HPOS & Hóa đơn Điện tử QR** | Lưu đơn trên cấu trúc bảng phẳng **WooCommerce HPOS**, tự động trừ/hoàn tồn kho, gửi Email hóa đơn HTML nhúng ảnh sản phẩm & mã QR tra cứu qua SMTP (`kleer-mailer`), hỗ trợ tự động hóa quản trị RPA. | Chức năng 5 | **Hasaki** & **WooCommerce HPOS** |
-| **FR-10** | **Đổi trả 7 ngày & Hoàn tiền nhanh Store Credit (3-Step Instant Refund)** | Đơn *Hoàn thành* $\le 7$ ngày $\rightarrow$ Bước 1: Khách gửi yêu cầu trả hàng $\rightarrow$ Bước 2: Admin duyệt trên màn hình đơn hàng HPOS $\rightarrow$ Bước 3: Khách nhập mã vận đơn trả ($\ge 6$ ký tự) $\rightarrow$ Tự động chuyển trạng thái *Đã hoàn tiền*, cấp ngay mã **Store Credit 100%** (khóa theo email) và gửi Email HTML thông báo. | Chức năng 6 | **Shopee** (`help.shopee.vn`) & **Hasaki** |
+| ID | Requirement (Yêu cầu) | Mô tả (Description) |
+| :---: | :--- | :--- |
+| **FR-01** | **Trắc nghiệm Chẩn đoán Da (Skin Quiz)** | Giao diện trắc nghiệm tương tác 6 câu hỏi khảo sát độ dầu/khô, mức nhạy cảm, vấn đề da ưu tiên, độ dài Routine (2–6 bước), thói quen chống nắng/trang điểm và xác nhận đồng thuận chính sách. |
+| **FR-02** | **Đề xuất Phác đồ Cá nhân hóa (Routine Engine)** | Chấm điểm trọng số từ câu trả lời (ưu tiên khi hòa điểm: *Nhạy cảm > Khô > Hỗn hợp > Dầu > Thường*), tự động loại bỏ sản phẩm chứa hoạt chất mạnh khi mức nhạy cảm cao ($\ge 4$), và kích hoạt cơ chế dự phòng an toàn (**Safe Fallback**) với sản phẩm lành tính khi hết hàng. |
+| **FR-03** | **Khám phá Danh mục & Xem Chi tiết Sản phẩm (Catalog & PDP)** | Hiển thị danh mục **513 SKU** phân trang chuẩn UX, trang chi tiết sản phẩm (PDP) hiển thị nhãn phân loại da liễu, bảng thành phần đầy đủ (Full INCI), cảnh báo hoạt chất mạnh và sản phẩm gợi ý bổ sung không xung đột. |
+| **FR-04** | **Lọc Sản phẩm Đa tiêu chí (Catalog Multi-Filter & AJAX)** | Lọc kết hợp theo *Loại da*, *Vấn đề da*, *Bước Routine*, *Hoạt chất INCI*, *Sắp xếp*, *Tìm kiếm* và *Khoảng giá*, đồng bộ tham số URL. |
+| **FR-05** | **Thêm nhanh Trọn bộ Routine vào Giỏ (1-Click Routine to Cart)** | Thêm đồng loạt 2–6 sản phẩm từ kết quả Quiz vào giỏ hàng qua AJAX chỉ với 1 lần nhấn, cập nhật ngăn kéo giỏ hàng không tải lại trang. |
+| **FR-06** | **Chiết khấu Tự động Combo Routine 15% (Dynamic Bundle Discount)** | Tự động đếm số bước dưỡng da khác nhau trong giỏ; khi đạt **$\ge 3$ bước**, tự động áp dụng mức giảm **15% Combo Routine**; tự động gỡ bỏ nếu giảm xuống $< 3$ bước. |
+| **FR-07** | **Cảnh báo Xung đột Hoạt chất (Ingredient Conflict Warning)** | Quét danh sách hoạt chất của toàn bộ sản phẩm trong giỏ; hiển thị cảnh báo mềm tại ngăn kéo giỏ hàng, trang Giỏ hàng và trang Thanh toán khi phát hiện đồng thời **AHA/BHA** và **Retinoids**. |
+| **FR-08** | **Đặt hàng, Tính phí Vận chuyển & Thanh toán Đa kênh** | Form Checkout tinh gọn 6 trường + chọn địa giới VN 2 cấp 2025, tính phí ship theo 2 vùng (TP.HCM `20.000₫` / Toàn quốc `35.000₫` / Freeship $\ge 500.000₫$) và 3 cổng thanh toán: **COD**, **VietQR EMVCo/NAPAS 247**, **VNPay Sandbox (`HMAC-SHA512`)**. |
+| **FR-09** | **Quản lý Vòng đời Đơn hàng HPOS & Hóa đơn Điện tử QR** | Lưu đơn trên cấu trúc bảng phẳng **WooCommerce HPOS**, tự động trừ/hoàn tồn kho, gửi Email hóa đơn HTML nhúng ảnh sản phẩm & mã QR tra cứu qua SMTP (`kleer-mailer`), hỗ trợ tự động hóa quản trị RPA. |
+| **FR-10** | **Đổi trả 7 ngày & Hoàn tiền nhanh Store Credit (3-Step Instant Refund)** | Đơn *Hoàn thành* $\le 7$ ngày $\rightarrow$ Bước 1: Khách gửi yêu cầu trả hàng $\rightarrow$ Bước 2: Admin duyệt trên màn hình đơn hàng HPOS $\rightarrow$ Bước 3: Khách nhập mã vận đơn trả ($\ge 6$ ký tự) $\rightarrow$ Tự động chuyển trạng thái *Đã hoàn tiền*, cấp ngay mã **Store Credit 100%** (khóa theo email) và gửi Email HTML thông báo. |
 
 ---
 
 ### 2.4. Các yêu cầu phi chức năng (Non-Functional Requirements)
 
-| Mã YC | Nhóm tiêu chí | Mô tả chi tiết & Chỉ số đo lường (SLA / Metric) |
+| ID | Requirement (Yêu cầu) | Mô tả (Description) |
 | :---: | :--- | :--- |
 | **NFR-01** | **Hiệu năng (Performance)** | • Dịch vụ tư vấn Skin Quiz: phản hồi **$< 300\text{ ms}$**.<br>• Bộ lọc sản phẩm AJAX: phản hồi **$< 200\text{ ms}$**.<br>• Lưu trữ đơn hàng bằng **WooCommerce HPOS** kết hợp **Redis Object Cache** giúp giảm tải truy vấn cơ sở dữ liệu. |
 | **NFR-02** | **Bảo mật (Security)** | • Chống giả mạo yêu cầu (CSRF) bằng **Nonce** cho mọi thao tác AJAX giỏ hàng, đổi trả và duyệt đơn Admin.<br>• Ký xác thực giao dịch VNPay bằng **`HMAC-SHA512`** kèm cơ chế khóa chống xử lý trùng IPN.<br>• Mã **Store Credit** khóa cứng theo email khách hàng, chỉ sử dụng 1 lần và không áp dụng cộng dồn; kiểm soát Origin/CORS whitelist cho REST API. |
@@ -192,26 +192,81 @@ Nhóm thực hiện khảo sát thực tế qua Google Form từ ngày **15/12/2
 
 ---
 
-## 3. MÔ HÌNH HÓA HỆ THỐNG (SYSTEM MODELING)
+## 3. MÔ HÌNH HÓA HỆ THỐNG
 
-Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.5** trên công cụ **Draw.io** (`.drawio` + xuất ảnh `.png` nền trắng 300 DPI) và tổ chức theo từng **Chức năng cốt lõi** gắn với thành viên phụ trách (mỗi chức năng gồm Đặc tả Use Case 8 trường và trọn bộ 5 biểu đồ: *Use Case, Activity, Class, Sequence, State Machine*):
+Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.5** trên công cụ **Draw.io** (`.drawio` + xuất ảnh `.png` nền trắng 300 DPI) cho **6 Chức năng cốt lõi** của KLEER theo đúng thứ tự cấu trúc chuẩn của học phần (`3.1` $\rightarrow$ `3.6`):
 
 ### Bảng phân công 6 Chức năng Cốt lõi trong Chương 3
 
-| Mục | Tên Chức năng Nghiệp vụ | Thành viên phụ trách | Nguồn Reference đối chiếu |
+| Mã Chức năng | Tên Chức năng Nghiệp vụ | Thành viên phụ trách | Nguồn Reference đối chiếu |
 | :---: | :--- | :--- | :--- |
-| **3.1** | **Use Case Tổng thể Hệ thống** | **Nguyễn Tấn Phát** *(Tổng hợp)* | Toàn hệ thống KLEER |
-| **3.2** | **Chức năng 1 – Tư vấn Routine** | **Bùi Hiếu Nhân** | **Curology** (`curology.com`) & **INCIDecoder** |
-| **3.3** | **Chức năng 2 – Danh mục Sản phẩm** | **Huỳnh Ngọc Nhã Uyên** | **Hasaki Beauty & Clinic** (`hasaki.vn`) & **INCIDecoder** |
-| **3.4** | **Chức năng 3 – Giỏ hàng Thông minh** | **Lâm Trúc Uyên** | **INCIDecoder** & `CartComboService.php` |
-| **3.5** | **Chức năng 4 – Thanh toán Trực tuyến** | **Trần Ngọc Minh Tuyền** | **Hasaki.vn**, **VNPay Sandbox (`HMAC-SHA512`)** & **Napas VietQR** |
-| **3.6** | **Chức năng 5 – Xử lý Đơn hàng** | **Nguyễn Minh Trí** | **Hasaki.vn** & **WooCommerce HPOS** |
-| **3.7** | **Chức năng 6 – Hoàn tiền Store Credit** | **Nguyễn Ngọc Thảo Uyên** | **Shopee Việt Nam** (`help.shopee.vn`) & **Hasaki.vn** |
+| **Chức năng 1** | **Tư vấn Routine** | **Bùi Hiếu Nhân** | **Curology** (`curology.com`) & **INCIDecoder** |
+| **Chức năng 2** | **Danh mục Sản phẩm** | **Huỳnh Ngọc Nhã Uyên** | **Hasaki Beauty & Clinic** (`hasaki.vn`) & **INCIDecoder** |
+| **Chức năng 3** | **Giỏ hàng Thông minh** | **Lâm Trúc Uyên** | **INCIDecoder** & Guided Bundling |
+| **Chức năng 4** | **Thanh toán Trực tuyến** | **Trần Ngọc Minh Tuyền** | **Hasaki.vn**, **VNPay Sandbox (`HMAC-SHA512`)** & **Napas VietQR** |
+| **Chức năng 5** | **Xử lý Đơn hàng** | **Nguyễn Minh Trí** | **Hasaki.vn** & **WooCommerce HPOS** |
+| **Chức năng 6** | **Hoàn tiền Store Credit** | **Nguyễn Ngọc Thảo Uyên** | **Shopee Việt Nam** (`help.shopee.vn`) & **Hasaki.vn** |
 
 ---
 
-### 3.1. Biểu đồ Use Case tổng thể (Overall Use Case Diagram –)
-* **Phụ trách tổng hợp:** Nguyễn Tấn Phát — **File:** `docs/flows/_Overall_UseCase_Diagram/_Overall_UseCase_Diagram.drawio` (và `.png`).
+### 3.1. Biểu đồ hoạt động (Activity Diagram)
+
+#### 3.1.1. Activity Diagram – Chức năng 1: Tư vấn Routine
+* **Phụ trách:** Bùi Hiếu Nhân — **File:** `L01_Activity_Quiz_Routine.drawio` / `.png`
+* **3 Swimlanes (`Khách hàng`, `Giao diện Quiz (SPA)`, `Hệ thống Tư vấn (Controller & QuizEngineService)`):**
+  1. Khách hàng truy cập trang Quiz, trả lời 6 câu hỏi (`Q1`–`Q6`) và tick xác nhận đồng thuận chính sách $\rightarrow$ Giao diện gửi yêu cầu tư vấn kèm mã phiên và token xác thực.
+  2. Hệ thống tiếp nhận, kiểm tra tính hợp lệ của dữ liệu đầu vào theo JSON Schema và nguồn gốc truy cập: nếu không hợp lệ trả về lỗi `400 / 403`.
+  3. Hệ thống tính điểm loại da (ưu tiên khi hòa điểm: *Nhạy cảm > Khô > Hỗn hợp > Dầu > Thường*), bật cờ da nhạy cảm khi điểm nhạy cảm $\ge 4$, xác định số bước theo `Q5` và quy tắc `Q6 = 6C` (loại bỏ bước chống nắng/tẩy trang nếu khách không dùng và vấn đề không phải thâm sạm/lão hóa).
+  4. Với từng bước Routine: lọc sản phẩm còn hàng, loại bỏ sản phẩm có hoạt chất mạnh khi da nhạy cảm, xếp hạng ứng viên; nếu không có sản phẩm khớp thì kích hoạt **Safe Fallback** (sản phẩm lành tính dự phòng) hoặc báo lỗi dịch vụ (`503`) nếu kho rỗng hoàn toàn.
+* **[VỊ TRÍ CHÈN HÌNH 3.1.1]:** `![Hình 3.1.1 - Activity Diagram Chức năng 1: Tư vấn Routine](L01_Activity_Quiz_Routine.png)`
+
+#### 3.1.2. Activity Diagram – Chức năng 2: Danh mục Sản phẩm
+* **Phụ trách:** Huỳnh Ngọc Nhã Uyên — **File:** `L02_Activity_Catalog_Filter.drawio` / `.png`
+* **3 Swimlanes (`Khách hàng`, `Giao diện Danh mục (Catalog UI)`, `Hệ thống Lọc & Đệm (CatalogFilterService & Redis)`):**
+  1. Khách hàng vào trang Cửa hàng (có thể xem thẳng lưới sản phẩm phân trang hoặc chọn tổ hợp lọc theo *Loại da, Vấn đề da, Bước Routine, Hoạt chất INCI*, từ khóa, sắp xếp, khoảng giá).
+  2. Giao diện đồng bộ tham số trên URL và gửi yêu cầu truy vấn dữ liệu (lọc theo trang danh mục hoặc lọc nhanh AJAX trên trang chủ).
+  3. Hệ thống kiểm tra bộ nhớ đệm Redis (`KleerCache`): nếu chưa có sẵn trong đệm thì truy vấn CSDL, lưu đệm và trả về danh sách sản phẩm; khách hàng chọn một sản phẩm để xem trang chi tiết (PDP) với đầy đủ nhãn da liễu, bảng thành phần INCI và gợi ý cùng Routine không xung đột.
+* **[VỊ TRÍ CHÈN HÌNH 3.1.2]:** `![Hình 3.1.2 - Activity Diagram Chức năng 2: Danh mục Sản phẩm](L02_Activity_Catalog_Filter.png)`
+
+#### 3.1.3. Activity Diagram – Chức năng 3: Giỏ hàng Thông minh
+* **Phụ trách:** Lâm Trúc Uyên — **File:** `L03_Activity_Cart_Combo_Conflict.drawio` / `.png`
+* **3 Swimlanes (`Khách hàng`, `Giao diện Giỏ hàng`, `Hệ thống Giỏ hàng (CartComboService & WC_Cart)`):**
+  1. Khách hàng bấm **1-Click Add Routine** từ kết quả Quiz hoặc thêm/cập nhật số lượng sản phẩm lẻ vào giỏ.
+  2. Hệ thống xác thực mã bảo mật chống giả mạo (trả lỗi `403` nếu không hợp lệ) và kiểm tra tồn kho từng sản phẩm.
+  3. **Nhánh Chiết khấu Combo:** Đếm số bước Routine khác nhau trong giỏ $\rightarrow$ Nếu $\ge 3$ bước: tự động áp dụng mức giảm **15% Combo Routine**; nếu giảm xuống $< 3$ bước: tự động gỡ chiết khấu.
+  4. **Nhánh Cảnh báo Xung đột:** Quét hoạt chất của toàn bộ sản phẩm trong giỏ $\rightarrow$ Nếu phát hiện đồng thời nhóm **Acid (AHA/BHA)** và **Retinoids**: hiển thị thẻ cảnh báo da liễu mềm màu hổ phách (không chặn đặt hàng).
+* **[VỊ TRÍ CHÈN HÌNH 3.1.3]:** `![Hình 3.1.3 - Activity Diagram Chức năng 3: Giỏ hàng Thông minh](L03_Activity_Cart_Combo_Conflict.png)`
+
+#### 3.1.4. Activity Diagram – Chức năng 4: Thanh toán Trực tuyến
+* **Phụ trách:** Trần Ngọc Minh Tuyền — **File:** `L04_Activity_Checkout_Payment.drawio` / `.png`
+* **3 Swimlanes (`Khách hàng`, `Hệ thống KLEER (Checkout & kleer-payments)`, `Cổng VNPay Sandbox`):**
+  1. Khách hàng điền 6 trường giao nhận tinh gọn + chọn địa giới hành chính VN 2 cấp, xem phí vận chuyển tự động theo vùng, chọn **COD**, **VietQR** hoặc **VNPay Sandbox** và bấm Đặt hàng.
+  2. Hệ thống kiểm tra hợp lệ dữ liệu & định dạng SĐT Việt Nam phía máy chủ, khởi tạo đơn hàng trạng thái *Chờ thanh toán*:
+     * **COD:** Chuyển thẳng sang *Đang xử lý* $\rightarrow$ Trang Cảm ơn.
+     * **VietQR:** Chuyển sang *Tạm giữ (chờ chuyển khoản)* $\rightarrow$ Sinh mã QR động chuẩn EMVCo/NAPAS 247 hiển thị trên trang Cảm ơn.
+     * **VNPay Sandbox:** Ký giao dịch bằng `HMAC-SHA512` $\rightarrow$ Chuyển hướng sang cổng VNPay $\rightarrow$ Nhận **IPN Callback** (dùng khóa chống trùng, xác thực chữ ký + số tiền + mã giao dịch thành công) để cập nhật đơn sang *Đang xử lý* (hoặc *Thất bại* / *Đã hủy*), trong khi **Return URL** chỉ đọc trạng thái để hiển thị.
+* **[VỊ TRÍ CHÈN HÌNH 3.1.4]:** `![Hình 3.1.4 - Activity Diagram Chức năng 4: Thanh toán Trực tuyến](L04_Activity_Checkout_Payment.png)`
+
+#### 3.1.5. Activity Diagram – Chức năng 5: Xử lý Đơn hàng
+* **Phụ trách:** Nguyễn Minh Trí — **File:** `L05_Activity_HPOS_Fulfillment_Mailer.drawio` / `.png`
+* **3 Swimlanes (`Khách hàng`, `Hệ thống HPOS & Mailer (HposService & kleer-mailer)`, `Quản trị viên`):**
+  1. Đơn hàng được lưu trực tiếp trên cấu trúc bảng phẳng **WooCommerce HPOS** giúp truy xuất nhanh và tách biệt khỏi bảng bài viết.
+  2. Khi đơn vào trạng thái *Đang xử lý* (hoặc *Tạm giữ* với VietQR): nhánh song song (*Fork/Join*) thực hiện (a) tự động trừ tồn kho sản phẩm và (b) kiểm tra chống gửi trùng email, sinh mã QR tra cứu đơn và gửi **Email hóa đơn HTML** qua SMTP.
+  3. Quản trị viên đối soát đơn trên màn hình quản lý đơn hàng HPOS, đóng gói giao vận và chuyển trạng thái đơn sang **Hoàn thành** (hoặc **Đã hủy** để hệ thống tự động hoàn lại tồn kho).
+* **[VỊ TRÍ CHÈN HÌNH 3.1.5]:** `![Hình 3.1.5 - Activity Diagram Chức năng 5: Xử lý Đơn hàng](L05_Activity_HPOS_Fulfillment_Mailer.png)`
+
+#### 3.1.6. Activity Diagram – Chức năng 6: Hoàn tiền Store Credit
+* **Phụ trách:** Nguyễn Ngọc Thảo Uyên — **File:** `L07_Activity_Instant_Store_Credit_Refund.drawio` / `.png`
+* **3 Swimlanes (`Khách hàng`, `Quản trị viên`, `Hệ thống Hoàn tiền (InstantRefundService & kleer-mailer)`):**
+  1. **Bước 1:** Với đơn *Hoàn thành* trong hạn $\le 7$ ngày, khách chọn lý do + mô tả trên trang Chi tiết đơn hàng $\rightarrow$ Hệ thống kiểm tra quyền sở hữu, mã bảo mật, hạn 7 ngày, lưu thông tin đổi trả vào đơn HPOS và chuyển sang trạng thái **Yêu cầu trả hàng**.
+  2. **Bước 2:** Quản trị viên kiểm tra yêu cầu tại bảng điều khiển duyệt đổi trả trên màn hình đơn hàng HPOS $\rightarrow$ Nếu từ chối: trả về *Hoàn thành* kèm lý do; nếu duyệt: chuyển đơn sang **Chờ gửi trả hàng**, mở khóa biểu mẫu nhập mã vận đơn.
+  3. **Bước 3:** Khách bàn giao hàng cho ĐVVC, nhập hãng vận chuyển & mã vận đơn ($\ge 6$ ký tự hợp lệ) $\rightarrow$ Nếu sai định dạng yêu cầu nhập lại; nếu hợp lệ: kích hoạt **Instant Refund** tức thì (*Fork/Join*: phát hành mã **Store Credit 100%** khóa theo email dùng 1 lần + chuyển đơn sang **Đã hoàn tiền** + gửi **Email HTML Store Credit** qua `kleer-mailer`).
+* **[VỊ TRÍ CHÈN HÌNH 3.1.6]:** `![Hình 3.1.6 - Activity Diagram Chức năng 6: Hoàn tiền Store Credit](L07_Activity_Instant_Store_Credit_Refund.png)`
+
+---
+
+### 3.2. Biểu đồ Use Case tổng thể (Use Case Diagram)
+* **Phụ trách tổng hợp:** Nguyễn Tấn Phát — **File:** `docs/flows/L00_Overall_UseCase_Diagram/L00_Overall_UseCase_Diagram.drawio` (và `.png`).
 * **Các Tác nhân (Actors):**
   1. **Khách hàng (Customer – Guest & Registered User):** Làm Skin Quiz, duyệt & lọc 513 SKU, quản lý giỏ hàng Routine Bundle 15%, đặt hàng & thanh toán (COD/VietQR/VNPay), tra cứu đơn hàng và thực hiện đổi trả 3 bước nhận Store Credit.
   2. **Quản trị viên (Store Admin):** Quản lý sản phẩm & 4 trục Taxonomy, quản lý & duyệt đơn hàng HPOS, xét duyệt yêu cầu đổi trả trên Meta Box và chạy tác vụ tự động hóa RPA.
@@ -222,15 +277,16 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
   * *"Quản lý Giỏ hàng"* `<<extend>>` *"Tự động giảm 15% Combo Routine"* (`[số bước >= 3]`) và `<<extend>>` *"Cảnh báo xung đột hoạt chất"* (`[có AHA/BHA + Retinoids]`).
   * *"Đặt hàng (Checkout)"* `<<include>>` *"Xác thực thông tin giao hàng & tính phí vận chuyển"*, tổng quát hóa tới 3 phương thức: *Thanh toán COD*, *Thanh toán VietQR*, *Thanh toán VNPay Sandbox*.
   * *"Nhập mã vận đơn gửi trả hàng"* `<<include>>` *"Phát hành Store Credit 100% & Gửi Email thông báo"*.
-* **[VỊ TRÍ CHÈN HÌNH 3.1]:** `![Hình 3.1 - Biểu đồ Use Case tổng thể hệ thống KLEER](_Overall_UseCase_Diagram.png)`
+* **[VỊ TRÍ CHÈN HÌNH 3.2]:** `![Hình 3.2 - Biểu đồ Use Case tổng thể hệ thống KLEER](L00_Overall_UseCase_Diagram.png)`
+* *(Các sơ đồ Use Case chi tiết từng chức năng được đính kèm cùng bảng đặc tả tương ứng tại Mục 3.3.1 $\rightarrow$ 3.3.6).*
 
 ---
 
-### 3.2. Chức năng 1 – Tư vấn Routine
-*(Phụ trách: Bùi Hiếu Nhân – Tham chiếu: **Curology** & **INCIDecoder**)*
+### 3.3. Đặc tả Use Case (Use Case Specification – 8 trường chuẩn)
 
-#### 3.2.1. Biểu đồ & Đặc tả Use Case (`UC-01`)
-* **[VỊ TRÍ CHÈN HÌNH 3.2.1]:** `![Hình 3.2.1 - Use Case Diagram Chức năng 1: Tư vấn Routine](_UseCase_Quiz_Routine.png)`
+#### 3.3.1. Đặc tả Use Case – Chức năng 1: Tư vấn Routine (`UC-01`)
+*(Phụ trách: Bùi Hiếu Nhân – Tham chiếu: **Curology** & **INCIDecoder**)*
+* **[VỊ TRÍ CHÈN HÌNH 3.3.1]:** `![Hình 3.3.1 - Use Case Diagram Chức năng 1: Tư vấn Routine](L01_UseCase_Quiz_Routine.png)`
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -243,37 +299,9 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Alternate Flow** | **AF-01 (Đáp án `Q6 = 6C` – không chống nắng & không trang điểm):** Nếu vấn đề `Q4` không phải thâm sạm hay lão hóa, hệ thống tự động loại bước Chống nắng và Tẩy trang khỏi chu trình.<br>**AF-02 (Safe Fallback):** Nếu bước Routine không tìm thấy sản phẩm khớp chính xác hoặc hết hàng, hệ thống lấy sản phẩm lành tính dự phòng và gắn cờ đã dùng phương án thay thế. |
 | **Exception Flow** | **EF-01 (Sai định dạng dữ liệu / thiếu câu hỏi / chưa đồng thuận):** Trả về lỗi `400 Bad Request` kèm chi tiết trường vi phạm.<br>**EF-02 (Sai nguồn truy cập / mã bảo mật):** Trả về lỗi `403 Forbidden`.<br>**EF-03 (Kho sản phẩm trống hoàn toàn hoặc hệ thống tạm gián đoạn):** Trả về lỗi `503 Service Unavailable` kèm nút "Thử lại". |
 
-#### 3.2.2. Biểu đồ hoạt động (Activity Diagram)
-* **File:** `_Activity_Quiz_Routine.drawio` / `.png`
-* **3 Swimlanes (`Khách hàng`, `Giao diện Quiz (SPA)`, `Hệ thống Tư vấn (Controller & QuizEngineService)`):**
-  1. Khách hàng truy cập trang Quiz, trả lời 6 câu hỏi (`Q1`–`Q6`) và tick xác nhận đồng thuận chính sách $\rightarrow$ Giao diện gửi yêu cầu tư vấn kèm mã phiên và token xác thực.
-  2. Hệ thống tiếp nhận, kiểm tra tính hợp lệ của dữ liệu đầu vào theo JSON Schema và nguồn gốc truy cập: nếu không hợp lệ trả về lỗi `400 / 403`.
-  3. Hệ thống tính điểm loại da (ưu tiên khi hòa điểm: *Nhạy cảm > Khô > Hỗn hợp > Dầu > Thường*), bật cờ da nhạy cảm khi điểm nhạy cảm $\ge 4$, xác định số bước theo `Q5` và quy tắc `Q6 = 6C` (loại bỏ bước chống nắng/tẩy trang nếu khách không dùng và vấn đề không phải thâm sạm/lão hóa).
-  4. Với từng bước Routine: lọc sản phẩm còn hàng, loại bỏ sản phẩm có hoạt chất mạnh khi da nhạy cảm, xếp hạng ứng viên; nếu không có sản phẩm khớp thì kích hoạt **Safe Fallback** (sản phẩm lành tính dự phòng) hoặc báo lỗi dịch vụ (`503`) nếu kho rỗng hoàn toàn.
-* **[VỊ TRÍ CHÈN HÌNH 3.2.2]:** `![Hình 3.2.2 - Activity Diagram Chức năng 1: Tư vấn Routine](_Activity_Quiz_Routine.png)`
-
-#### 3.2.3. Biểu đồ lớp (Class Diagram)
-* **File:** `_Class_Diagram.drawio` / `.png`
-* **Các lớp chính:** `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` (`JsonSchema`, `ValidatesJsonPayload`) $\rightarrow$ `QuizEngineService` (`QuizQuestions`) $\rightarrow$ `QuizProductRepositoryInterface` $\triangleleft--$ `WooCommerceProductRepository` / `RoutineProductRepository` $\rightarrow$ `Product`, `KleerCache`, `RoutineUnavailableException`.
-* **[VỊ TRÍ CHÈN HÌNH 3.2.3]:** `![Hình 3.2.3 - Class Diagram Chức năng 1: Tư vấn Routine](_Class_Diagram.png)`
-
-#### 3.2.4. Biểu đồ trình tự (Sequence Diagram)
-* **File:** `_Sequence_Quiz_Routine.drawio` / `.png`
-* **Luồng tương tác:** `Customer` $\rightarrow$ `QuizSPA` $\rightarrow$ `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` $\rightarrow$ `QuizEngineService` $\rightarrow$ `WooCommerceProductRepository` $\rightarrow$ `KleerCache / MariaDB`. Thể hiện khung `alt [Validation Failed -> 400]`, `[No Primary SKU -> Safe Fallback]`, và `[Catalog Empty -> 503]`.
-* **[VỊ TRÍ CHÈN HÌNH 3.2.4]:** `![Hình 3.2.4 - Sequence Diagram Chức năng 1: Tư vấn Routine](_Sequence_Quiz_Routine.png)`
-
-#### 3.2.5. Biểu đồ trạng thái (State Machine Diagram)
-* **File:** `_State_Quiz_Session.drawio` / `.png`
-* **Vòng đời đối tượng `QuizRoutineSession`:** `[*]` $\rightarrow$ `Initialized` $\rightarrow$ `Answering (Q1..Q6)` $\rightarrow$ `ValidatingPayload` $\rightarrow$ `ScoringProfile` $\rightarrow$ `MatchingProducts` $\rightarrow$ (`RoutineCompleted` | `FallbackApplied` $\rightarrow$ `RoutineCompleted` | `Rejected / ServiceUnavailable`).
-* **[VỊ TRÍ CHÈN HÌNH 3.2.5]:** `![Hình 3.2.5 - State Machine Diagram QuizRoutineSession](_State_Quiz_Session.png)`
-
----
-
-### 3.3. Chức năng 2 – Danh mục Sản phẩm
+#### 3.3.2. Đặc tả Use Case – Chức năng 2: Danh mục Sản phẩm (`UC-02`)
 *(Phụ trách: Huỳnh Ngọc Nhã Uyên – Tham chiếu: **Hasaki.vn** & **INCIDecoder**)*
-
-#### 3.3.1. Biểu đồ & Đặc tả Use Case (`UC-02`)
-* **[VỊ TRÍ CHÈN HÌNH 3.3.1]:** `![Hình 3.3.1 - Use Case Diagram Chức năng 2: Danh mục Sản phẩm](_UseCase_Catalog_Filter.png)`
+* **[VỊ TRÍ CHÈN HÌNH 3.3.2]:** `![Hình 3.3.2 - Use Case Diagram Chức năng 2: Danh mục Sản phẩm](L02_UseCase_Catalog_Filter.png)`
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -286,36 +314,9 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Alternate Flow** | **AF-01 (Xem trực tiếp không lọc):** Khách duyệt thẳng lưới mặc định và chuyển trang phân trang.<br>**AF-02 (Đặt lại bộ lọc):** Bấm "Xóa bộ lọc" để quay về danh sách mặc định ban đầu. |
 | **Exception Flow** | **EF-01 (Không có sản phẩm khớp tổ hợp lọc quá hẹp):** Hiển thị trạng thái rỗng thân thiện kèm nút "Xóa bộ lọc" và gợi ý chuyển sang làm bài Skin Quiz. |
 
-#### 3.3.2. Biểu đồ hoạt động (Activity Diagram)
-* **File:** `_Activity_Catalog_Filter.drawio` / `.png`
-* **3 Swimlanes (`Khách hàng`, `Giao diện Danh mục (Catalog UI)`, `Hệ thống Lọc & Đệm (CatalogFilterService & Redis)`):**
-  1. Khách hàng vào trang Cửa hàng (có thể xem thẳng lưới sản phẩm phân trang hoặc chọn tổ hợp lọc theo *Loại da, Vấn đề da, Bước Routine, Hoạt chất INCI*, từ khóa, sắp xếp, khoảng giá).
-  2. Giao diện đồng bộ tham số trên URL và gửi yêu cầu truy vấn dữ liệu (lọc theo trang danh mục hoặc lọc nhanh AJAX trên trang chủ).
-  3. Hệ thống kiểm tra bộ nhớ đệm Redis (`KleerCache`): nếu chưa có sẵn trong đệm thì truy vấn CSDL, lưu đệm và trả về danh sách sản phẩm; khách hàng chọn một sản phẩm để xem trang chi tiết (PDP) với đầy đủ nhãn da liễu, bảng thành phần INCI và gợi ý cùng Routine không xung đột.
-* **[VỊ TRÍ CHÈN HÌNH 3.3.2]:** `![Hình 3.3.2 - Activity Diagram Chức năng 2: Danh mục Sản phẩm](_Activity_Catalog_Filter.png)`
-
-#### 3.3.3. Biểu đồ lớp (Class Diagram)
-* **File:** `_Class_Diagram.drawio` / `.png`
-* **Các lớp chính:** `TaxonomyRegistry`, `CatalogFilterService`, `WooCommerceProductRepository`, `KleerCache`, `CacheInvalidation`, `ProductCardPresenter`.
-* **[VỊ TRÍ CHÈN HÌNH 3.3.3]:** `![Hình 3.3.3 - Class Diagram Chức năng 2: Danh mục Sản phẩm](_Class_Diagram.png)`
-
-#### 3.3.4. Biểu đồ trình tự (Sequence Diagram)
-* **File:** `_Sequence_Catalog_Filter.drawio` / `.png`
-* **Luồng tương tác:** `Customer` $\rightarrow$ `CatalogUI` $\rightarrow$ `CatalogFilterService / WP_Query` $\rightarrow$ `KleerCache` $\rightarrow$ `MariaDB`. Thể hiện bước đồng bộ URL, cache hit/miss và truy vấn 4 Taxonomy.
-* **[VỊ TRÍ CHÈN HÌNH 3.3.4]:** `![Hình 3.3.4 - Sequence Diagram Chức năng 2: Danh mục Sản phẩm](_Sequence_Catalog_Filter.png)`
-
-#### 3.3.5. Biểu đồ trạng thái (State Machine Diagram)
-* **File:** `_State_Catalog_Filter.drawio` / `.png`
-* **Vòng đời đối tượng `CatalogFilterState`:** `[*]` $\rightarrow$ `DefaultCatalog` $\rightarrow$ `FilteringAjax` $\rightarrow$ (`FilteredActive [count > 0]` | `EmptyResult [count == 0]`) $\leftrightarrow$ `DefaultCatalog [resetAllFilters]`.
-* **[VỊ TRÍ CHÈN HÌNH 3.3.5]:** `![Hình 3.3.5 - State Machine Diagram CatalogFilterState](_State_Catalog_Filter.png)`
-
----
-
-### 3.4. Chức năng 3 – Giỏ hàng Thông minh
-*(Phụ trách: Lâm Trúc Uyên – Tham chiếu: **INCIDecoder** & `CartComboService.php`)*
-
-#### 3.4.1. Biểu đồ & Đặc tả Use Case (`UC-03`)
-* **[VỊ TRÍ CHÈN HÌNH 3.4.1]:** `![Hình 3.4.1 - Use Case Diagram Chức năng 3: Giỏ hàng Thông minh](_UseCase_Cart_Combo_Conflict.png)`
+#### 3.3.3. Đặc tả Use Case – Chức năng 3: Giỏ hàng Thông minh (`UC-03`)
+*(Phụ trách: Lâm Trúc Uyên – Tham chiếu: **INCIDecoder** & Guided Bundling)*
+* **[VỊ TRÍ CHÈN HÌNH 3.3.3]:** `![Hình 3.3.3 - Use Case Diagram Chức năng 3: Giỏ hàng Thông minh](L03_UseCase_Cart_Combo_Conflict.png)`
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -328,37 +329,9 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Alternate Flow** | **AF-01 (Phát hiện xung đột `AHA/BHA` + `Retinoids`):** Hiển thị thẻ cảnh báo màu hổ phách (*Soft Advisory Warning*) khuyên dùng cách ngày/khác buổi, không khóa nút Thanh toán.<br>**AF-02 (Giảm số bước xuống $< 3$):** Tự động gỡ bỏ chiết khấu 15% và tính lại tổng tiền nguyên giá. |
 | **Exception Flow** | **EF-01 (Mã bảo mật không hợp lệ / sản phẩm hết hàng):** Trả về lỗi `403 / 400` và hiển thị thông báo trên giao diện. |
 
-#### 3.4.2. Biểu đồ hoạt động (Activity Diagram)
-* **File:** `_Activity_Cart_Combo_Conflict.drawio` / `.png`
-* **3 Swimlanes (`Khách hàng`, `Giao diện Giỏ hàng`, `Hệ thống Giỏ hàng (CartComboService & WC_Cart)`):**
-  1. Khách hàng bấm **1-Click Add Routine** từ kết quả Quiz hoặc thêm/cập nhật số lượng sản phẩm lẻ vào giỏ.
-  2. Hệ thống xác thực mã bảo mật chống giả mạo (trả lỗi `403` nếu không hợp lệ) và kiểm tra tồn kho từng sản phẩm.
-  3. **Nhánh Chiết khấu Combo:** Đếm số bước Routine khác nhau trong giỏ $\rightarrow$ Nếu $\ge 3$ bước: tự động áp dụng mức giảm **15% Combo Routine**; nếu giảm xuống $< 3$ bước: tự động gỡ chiết khấu.
-  4. **Nhánh Cảnh báo Xung đột:** Quét hoạt chất của toàn bộ sản phẩm trong giỏ $\rightarrow$ Nếu phát hiện đồng thời nhóm **Acid (AHA/BHA)** và **Retinoids**: hiển thị thẻ cảnh báo da liễu mềm màu hổ phách (không chặn đặt hàng).
-* **[VỊ TRÍ CHÈN HÌNH 3.4.2]:** `![Hình 3.4.2 - Activity Diagram Chức năng 3: Giỏ hàng Thông minh](_Activity_Cart_Combo_Conflict.png)`
-
-#### 3.4.3. Biểu đồ lớp (Class Diagram)
-* **File:** `_Class_Diagram.drawio` / `.png`
-* **Các lớp chính:** `CartComboService` (xử lý 1-Click Add, cập nhật giỏ, tính chiết khấu 15% Combo và quét xung đột hoạt chất) tương tác trực tiếp với `WC_Cart` & `WC_Product`.
-* **[VỊ TRÍ CHÈN HÌNH 3.4.3]:** `![Hình 3.4.3 - Class Diagram Chức năng 3: Giỏ hàng Thông minh](_Class_Diagram.png)`
-
-#### 3.4.4. Biểu đồ trình tự (Sequence Diagram)
-* **File:** `_Sequence_Cart_Combo_Conflict.drawio` / `.png`
-* **Luồng tương tác:** `Customer` $\rightarrow$ `RoutineCartJS` $\rightarrow$ `CartComboService` $\rightarrow$ `WC_Cart` $\rightarrow$ `Taxonomy Store`. Tách rõ pha AJAX 1-Click Add (check Nonce + `loop` add items + tính phí 15%) và pha hiển thị `/cart/` (`opt [Has Acid AND Retinoid -> renderConflictNotice()]`).
-* **[VỊ TRÍ CHÈN HÌNH 3.4.4]:** `![Hình 3.4.4 - Sequence Diagram Chức năng 3: Giỏ hàng Thông minh](_Sequence_Cart_Combo_Conflict.png)`
-
-#### 3.4.5. Biểu đồ trạng thái (State Machine Diagram)
-* **File:** `_State_Cart_Session.drawio` / `.png`
-* **Vòng đời đối tượng `CartSession`:** `[*]` $\rightarrow$ `EmptyCart` $\leftrightarrow$ `ActiveCart` (gồm 2 vùng trực giao: Trạng thái chiết khấu `StandardCart [<3 steps]` $\leftrightarrow$ `BundleDiscountApplied [>=3 steps]` và Trạng thái cảnh báo `NoConflict` $\leftrightarrow$ `ConflictWarningActive [Acid & Retinoid]`) $\rightarrow$ `ConvertedToOrder` $\rightarrow$ `[*]`.
-* **[VỊ TRÍ CHÈN HÌNH 3.4.5]:** `![Hình 3.4.5 - State Machine Diagram CartSession](_State_Cart_Session.png)`
-
----
-
-### 3.5. Chức năng 4 – Thanh toán Trực tuyến
+#### 3.3.4. Đặc tả Use Case – Chức năng 4: Thanh toán Trực tuyến (`UC-04`)
 *(Phụ trách: Trần Ngọc Minh Tuyền – Tham chiếu: **Hasaki.vn**, **VNPay Sandbox** & **Napas VietQR**)*
-
-#### 3.5.1. Biểu đồ & Đặc tả Use Case (`UC-04`)
-* **[VỊ TRÍ CHÈN HÌNH 3.5.1]:** `![Hình 3.5.1 - Use Case Diagram Chức năng 4: Thanh toán Trực tuyến](_UseCase_Checkout_Payment.png)`
+* **[VỊ TRÍ CHÈN HÌNH 3.3.4]:** `![Hình 3.3.4 - Use Case Diagram Chức năng 4: Thanh toán Trực tuyến](L04_UseCase_Checkout_Payment.png)`
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -371,38 +344,9 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Alternate Flow** | **AF-01 (Thanh toán khi nhận hàng – COD):** Đơn chuyển thẳng sang *Đang xử lý* và hiển thị trang Cảm ơn.<br>**AF-02 (Chuyển khoản ngân hàng – VietQR):** Đơn tạo ở trạng thái *Tạm giữ*, hệ thống sinh mã QR động EMVCo/NAPAS 247 hiển thị trên trang Cảm ơn. |
 | **Exception Flow** | **EF-01 (Thiếu trường bắt buộc / sai SĐT hoặc Email):** Chặn đặt hàng, hiển thị lỗi đỏ rõ ràng tại trường vi phạm.<br>**EF-02 (Giao dịch VNPay thất bại / sai chữ ký):** Nếu chữ ký sai trả `RspCode=97` (không đổi trạng thái đơn); nếu giao dịch thất bại chuyển `Failed` và cho phép thanh toán lại; nếu khách hủy (mã 24) chuyển `Cancelled`. |
 
-#### 3.5.2. Biểu đồ hoạt động (Activity Diagram)
-* **File:** `_Activity_Checkout_Payment.drawio` / `.png`
-* **3 Swimlanes (`Khách hàng`, `Hệ thống KLEER (Checkout & kleer-payments)`, `Cổng VNPay Sandbox`):**
-  1. Khách hàng điền 6 trường giao nhận tinh gọn + chọn địa giới hành chính VN 2 cấp, xem phí vận chuyển tự động theo vùng, chọn **COD**, **VietQR** hoặc **VNPay Sandbox** và bấm Đặt hàng.
-  2. Hệ thống kiểm tra hợp lệ dữ liệu & định dạng SĐT Việt Nam phía máy chủ, khởi tạo đơn hàng trạng thái *Chờ thanh toán*:
-     * **COD:** Chuyển thẳng sang *Đang xử lý* $\rightarrow$ Trang Cảm ơn.
-     * **VietQR:** Chuyển sang *Tạm giữ (chờ chuyển khoản)* $\rightarrow$ Sinh mã QR động chuẩn EMVCo/NAPAS 247 hiển thị trên trang Cảm ơn.
-     * **VNPay Sandbox:** Ký giao dịch bằng `HMAC-SHA512` $\rightarrow$ Chuyển hướng sang cổng VNPay $\rightarrow$ Nhận **IPN Callback** (dùng khóa chống trùng, xác thực chữ ký + số tiền + mã giao dịch thành công) để cập nhật đơn sang *Đang xử lý* (hoặc *Thất bại* / *Đã hủy*), trong khi **Return URL** chỉ đọc trạng thái để hiển thị.
-* **[VỊ TRÍ CHÈN HÌNH 3.5.2]:** `![Hình 3.5.2 - Activity Diagram Chức năng 4: Thanh toán Trực tuyến](_Activity_Checkout_Payment.png)`
-
-#### 3.5.3. Biểu đồ lớp (Class Diagram)
-* **File:** `_Class_Diagram.drawio` / `.png`
-* **Các lớp chính:** Nhóm thanh toán `Kleer_Payments`: `Gateways`, `VNPay_Gateway` *(kế thừa `WC_Payment_Gateway`)*, `VNPay_Signature`, `Bank_Account`, `VietQR_Settings`, `QR_Payload`, `ThankYou_QR`, kết hợp `ShippingZoneService`.
-* **[VỊ TRÍ CHÈN HÌNH 3.5.3]:** `![Hình 3.5.3 - Class Diagram Chức năng 4: Thanh toán Trực tuyến](_Class_Diagram.png)`
-
-#### 3.5.4. Biểu đồ trình tự (Sequence Diagram)
-* **File:** `_Checkout_VNPay_Sequence.drawio` / `.png`
-* **Luồng tương tác:** `Customer` $\rightarrow$ `CheckoutUI` $\rightarrow$ `WC_Checkout` $\rightarrow$ `VNPay_Gateway` $\rightarrow$ `VNPay_Signature` $\rightarrow$ `VNPay Sandbox` $\rightarrow$ `HPOS DB`. Phân tách rõ kênh **IPN** (nguồn sự thật duy nhất cập nhật đơn kèm khóa nguyên tử) và **Return URL** (chỉ đọc hiển thị).
-* **[VỊ TRÍ CHÈN HÌNH 3.5.4]:** `![Hình 3.5.4 - Sequence Diagram Chức năng 4: Thanh toán Trực tuyến](_Checkout_VNPay_Sequence.png)`
-
-#### 3.5.5. Biểu đồ trạng thái (State Machine Diagram)
-* **File:** `_State_Payment_Transaction.drawio` / `.png`
-* **Vòng đời đối tượng `PaymentTransaction`:** `[*]` $\rightarrow$ `Initiated` $\rightarrow$ (`COD_Confirmed` $\rightarrow$ `Paid` | `AwaitingBankTransfer [VietQR]` $\rightarrow$ `Paid` / `Cancelled` | `RedirectedToVNPay` $\rightarrow$ `VerifyingSignature` $\rightarrow$ `Paid [valid & 00/00]` / `PaymentFailed [retryable]` / `Cancelled [code 24]`).
-* **[VỊ TRÍ CHÈN HÌNH 3.5.5]:** `![Hình 3.5.5 - State Machine Diagram PaymentTransaction](_State_Payment_Transaction.png)`
-
----
-
-### 3.6. Chức năng 5 – Xử lý Đơn hàng
+#### 3.3.5. Đặc tả Use Case – Chức năng 5: Xử lý Đơn hàng (`UC-05`)
 *(Phụ trách: Nguyễn Minh Trí – Tham chiếu: **Hasaki.vn** & **WooCommerce HPOS**)*
-
-#### 3.6.1. Biểu đồ & Đặc tả Use Case (`UC-05`)
-* **[VỊ TRÍ CHÈN HÌNH 3.6.1]:** `![Hình 3.6.1 - Use Case Diagram Chức năng 5: Xử lý Đơn hàng](_UseCase_HPOS_Fulfillment_Mailer.png)`
+* **[VỊ TRÍ CHÈN HÌNH 3.3.5]:** `![Hình 3.3.5 - Use Case Diagram Chức năng 5: Xử lý Đơn hàng](L05_UseCase_HPOS_Fulfillment_Mailer.png)`
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -415,36 +359,9 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Alternate Flow** | **AF-01 (Đơn VietQR ở trạng thái Tạm giữ):** Hệ thống gửi email xác nhận chờ chuyển khoản kèm thông tin ngân hàng; sau khi Admin đối soát thành công sẽ duyệt sang *Đang xử lý* $\rightarrow$ *Hoàn thành*.<br>**AF-02 (Hủy đơn trước khi giao):** Khi đơn chuyển sang *Đã hủy*, hệ thống tự động hoàn lại số lượng tồn kho cho các SKU. |
 | **Exception Flow** | **EF-01 (Email khách không hợp lệ hoặc lỗi kết nối SMTP):** Hệ thống ghi nhật ký lỗi và ghi chú lên đơn hàng để Admin xử lý lại mà không làm gián đoạn quá trình lưu đơn. |
 
-#### 3.6.2. Biểu đồ hoạt động (Activity Diagram)
-* **File:** `_Activity_HPOS_Fulfillment_Mailer.drawio` / `.png`
-* **3 Swimlanes (`Khách hàng`, `Hệ thống HPOS & Mailer (HposService & kleer-mailer)`, `Quản trị viên`):**
-  1. Đơn hàng được lưu trực tiếp trên cấu trúc bảng phẳng **WooCommerce HPOS** giúp truy xuất nhanh và tách biệt khỏi bảng bài viết.
-  2. Khi đơn vào trạng thái *Đang xử lý* (hoặc *Tạm giữ* với VietQR): nhánh song song (*Fork/Join*) thực hiện (a) tự động trừ tồn kho sản phẩm và (b) kiểm tra chống gửi trùng email, sinh mã QR tra cứu đơn và gửi **Email hóa đơn HTML** qua SMTP.
-  3. Quản trị viên đối soát đơn trên màn hình quản lý đơn hàng HPOS, đóng gói giao vận và chuyển trạng thái đơn sang **Hoàn thành** (hoặc **Đã hủy** để hệ thống tự động hoàn lại tồn kho).
-* **[VỊ TRÍ CHÈN HÌNH 3.6.2]:** `![Hình 3.6.2 - Activity Diagram Chức năng 5: Xử lý Đơn hàng](_Activity_HPOS_Fulfillment_Mailer.png)`
-
-#### 3.6.3. Biểu đồ lớp (Class Diagram)
-* **File:** `_Class_Diagram.drawio` / `.png`
-* **Các lớp chính:** `HposService`, `WooCommerceCompatibility`, `Order_Email`, `QR_Encoder`, `SMTP_Config`, tương tác với `WC_Order` (HPOS).
-* **[VỊ TRÍ CHÈN HÌNH 3.6.3]:** `![Hình 3.6.3 - Class Diagram Chức năng 5: Xử lý Đơn hàng](_Class_Diagram.png)`
-
-#### 3.6.4. Biểu đồ trình tự (Sequence Diagram)
-* **File:** `_Sequence_HPOS_Invoice_Email_Corrected_BW.drawio` / `.png`
-* **Luồng tương tác:** `StoreAdmin` / `Checkout` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `StockManager` $\rightarrow$ `Order_Email` $\rightarrow$ `QR_Encoder` $\rightarrow$ `SMTP Server` $\rightarrow$ `Customer`.
-* **[VỊ TRÍ CHÈN HÌNH 3.6.4]:** `![Hình 3.6.4 - Sequence Diagram Chức năng 5: Xử lý Đơn hàng](_Sequence_HPOS_Invoice_Email_Corrected_BW.png)`
-
-#### 3.6.5. Biểu đồ trạng thái (State Machine Diagram)
-* **File:** `_State_Machine_HposOrder_Corrected_BW.drawio` / `.png`
-* **Vòng đời đối tượng `HposOrder`:** `[*]` $\rightarrow$ `Pending payment` $\rightarrow$ (`On-hold [VietQR]` $\rightarrow$ `Processing` | `Processing [COD/VNPay]` *entry / reduce_stock & send_invoice_qr*) $\rightarrow$ `Completed` (hoặc `Cancelled` / `Failed` với `[if stock reduced] / restore_stock`).
-* **[VỊ TRÍ CHÈN HÌNH 3.6.5]:** `![Hình 3.6.5 - State Machine Diagram HposOrder](_State_Machine_HposOrder_Corrected_BW.png)`
-
----
-
-### 3.7. Chức năng 6 – Hoàn tiền Store Credit
+#### 3.3.6. Đặc tả Use Case – Chức năng 6: Hoàn tiền Store Credit (`UC-06`)
 *(Phụ trách: Nguyễn Ngọc Thảo Uyên – Tham chiếu: **Shopee Instant Refund** & **Hasaki.vn**)*
-
-#### 3.7.1. Biểu đồ & Đặc tả Use Case (`UC-06`)
-* **[VỊ TRÍ CHÈN HÌNH 3.7.1]:** `![Hình 3.7.1 - Use Case Diagram Chức năng 6: Hoàn tiền Store Credit](_UseCase_Instant_Store_Credit_Refund.png)`
+* **[VỊ TRÍ CHÈN HÌNH 3.3.6]:** `![Hình 3.3.6 - Use Case Diagram Chức năng 6: Hoàn tiền Store Credit](L07_UseCase_Instant_Store_Credit_Refund.png)`
 
 | Mục (Field) | Nội dung đặc tả chi tiết |
 | :--- | :--- |
@@ -457,28 +374,64 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **Alternate Flow** | **AF-01 (Quản trị viên từ chối yêu cầu ở Bước 2):** Admin bấm **"Từ chối"** kèm lý do $\rightarrow$ đơn quay về *Hoàn thành* và ghi chú minh bạch trên đơn. |
 | **Exception Flow** | **EF-01 (Đơn quá 7 ngày hoặc sai quyền sở hữu):** Ẩn biểu mẫu đổi trả và từ chối mọi yêu cầu không hợp lệ.<br>**EF-02 (Mã vận đơn rỗng, $< 6$ ký tự hoặc chứa ký tự đặc biệt):** Từ chối xác nhận, giữ nguyên trạng thái *Chờ gửi trả hàng* và không phát hành mã Store Credit. |
 
-#### 3.7.2. Biểu đồ hoạt động (Activity Diagram)
-* **File:** `_Activity_Instant_Store_Credit_Refund.drawio` / `.png`
-* **3 Swimlanes (`Khách hàng`, `Quản trị viên`, `Hệ thống Hoàn tiền (InstantRefundService & kleer-mailer)`):**
-  1. **Bước 1:** Với đơn *Hoàn thành* trong hạn $\le 7$ ngày, khách chọn lý do + mô tả trên trang Chi tiết đơn hàng $\rightarrow$ Hệ thống kiểm tra quyền sở hữu, mã bảo mật, hạn 7 ngày, lưu thông tin đổi trả vào đơn HPOS và chuyển sang trạng thái **Yêu cầu trả hàng**.
-  2. **Bước 2:** Quản trị viên kiểm tra yêu cầu tại bảng điều khiển duyệt đổi trả trên màn hình đơn hàng HPOS $\rightarrow$ Nếu từ chối: trả về *Hoàn thành* kèm lý do; nếu duyệt: chuyển đơn sang **Chờ gửi trả hàng**, mở khóa biểu mẫu nhập mã vận đơn.
-  3. **Bước 3:** Khách bàn giao hàng cho ĐVVC, nhập hãng vận chuyển & mã vận đơn ($\ge 6$ ký tự hợp lệ) $\rightarrow$ Nếu sai định dạng yêu cầu nhập lại; nếu hợp lệ: kích hoạt **Instant Refund** tức thì (*Fork/Join*: phát hành mã **Store Credit 100%** khóa theo email dùng 1 lần + chuyển đơn sang **Đã hoàn tiền** + gửi **Email HTML Store Credit** qua `kleer-mailer`).
-* **[VỊ TRÍ CHÈN HÌNH 3.7.2]:** `![Hình 3.7.2 - Activity Diagram Chức năng 6: Hoàn tiền Store Credit](_Activity_Instant_Store_Credit_Refund.png)`
+---
 
-#### 3.7.3. Biểu đồ lớp (Class Diagram)
-* **File:** `_Class_Diagram.drawio` / `.png`
-* **Các lớp chính:** `InstantRefundService` (quản lý quy trình đổi trả 7 ngày & phát hành mã Store Credit 3 bước) và `Order_Email` (gửi email Store Credit), tương tác với `WC_Order` & `WC_Coupon`.
-* **[VỊ TRÍ CHÈN HÌNH 3.7.3]:** `![Hình 3.7.3 - Class Diagram Chức năng 6: Hoàn tiền Store Credit](_Class_Diagram.png)`
+### 3.4. Biểu đồ lớp (Class Diagram)
 
-#### 3.7.4. Biểu đồ trình tự (Sequence Diagram)
-* **File:** `_Sequence_Instant_Store_Credit_Refund.drawio` / `.png`
-* **Luồng tương tác:** `Customer` $\rightarrow$ `OrderDetailUI` $\rightarrow$ `StoreAdmin` $\rightarrow$ `InstantRefundService` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `WC_Coupon` $\rightarrow$ `Order_Email (SMTP)`. Thể hiện đầy đủ 3 bước + các khung `alt` cho `EF-01` (quá 7 ngày), `AF-01` (Admin từ chối) và `EF-02` (mã vận đơn sai định dạng).
-* **[VỊ TRÍ CHÈN HÌNH 3.7.4]:** `![Hình 3.7.4 - Sequence Diagram Chức năng 6: Hoàn tiền Store Credit](_Sequence_Instant_Store_Credit_Refund.png)`
+Hệ thống tổ chức theo kiến trúc phân lớp OOP thực tế trong 3 plugin (`kleer-plugin`, `kleer-payments`, `kleer-mailer`), thể hiện đầy đủ quan hệ *Realization, Dependency, Association, Composition* và phân tách 4 nhóm *Endpoints/Controllers – Services – Repositories/Models – External/WooCommerce*:
 
-#### 3.7.5. Biểu đồ trạng thái (State Machine Diagram)
-* **File:** `_State_Instant_Refund.drawio` / `.png`
-* **Vòng đời đối tượng `InstantRefundLifecycle`:** `[*]` $\rightarrow$ `EligibleForReturn [Completed & <= 7 days]` (hoặc `ReturnWindowExpired [> 7 days]`) $\rightarrow$ `ReturnRequested [wc-return-requested]` $\rightarrow$ (`ReturnApproved [wc-return-approved]` | `ReturnRejected / Completed`) $\rightarrow$ `InstantRefunded [wc-refunded]` (*entry / issue WC_Coupon 100% & send HTML email*) $\rightarrow$ `StoreCreditRedeemed [usage_count == 1]` $\rightarrow$ `[*]`.
-* **[VỊ TRÍ CHÈN HÌNH 3.7.5]:** `![Hình 3.7.5 - State Machine Diagram InstantRefundLifecycle](_State_Instant_Refund.png)`
+1. **Chức năng 1 – Tư vấn Routine (Bùi Hiếu Nhân – `L01_Class_Diagram.drawio`):**
+   * `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` (`JsonSchema`, `ValidatesJsonPayload`) $\rightarrow$ `QuizEngineService` (`QuizQuestions`) $\rightarrow$ `QuizProductRepositoryInterface` $\triangleleft--$ `WooCommerceProductRepository` / `RoutineProductRepository` $\rightarrow$ `Product`, `KleerCache`, `RoutineUnavailableException`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.4.1]:** `![Hình 3.4.1 - Class Diagram Chức năng 1: Tư vấn Routine](L01_Class_Diagram.png)`
+2. **Chức năng 2 – Danh mục Sản phẩm (Huỳnh Ngọc Nhã Uyên – `L02_Class_Diagram.drawio`):**
+   * `TaxonomyRegistry`, `CatalogFilterService`, `WooCommerceProductRepository`, `KleerCache`, `CacheInvalidation`, `ProductCardPresenter`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.4.2]:** `![Hình 3.4.2 - Class Diagram Chức năng 2: Danh mục Sản phẩm](L02_Class_Diagram.png)`
+3. **Chức năng 3 – Giỏ hàng Thông minh (Lâm Trúc Uyên – `L03_Class_Diagram.drawio`):**
+   * `CartComboService` (xử lý 1-Click Add, cập nhật giỏ, tính chiết khấu 15% Combo và quét xung đột hoạt chất) tương tác trực tiếp với `WC_Cart` & `WC_Product`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.4.3]:** `![Hình 3.4.3 - Class Diagram Chức năng 3: Giỏ hàng Thông minh](L03_Class_Diagram.png)`
+4. **Chức năng 4 – Thanh toán Trực tuyến (Trần Ngọc Minh Tuyền – `L04_Class_Diagram.drawio`):**
+   * Nhóm thanh toán `Kleer_Payments`: `Gateways`, `VNPay_Gateway` *(kế thừa `WC_Payment_Gateway`)*, `VNPay_Signature`, `Bank_Account`, `VietQR_Settings`, `QR_Payload`, `ThankYou_QR`, kết hợp `ShippingZoneService`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.4.4]:** `![Hình 3.4.4 - Class Diagram Chức năng 4: Thanh toán Trực tuyến](L04_Class_Diagram.png)`
+5. **Chức năng 5 – Xử lý Đơn hàng (Nguyễn Minh Trí – `L05_Class_Diagram.drawio`):**
+   * `HposService`, `WooCommerceCompatibility`, `Order_Email`, `QR_Encoder`, `SMTP_Config`, tương tác với `WC_Order` (HPOS).
+   * **[VỊ TRÍ CHÈN HÌNH 3.4.5]:** `![Hình 3.4.5 - Class Diagram Chức năng 5: Xử lý Đơn hàng](L05_Class_Diagram.png)`
+6. **Chức năng 6 – Hoàn tiền Store Credit (Nguyễn Ngọc Thảo Uyên – `L07_Class_Diagram.drawio`):**
+   * `InstantRefundService` (quản lý quy trình đổi trả 7 ngày & phát hành mã Store Credit 3 bước) và `Order_Email` (gửi email Store Credit), tương tác với `WC_Order` & `WC_Coupon`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.4.6]:** `![Hình 3.4.6 - Class Diagram Chức năng 6: Hoàn tiền Store Credit](L07_Class_Diagram.png)`
+
+---
+
+### 3.5. Biểu đồ trình tự (Sequence Diagram)
+
+1. **3.5.1. Chức năng 1 – Tư vấn Routine (`L01_Sequence_Quiz_Routine.png`):** `Customer` $\rightarrow$ `QuizSPA` $\rightarrow$ `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` $\rightarrow$ `QuizEngineService` $\rightarrow$ `WooCommerceProductRepository` $\rightarrow$ `KleerCache / MariaDB`. Thể hiện khung `alt [Validation Failed -> 400]`, `[No Primary SKU -> Safe Fallback]`, và `[Catalog Empty -> 503]`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.5.1]:** `![Hình 3.5.1 - Sequence Diagram Chức năng 1](L01_Sequence_Quiz_Routine.png)`
+2. **3.5.2. Chức năng 2 – Danh mục Sản phẩm (`L02_Sequence_Catalog_Filter.png`):** `Customer` $\rightarrow$ `CatalogUI` $\rightarrow$ `CatalogFilterService / WP_Query` $\rightarrow$ `KleerCache` $\rightarrow$ `MariaDB`. Thể hiện bước đồng bộ URL, cache hit/miss và truy vấn 4 Taxonomy.
+   * **[VỊ TRÍ CHÈN HÌNH 3.5.2]:** `![Hình 3.5.2 - Sequence Diagram Chức năng 2](L02_Sequence_Catalog_Filter.png)`
+3. **3.5.3. Chức năng 3 – Giỏ hàng Thông minh (`L03_Sequence_Cart_Combo_Conflict.png`):** `Customer` $\rightarrow$ `RoutineCartJS` $\rightarrow$ `CartComboService` $\rightarrow$ `WC_Cart` $\rightarrow$ `Taxonomy Store`. Tách rõ pha AJAX 1-Click Add (check Nonce + `loop` add items + tính phí 15%) và pha hiển thị `/cart/` (`opt [Has Acid AND Retinoid -> renderConflictNotice()]`).
+   * **[VỊ TRÍ CHÈN HÌNH 3.5.3]:** `![Hình 3.5.3 - Sequence Diagram Chức năng 3](L03_Sequence_Cart_Combo_Conflict.png)`
+4. **3.5.4. Chức năng 4 – Thanh toán Trực tuyến (`L04_Checkout_VNPay_Sequence.png`):** `Customer` $\rightarrow$ `CheckoutUI` $\rightarrow$ `WC_Checkout` $\rightarrow$ `VNPay_Gateway` $\rightarrow$ `VNPay_Signature` $\rightarrow$ `VNPay Sandbox` $\rightarrow$ `HPOS DB`. Phân tách rõ kênh **IPN** (nguồn sự thật duy nhất cập nhật đơn kèm khóa nguyên tử) và **Return URL** (chỉ đọc hiển thị).
+   * **[VỊ TRÍ CHÈN HÌNH 3.5.4]:** `![Hình 3.5.4 - Sequence Diagram Chức năng 4](L04_Checkout_VNPay_Sequence.png)`
+5. **3.5.5. Chức năng 5 – Xử lý Đơn hàng (`L05_Sequence_HPOS_Invoice_Email_Corrected_BW.png`):** `StoreAdmin` / `Checkout` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `StockManager` $\rightarrow$ `Order_Email` $\rightarrow$ `QR_Encoder` $\rightarrow$ `SMTP Server` $\rightarrow$ `Customer`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.5.5]:** `![Hình 3.5.5 - Sequence Diagram Chức năng 5](L05_Sequence_HPOS_Invoice_Email_Corrected_BW.png)`
+6. **3.5.6. Chức năng 6 – Hoàn tiền Store Credit (`L07_Sequence_Instant_Store_Credit_Refund.png`):** `Customer` $\rightarrow$ `OrderDetailUI` $\rightarrow$ `StoreAdmin` $\rightarrow$ `InstantRefundService` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `WC_Coupon` $\rightarrow$ `Order_Email (SMTP)`. Thể hiện đầy đủ 3 bước + các khung `alt` cho `EF-01` (quá 7 ngày), `AF-01` (Admin từ chối) và `EF-02` (mã vận đơn sai định dạng).
+   * **[VỊ TRÍ CHÈN HÌNH 3.5.6]:** `![Hình 3.5.6 - Sequence Diagram Chức năng 6](L07_Sequence_Instant_Store_Credit_Refund.png)`
+
+---
+
+### 3.6. Biểu đồ trạng thái (State Machine Diagram)
+
+1. **3.6.1. Chức năng 1 – Đối tượng Phiên Chẩn đoán & Đề xuất Routine (`QuizRoutineSession`):** `[*]` $\rightarrow$ `Initialized` $\rightarrow$ `Answering (Q1..Q6)` $\rightarrow$ `ValidatingPayload` $\rightarrow$ `ScoringProfile` $\rightarrow$ `MatchingProducts` $\rightarrow$ (`RoutineCompleted` | `FallbackApplied` $\rightarrow$ `RoutineCompleted` | `Rejected / ServiceUnavailable`).
+   * **[VỊ TRÍ CHÈN HÌNH 3.6.1]:** `![Hình 3.6.1 - State Machine Diagram QuizRoutineSession](L01_State_Quiz_Session.png)`
+2. **3.6.2. Chức năng 2 – Đối tượng Bộ lọc Danh mục (`CatalogFilterState`):** `[*]` $\rightarrow$ `DefaultCatalog` $\rightarrow$ `FilteringAjax` $\rightarrow$ (`FilteredActive [count > 0]` | `EmptyResult [count == 0]`) $\leftrightarrow$ `DefaultCatalog [resetAllFilters]`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.6.2]:** `![Hình 3.6.2 - State Machine Diagram CatalogFilterState](L02_State_Catalog_Filter.png)`
+3. **3.6.3. Chức năng 3 – Đối tượng Phiên Giỏ hàng (`CartSession`):** `[*]` $\rightarrow$ `EmptyCart` $\leftrightarrow$ `ActiveCart` (gồm 2 vùng trực giao: Trạng thái chiết khấu `StandardCart [<3 steps]` $\leftrightarrow$ `BundleDiscountApplied [>=3 steps]` và Trạng thái cảnh báo `NoConflict` $\leftrightarrow$ `ConflictWarningActive [Acid & Retinoid]`) $\rightarrow$ `ConvertedToOrder` $\rightarrow$ `[*]`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.6.3]:** `![Hình 3.6.3 - State Machine Diagram CartSession](L03_State_Cart_Session.png)`
+4. **3.6.4. Chức năng 4 – Đối tượng Giao dịch Thanh toán (`PaymentTransaction`):** `[*]` $\rightarrow$ `Initiated` $\rightarrow$ (`COD_Confirmed` $\rightarrow$ `Paid` | `AwaitingBankTransfer [VietQR]` $\rightarrow$ `Paid` / `Cancelled` | `RedirectedToVNPay` $\rightarrow$ `VerifyingSignature` $\rightarrow$ `Paid [valid & 00/00]` / `PaymentFailed [retryable]` / `Cancelled [code 24]`).
+   * **[VỊ TRÍ CHÈN HÌNH 3.6.4]:** `![Hình 3.6.4 - State Machine Diagram PaymentTransaction](L04_State_Payment_Transaction.png)`
+5. **3.6.5. Chức năng 5 – Đối tượng Đơn hàng HPOS (`HposOrder`):** `[*]` $\rightarrow$ `Pending payment` $\rightarrow$ (`On-hold [VietQR]` $\rightarrow$ `Processing` | `Processing [COD/VNPay]` *entry / reduce_stock & send_invoice_qr*) $\rightarrow$ `Completed` (hoặc `Cancelled` / `Failed` với `[if stock reduced] / restore_stock`).
+   * **[VỊ TRÍ CHÈN HÌNH 3.6.5]:** `![Hình 3.6.5 - State Machine Diagram HposOrder](L05_State_Machine_HposOrder_Corrected_BW.png)`
+6. **3.6.6. Chức năng 6 – Đối tượng Hoàn tiền Store Credit (`InstantRefundLifecycle`):** `[*]` $\rightarrow$ `EligibleForReturn [Completed & <= 7 days]` (hoặc `ReturnWindowExpired [> 7 days]`) $\rightarrow$ `ReturnRequested [wc-return-requested]` $\rightarrow$ (`ReturnApproved [wc-return-approved]` | `ReturnRejected / Completed`) $\rightarrow$ `InstantRefunded [wc-refunded]` (*entry / issue WC_Coupon 100% & send HTML email*) $\rightarrow$ `StoreCreditRedeemed [usage_count == 1]` $\rightarrow$ `[*]`.
+   * **[VỊ TRÍ CHÈN HÌNH 3.6.6]:** `![Hình 3.6.6 - State Machine Diagram InstantRefundLifecycle](L07_State_Instant_Refund.png)`
 
 ---
 
@@ -504,7 +457,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 **Kết luận lựa chọn:** KLEER kết hợp **3-Tier Deployment Architecture** (ở tầng hạ tầng vật lý Docker Compose – Hình 4.1.1) và **Layered OOP Architecture** (ở tầng mã nguồn plugin trên nền tảng WordPress/WooCommerce – Hình 4.1.2), đạt được đồng thời: tốc độ phát triển cao, bảo trì độc lập từng phân hệ, hiệu năng tốt nhờ HPOS + Redis và dễ dàng mở rộng lên Cloud/Microservices về sau.
 
 #### 4.1.2. Kiến trúc Triển khai Vật lý 3 Tầng (3-Tier Docker Architecture)
-* **File sơ đồ:** `_System_Architecture_3Tier.drawio` (và `.png`)
+* **File sơ đồ:** `L09_System_Architecture_3Tier.drawio` (và `.png`)
 * **Tầng 1 – Presentation & Web Proxy Tier (`kleer-nginx` – Nginx 1.25 Alpine):** Reverse Proxy tiếp nhận HTTP/HTTPS, phục vụ trực tiếp tài nguyên tĩnh (`.webp`, CSS, JS, WOFF2 font `Be Vietnam Pro`) và chuyển tiếp request động qua FastCGI tới PHP-FPM; hỗ trợ cấu hình HTTPS TLS 1.2/1.3 + Let's Encrypt Certbot trong `deploy/nginx.https.conf.template`.
 * **Tầng 2 – Application & Business Logic Tier (`kleer-php` – PHP 8.2-FPM + `kleer-cron`):** Vận hành nhân WordPress 6.x & WooCommerce 8.x cùng 4 module tự phát triển 100%:
   * `kleer-theme`: Giao diện thuần PHP Templates + CSS BEM + Vanilla JS ES6 (SPA Skin Quiz, Liquid Glass Cart Drawer, Checkout địa giới hành chính VN 2025, 3 trang chính sách Footer – không dùng Page Builder).
@@ -514,10 +467,10 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 * **Tầng 3 – Data & Caching Tier (`kleer-mariadb` – MariaDB 10.11 & `kleer-redis` – Redis 7 Alpine):**
   * **MariaDB 10.11 (InnoDB):** Lưu trữ 513 SKU, Taxonomy và đơn hàng trên bảng phẳng **WooCommerce HPOS** (`wp_wc_orders*`).
   * **Redis 7 (`maxmemory 256mb`, `allkeys-lru`):** Kích hoạt External Object Cache cho WordPress kết hợp bộ đệm chuyên biệt `KleerCache` cho dữ liệu Quiz và Catalog, giúp giảm tải truy vấn cơ sở dữ liệu.
-* **[VỊ TRÍ CHÈN HÌNH 4.1.1]:** `![Hình 4.1.1 - Sơ đồ Kiến trúc Vật lý 3-Tier trên Docker Compose](_System_Architecture_3Tier.png)`
+* **[VỊ TRÍ CHÈN HÌNH 4.1.1]:** `![Hình 4.1.1 - Sơ đồ Kiến trúc Vật lý 3-Tier trên Docker Compose](L09_System_Architecture_3Tier.png)`
 
 #### 4.1.3. Kiến trúc Phân lớp Phần mềm trong `kleer-plugin` (Layered OOP Architecture)
-* **File sơ đồ:** `_Layered_Plugin_Architecture.drawio` (và `.png`)
+* **File sơ đồ:** `L09_Layered_Plugin_Architecture.drawio` (và `.png`)
 * **Dòng phụ thuộc một chiều:** `HTTP/AJAX Request -> Endpoints -> Controllers -> Services -> Contracts (Interfaces) <- Repositories -> Models / Database`
 
 | Tầng kiến trúc (Layer) | Thư mục mã nguồn | Trách nhiệm cốt lõi (Responsibility) |
@@ -528,7 +481,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 | **4. Service / Domain Layer** | `kleer-plugin/src/Services/` | Tập trung toàn bộ quy tắc kinh doanh: `QuizEngineService`, `CatalogFilterService`, `CartComboService`, `ShippingZoneService`, `HposService`, `InstantRefundService`, `ContactService`. |
 | **5. Repository / Data Access Layer** | `kleer-plugin/src/Repositories/` | Hiện thực hóa `Contracts` (`QuizProductRepositoryInterface`), truy vấn sản phẩm/Taxonomy/HPOS kết hợp bộ nhớ đệm `KleerCache` và `CacheInvalidation`. |
 
-* **[VỊ TRÍ CHÈN HÌNH 4.1.2]:** `![Hình 4.1.2 - Sơ đồ Kiến trúc Phân lớp OOP của KLEER Plugin](_Layered_Plugin_Architecture.png)`
+* **[VỊ TRÍ CHÈN HÌNH 4.1.2]:** `![Hình 4.1.2 - Sơ đồ Kiến trúc Phân lớp OOP của KLEER Plugin](L09_Layered_Plugin_Architecture.png)`
 
 ---
 
@@ -537,7 +490,7 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 Thiết kế CSDL của KLEER được tổ chức thành **2 tầng liên kết chặt chẽ**: (1) **ERD Luận lý chuẩn hóa 3NF** gồm 8 thực thể cốt lõi và (2) **Ánh xạ vật lý sang WooCommerce HPOS & WordPress Schema** trong MariaDB 10.11.
 
 #### 4.2.1. Tầng 1: Mô hình ERD Luận lý Chuẩn hóa 3NF (Logical 3NF Schema)
-* **File sơ đồ:** `_Database_ERD_3NF_and_HPOS.drawio` (và `.png`)
+* **File sơ đồ:** `L09_Database_ERD_3NF_and_HPOS.drawio` (và `.png`)
 * **Giải trình tính chuẩn hóa (Normalization):**
   * **1NF:** Mọi thuộc tính trong 8 bảng đều là giá trị nguyên tố; thuộc tính đa trị (*Loại da, Vấn đề da, Hoạt chất INCI*) tách hoàn toàn sang bảng liên kết `Product_Taxonomies`.
   * **2NF:** Mọi thuộc tính không khóa trong bảng khóa ghép (`Product_Taxonomies`, `Order_Items`) phụ thuộc hàm đầy đủ vào toàn bộ khóa chính.
@@ -621,7 +574,7 @@ Thiết kế CSDL của KLEER được tổ chức thành **2 tầng liên kết
 | `payment_status` | `ENUM('pending','paid','failed')` | NOT NULL | Trạng thái thanh toán |
 | `paid_at` | `DATETIME` | NULL | Thời điểm xác nhận thanh toán |
 
-**8. Bảng `Store_Credits` (Mã Hoàn tiền nhanh Store Credit –)**
+**8. Bảng `Store_Credits` (Mã Hoàn tiền nhanh Store Credit)**
 | Tên trường (Field) | Kiểu dữ liệu | Ràng buộc | Mô tả |
 | :--- | :--- | :---: | :--- |
 | `credit_id` | `BIGINT UNSIGNED` | **PK**, Auto Increment | Mã bản ghi Store Credit |
@@ -643,7 +596,7 @@ Thiết kế CSDL của KLEER được tổ chức thành **2 tầng liên kết
 | `Order_Items` & Shipping | `wp_woocommerce_order_items`, `wp_wc_order_product_lookup`, `wp_woocommerce_shipping_zones*` | Lưu dòng sản phẩm, dòng chiết khấu âm `-15%` (`order_item_type='fee'`) và 2 vùng vận chuyển nội địa. |
 | `Store_Credits` | `wp_posts` (`shop_coupon`), `wp_postmeta` | Lưu `WC_Coupon` với `discount_type='fixed_cart'`, `email_restrictions`, `usage_limit=1`, tương thích 100% Checkout. |
 
-* **[VỊ TRÍ CHÈN HÌNH 4.2]:** `![Hình 4.2 - Sơ đồ ERD Luận lý 3NF và Ánh xạ Bảng phẳng WooCommerce HPOS](_Database_ERD_3NF_and_HPOS.png)`
+* **[VỊ TRÍ CHÈN HÌNH 4.2]:** `![Hình 4.2 - Sơ đồ ERD Luận lý 3NF và Ánh xạ Bảng phẳng WooCommerce HPOS](L09_Database_ERD_3NF_and_HPOS.png)`
 
 ---
 
@@ -659,9 +612,9 @@ Thiết kế CSDL của KLEER được tổ chức thành **2 tầng liên kết
 * **Typography & Responsive:** Font không chân tiếng Việt tự host **`Be Vietnam Pro`** (WOFF2), chuẩn **Mobile-First Responsive** trên 2 kích thước chuẩn **Desktop ($1440\text{px}$)** và **Mobile ($375\text{px}$)**.
 
 #### 4.3.2. Logic Điều hướng & Luồng Trải nghiệm Người dùng (Sitemap & User Navigation Flow)
-* **File sơ đồ:** `_Navigation_Flow_Sitemap.drawio` (và `.png`)
+* **File sơ đồ:** `L09_Navigation_Flow_Sitemap.drawio` (và `.png`)
 * Sơ đồ tách thành 2 phân vùng rõ ràng: **Luồng Trải nghiệm Khách hàng (`kleer-theme`)** (từ Trang chủ `/` $\rightarrow$ Skin Quiz `/quiz/` hoặc Danh mục `/shop/` + PDP $\rightarrow$ Giỏ hàng `/cart/` giảm 15% Combo & cảnh báo xung đột $\rightarrow$ Thanh toán `/checkout/` $\rightarrow$ Xác nhận đơn `/order-received/` $\rightarrow$ Đổi trả 7 ngày nhận Store Credit) và **Luồng Quản trị Vận hành (`/wp-admin/`)** (Quản lý đơn hàng HPOS `wc-orders`, Quản lý 513 SKU theo 4 trục Taxonomy và Meta Box duyệt đổi trả Store Credit).
-* **[VỊ TRÍ CHÈN HÌNH 4.3.1]:** `![Hình 4.3.1 - Sơ đồ Sitemap và Luồng Điều hướng Hệ thống KLEER](_Navigation_Flow_Sitemap.png)`
+* **[VỊ TRÍ CHÈN HÌNH 4.3.1]:** `![Hình 4.3.1 - Sơ đồ Sitemap và Luồng Điều hướng Hệ thống KLEER](L09_Navigation_Flow_Sitemap.png)`
 
 #### 4.3.3. Danh mục Giao diện Cốt lõi (6 Màn hình Khách hàng tự thiết kế & Giao diện Quản trị `/wp-admin`)
 *(Lưu ý phạm vi UI/UX: Nhóm tập trung thiết kế 100% giao diện phía Khách hàng trên `kleer-theme`; phần quản trị vận hành sử dụng trực tiếp trang **`/wp-admin`** chuẩn của WordPress/WooCommerce kết hợp tùy biến Meta Box duyệt đổi trả HPOS và 4 trục Taxonomy, không xây dựng trang Admin Dashboard riêng).*
@@ -678,7 +631,7 @@ Thiết kế CSDL của KLEER được tổ chức thành **2 tầng liên kết
 
 ---
 
-## 5. DEMO & BÁO CÁO KẾT QUẢ THỰC NGHIỆM (DEMO & REPORTING)
+## 5. DEMO VÀ BÁO CÁO
 *(Phụ trách: Nguyễn Tấn Phát)*
 
 ### 5.1. Chuẩn hóa Kho Dữ liệu Thực tế (513 SKU từ Hasaki & INCIDecoder)
@@ -789,7 +742,7 @@ Hệ thống chạy thực tế trên **Docker Compose** (7 containers: `kleer-n
 
 | Thành viên phụ trách | Chương / Chức năng | Danh sách file thiết kế (`.drawio` / `.png`) | Ghi chú bàn giao |
 | :--- | :--- | :--- | :---: |
-| **Nguyễn Tấn Phát** | Mục 3.1 – Use Case Tổng thể | `L00_Overall_UseCase_Diagram.drawio` / `.png` | Đã hoàn thiện |
+| **Nguyễn Tấn Phát** | Mục 3.2 – Use Case Tổng thể | `L00_Overall_UseCase_Diagram.drawio` / `.png` | Đã hoàn thiện |
 | **Bùi Hiếu Nhân** | Chức năng 1 – Tư vấn Routine (`L01`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | Đủ 5 sơ đồ |
 | **Huỳnh Ngọc Nhã Uyên** | Chức năng 2 – Danh mục Sản phẩm (`L02`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | Đủ 5 sơ đồ |
 | **Lâm Trúc Uyên** | Chức năng 3 – Giỏ hàng Thông minh (`L03`) | 5 sơ đồ (`Activity`, `UseCase`, `Class`, `Sequence`, `State`) | Đủ 5 sơ đồ |
