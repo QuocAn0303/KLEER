@@ -1,0 +1,98 @@
+<mxfile host="app.diagrams.net" agent="KLEER">
+  <diagram id="kleer-nav-flow" name="L09 - Navigation Flow &amp; Sitemap">
+    <mxGraphModel dx="1798" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1560" pageHeight="720" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="lane_customer" parent="1" style="swimlane;startSize=32;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;swimlaneFillColor=#FFFFFF;rounded=1;" value="LUỒNG TRẢI NGHIỆM KHÁCH HÀNG (STOREFRONT — kleer-theme)" vertex="1">
+          <mxGeometry height="410" width="1480" x="40" y="75" as="geometry" />
+        </mxCell>
+        <mxCell id="n_home" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=11;" value="&lt;b&gt;1. Trang chủ (Home)&lt;/b&gt;&lt;br&gt;/&lt;br&gt;&lt;i&gt;Hero Banner, 3 bước Routine&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="175" x="25" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="n_quiz" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;2a. SPA Skin Quiz (6 bước)&lt;/b&gt;&lt;br&gt;/quiz/&lt;br&gt;&lt;i&gt;Progress Bar, chấm điểm v4&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="195" x="275" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_result" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;2b. Kết quả Routine&lt;/b&gt;&lt;br&gt;Hồ sơ da &amp;amp; Bộ sản phẩm&lt;br&gt;&lt;i&gt;Nút 1-Click Add (Giảm 15%)&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="565" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_catalog" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;3. Danh mục &amp;amp; Bộ lọc AJAX&lt;/b&gt;&lt;br&gt;/shop/&lt;br&gt;&lt;i&gt;Lọc 4 trục Taxonomy, Giá&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="195" x="275" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="n_pdp" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;4. Chi tiết Sản phẩm (PDP)&lt;/b&gt;&lt;br&gt;/product/{slug}/&lt;br&gt;&lt;i&gt;Badge loại da, Bảng INCI&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="200" x="565" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="n_cart" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;5. Giỏ hàng Thông minh&lt;/b&gt;&lt;br&gt;/cart/ &amp;amp; Drawer&lt;br&gt;&lt;i&gt;Combo 15% + Cảnh báo AHA/BHA + Retinoids&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="195" x="850" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="n_checkout" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;6. Thanh toán (Checkout)&lt;/b&gt;&lt;br&gt;/checkout/&lt;br&gt;&lt;i&gt;COD / VietQR động / VNPay&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="175" x="1115" y="160" as="geometry" />
+        </mxCell>
+        <mxCell id="n_thanks" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;7. Cảm ơn &amp;amp; Theo dõi&lt;/b&gt;&lt;br&gt;/order-received/&lt;br&gt;&lt;i&gt;Xác nhận &amp;amp; Email QR&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="150" x="1310" y="65" as="geometry" />
+        </mxCell>
+        <mxCell id="n_refund" parent="lane_customer" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=11;" value="&lt;b&gt;8. Đổi trả Store Credit&lt;/b&gt;&lt;br&gt;Chi tiết đơn hàng&lt;br&gt;&lt;i&gt;Vận đơn → KLR-CREDIT&lt;/i&gt;" vertex="1">
+          <mxGeometry height="90" width="150" x="1310" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="lane_customer" source="n_home" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_quiz" value="Làm Quiz">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="lane_customer" source="n_home" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_catalog" value="Tìm sản phẩm">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="lane_customer" source="n_quiz" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_result" value="Hoàn tất 6 câu">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="lane_customer" source="n_catalog" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_pdp" value="Chọn SP">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="lane_customer" source="n_result" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.2;dashed=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_pdp" value="Xem INCI">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="lane_customer" source="n_result" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_cart" value="1-Click Add">
+          <mxGeometry relative="1" x="-0.2688" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" edge="1" parent="lane_customer" source="n_pdp" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_cart" value="Thêm vào giỏ">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e8" edge="1" parent="lane_customer" source="n_cart" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_checkout" value="Đặt hàng">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e9" edge="1" parent="lane_customer" source="n_checkout" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_thanks" value="Hoàn tất">
+          <mxGeometry relative="1" x="0.2381" as="geometry">
+            <mxPoint as="offset" />
+            <Array as="points">
+              <mxPoint x="1202.5" y="110" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e10" edge="1" parent="lane_customer" source="n_thanks" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="n_refund" value="Trả hàng (≤7 ngày)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="lane_admin" parent="1" style="swimlane;startSize=32;fillColor=#F5F5F5;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;swimlaneFillColor=#FFFFFF;rounded=1;" value="LUỒNG QUẢN TRỊ VẬN HÀNH (WORDPRESS — /wp-admin/)" vertex="1">
+          <mxGeometry height="165" width="1480" x="40" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="a_dash" parent="lane_admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;" value="&lt;b&gt;Quản trị WordPress&lt;/b&gt;&lt;br&gt;/wp-admin/&lt;br&gt;&lt;i&gt;Giao diện quản trị chuẩn WP/WooCommerce&lt;/i&gt;" vertex="1">
+          <mxGeometry height="82" width="260" x="60" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a_hpos" parent="lane_admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;" value="&lt;b&gt;7. Quản trị Đơn hàng (HPOS)&lt;/b&gt;&lt;br&gt;WooCommerce → Orders (wc-orders)&lt;br&gt;&lt;i&gt;Bảng phẳng wp_wc_orders, lọc trạng thái&lt;/i&gt;" vertex="1">
+          <mxGeometry height="82" width="350" x="510" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="a_prod" parent="lane_admin" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;fontSize=12;" value="&lt;b&gt;8. Sản phẩm &amp;amp; Meta Box Đổi trả&lt;/b&gt;&lt;br&gt;Products (4 trục Taxonomy) &amp;amp; Refund&lt;br&gt;&lt;i&gt;513 SKU, cờ nhạy cảm, duyệt Store Credit&lt;/i&gt;" vertex="1">
+          <mxGeometry height="82" width="370" x="1030" y="55" as="geometry" />
+        </mxCell>
+        <mxCell id="ae1" edge="1" parent="lane_admin" source="a_dash" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="a_hpos" value="Quản lý đơn">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="ae2" edge="1" parent="lane_admin" source="a_hpos" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="a_prod" value="Quản lý kho &amp;amp; duyệt đổi trả">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_cross_refund" edge="1" parent="1" source="n_refund" style="edgeStyle=orthogonalEdgeStyle;html=1;strokeColor=#000000;strokeWidth=1.5;dashed=1;fontColor=#000000;labelBackgroundColor=#FFFFFF;fontSize=10;" target="a_prod" value="Bước 2: Admin duyệt HPOS">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
