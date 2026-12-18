@@ -380,58 +380,103 @@ Toàn bộ Chương 3 được mô hình hóa đồng bộ theo chuẩn **UML 2.
 
 Hệ thống tổ chức theo kiến trúc phân lớp OOP thực tế trong 3 plugin (`kleer-plugin`, `kleer-payments`, `kleer-mailer`), thể hiện đầy đủ quan hệ *Realization, Dependency, Association, Composition* và phân tách 4 nhóm *Endpoints/Controllers – Services – Repositories/Models – External/WooCommerce*:
 
-1. **Chức năng 1 – Tư vấn Routine (Bùi Hiếu Nhân – `L01_Class_Diagram.drawio`):**
-   * `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` (`JsonSchema`, `ValidatesJsonPayload`) $\rightarrow$ `QuizEngineService` (`QuizQuestions`) $\rightarrow$ `QuizProductRepositoryInterface` $\triangleleft--$ `WooCommerceProductRepository` / `RoutineProductRepository` $\rightarrow$ `Product`, `KleerCache`, `RoutineUnavailableException`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.4.1]:** `![Hình 3.4.1 - Class Diagram Chức năng 1: Tư vấn Routine](L01_Class_Diagram.png)`
-2. **Chức năng 2 – Danh mục Sản phẩm (Huỳnh Ngọc Nhã Uyên – `L02_Class_Diagram.drawio`):**
-   * `TaxonomyRegistry`, `CatalogFilterService`, `WooCommerceProductRepository`, `KleerCache`, `CacheInvalidation`, `ProductCardPresenter`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.4.2]:** `![Hình 3.4.2 - Class Diagram Chức năng 2: Danh mục Sản phẩm](L02_Class_Diagram.png)`
-3. **Chức năng 3 – Giỏ hàng Thông minh (Lâm Trúc Uyên – `L03_Class_Diagram.drawio`):**
-   * `CartComboService` (xử lý 1-Click Add, cập nhật giỏ, tính chiết khấu 15% Combo và quét xung đột hoạt chất) tương tác trực tiếp với `WC_Cart` & `WC_Product`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.4.3]:** `![Hình 3.4.3 - Class Diagram Chức năng 3: Giỏ hàng Thông minh](L03_Class_Diagram.png)`
-4. **Chức năng 4 – Thanh toán Trực tuyến (Trần Ngọc Minh Tuyền – `L04_Class_Diagram.drawio`):**
-   * Nhóm thanh toán `Kleer_Payments`: `Gateways`, `VNPay_Gateway` *(kế thừa `WC_Payment_Gateway`)*, `VNPay_Signature`, `Bank_Account`, `VietQR_Settings`, `QR_Payload`, `ThankYou_QR`, kết hợp `ShippingZoneService`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.4.4]:** `![Hình 3.4.4 - Class Diagram Chức năng 4: Thanh toán Trực tuyến](L04_Class_Diagram.png)`
-5. **Chức năng 5 – Xử lý Đơn hàng (Nguyễn Minh Trí – `L05_Class_Diagram.drawio`):**
-   * `HposService`, `WooCommerceCompatibility`, `Order_Email`, `QR_Encoder`, `SMTP_Config`, tương tác với `WC_Order` (HPOS).
-   * **[VỊ TRÍ CHÈN HÌNH 3.4.5]:** `![Hình 3.4.5 - Class Diagram Chức năng 5: Xử lý Đơn hàng](L05_Class_Diagram.png)`
-6. **Chức năng 6 – Hoàn tiền Store Credit (Nguyễn Ngọc Thảo Uyên – `L07_Class_Diagram.drawio`):**
-   * `InstantRefundService` (quản lý quy trình đổi trả 7 ngày & phát hành mã Store Credit 3 bước) và `Order_Email` (gửi email Store Credit), tương tác với `WC_Order` & `WC_Coupon`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.4.6]:** `![Hình 3.4.6 - Class Diagram Chức năng 6: Hoàn tiền Store Credit](L07_Class_Diagram.png)`
+#### 3.4.1. Class Diagram – Chức năng 1: Tư vấn Routine
+* **Phụ trách:** Bùi Hiếu Nhân — **File:** `L01_Class_Diagram.drawio` / `.png`
+* `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` (`JsonSchema`, `ValidatesJsonPayload`) $\rightarrow$ `QuizEngineService` (`QuizQuestions`) $\rightarrow$ `QuizProductRepositoryInterface` $\triangleleft--$ `WooCommerceProductRepository` / `RoutineProductRepository` $\rightarrow$ `Product`, `KleerCache`, `RoutineUnavailableException`.
+* **[VỊ TRÍ CHÈN HÌNH 3.4.1]:** `![Hình 3.4.1 - Class Diagram Chức năng 1: Tư vấn Routine](L01_Class_Diagram.png)`
+
+#### 3.4.2. Class Diagram – Chức năng 2: Danh mục Sản phẩm
+* **Phụ trách:** Huỳnh Ngọc Nhã Uyên — **File:** `L02_Class_Diagram.drawio` / `.png`
+* `TaxonomyRegistry`, `CatalogFilterService`, `WooCommerceProductRepository`, `KleerCache`, `CacheInvalidation`, `ProductCardPresenter`.
+* **[VỊ TRÍ CHÈN HÌNH 3.4.2]:** `![Hình 3.4.2 - Class Diagram Chức năng 2: Danh mục Sản phẩm](L02_Class_Diagram.png)`
+
+#### 3.4.3. Class Diagram – Chức năng 3: Giỏ hàng Thông minh
+* **Phụ trách:** Lâm Trúc Uyên — **File:** `L03_Class_Diagram.drawio` / `.png`
+* `CartComboService` (xử lý 1-Click Add, cập nhật giỏ, tính chiết khấu 15% Combo và quét xung đột hoạt chất) tương tác trực tiếp với `WC_Cart` & `WC_Product`.
+* **[VỊ TRÍ CHÈN HÌNH 3.4.3]:** `![Hình 3.4.3 - Class Diagram Chức năng 3: Giỏ hàng Thông minh](L03_Class_Diagram.png)`
+
+#### 3.4.4. Class Diagram – Chức năng 4: Thanh toán Trực tuyến
+* **Phụ trách:** Trần Ngọc Minh Tuyền — **File:** `L04_Class_Diagram.drawio` / `.png`
+* Nhóm thanh toán `Kleer_Payments`: `Gateways`, `VNPay_Gateway` *(kế thừa `WC_Payment_Gateway`)*, `VNPay_Signature`, `Bank_Account`, `VietQR_Settings`, `QR_Payload`, `ThankYou_QR`, kết hợp `ShippingZoneService`.
+* **[VỊ TRÍ CHÈN HÌNH 3.4.4]:** `![Hình 3.4.4 - Class Diagram Chức năng 4: Thanh toán Trực tuyến](L04_Class_Diagram.png)`
+
+#### 3.4.5. Class Diagram – Chức năng 5: Xử lý Đơn hàng
+* **Phụ trách:** Nguyễn Minh Trí — **File:** `L05_Class_Diagram.drawio` / `.png`
+* `HposService`, `WooCommerceCompatibility`, `Order_Email`, `QR_Encoder`, `SMTP_Config`, tương tác với `WC_Order` (HPOS).
+* **[VỊ TRÍ CHÈN HÌNH 3.4.5]:** `![Hình 3.4.5 - Class Diagram Chức năng 5: Xử lý Đơn hàng](L05_Class_Diagram.png)`
+
+#### 3.4.6. Class Diagram – Chức năng 6: Hoàn tiền Store Credit
+* **Phụ trách:** Nguyễn Ngọc Thảo Uyên — **File:** `L07_Class_Diagram.drawio` / `.png`
+* `InstantRefundService` (quản lý quy trình đổi trả 7 ngày & phát hành mã Store Credit 3 bước) và `Order_Email` (gửi email Store Credit), tương tác với `WC_Order` & `WC_Coupon`.
+* **[VỊ TRÍ CHÈN HÌNH 3.4.6]:** `![Hình 3.4.6 - Class Diagram Chức năng 6: Hoàn tiền Store Credit](L07_Class_Diagram.png)`
 
 ---
 
 ### 3.5. Biểu đồ trình tự (Sequence Diagram)
 
-1. **3.5.1. Chức năng 1 – Tư vấn Routine (`L01_Sequence_Quiz_Routine.png`):** `Customer` $\rightarrow$ `QuizSPA` $\rightarrow$ `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` $\rightarrow$ `QuizEngineService` $\rightarrow$ `WooCommerceProductRepository` $\rightarrow$ `KleerCache / MariaDB`. Thể hiện khung `alt [Validation Failed -> 400]`, `[No Primary SKU -> Safe Fallback]`, và `[Catalog Empty -> 503]`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.5.1]:** `![Hình 3.5.1 - Sequence Diagram Chức năng 1](L01_Sequence_Quiz_Routine.png)`
-2. **3.5.2. Chức năng 2 – Danh mục Sản phẩm (`L02_Sequence_Catalog_Filter.png`):** `Customer` $\rightarrow$ `CatalogUI` $\rightarrow$ `CatalogFilterService / WP_Query` $\rightarrow$ `KleerCache` $\rightarrow$ `MariaDB`. Thể hiện bước đồng bộ URL, cache hit/miss và truy vấn 4 Taxonomy.
-   * **[VỊ TRÍ CHÈN HÌNH 3.5.2]:** `![Hình 3.5.2 - Sequence Diagram Chức năng 2](L02_Sequence_Catalog_Filter.png)`
-3. **3.5.3. Chức năng 3 – Giỏ hàng Thông minh (`L03_Sequence_Cart_Combo_Conflict.png`):** `Customer` $\rightarrow$ `RoutineCartJS` $\rightarrow$ `CartComboService` $\rightarrow$ `WC_Cart` $\rightarrow$ `Taxonomy Store`. Tách rõ pha AJAX 1-Click Add (check Nonce + `loop` add items + tính phí 15%) và pha hiển thị `/cart/` (`opt [Has Acid AND Retinoid -> renderConflictNotice()]`).
-   * **[VỊ TRÍ CHÈN HÌNH 3.5.3]:** `![Hình 3.5.3 - Sequence Diagram Chức năng 3](L03_Sequence_Cart_Combo_Conflict.png)`
-4. **3.5.4. Chức năng 4 – Thanh toán Trực tuyến (`L04_Checkout_VNPay_Sequence.png`):** `Customer` $\rightarrow$ `CheckoutUI` $\rightarrow$ `WC_Checkout` $\rightarrow$ `VNPay_Gateway` $\rightarrow$ `VNPay_Signature` $\rightarrow$ `VNPay Sandbox` $\rightarrow$ `HPOS DB`. Phân tách rõ kênh **IPN** (nguồn sự thật duy nhất cập nhật đơn kèm khóa nguyên tử) và **Return URL** (chỉ đọc hiển thị).
-   * **[VỊ TRÍ CHÈN HÌNH 3.5.4]:** `![Hình 3.5.4 - Sequence Diagram Chức năng 4](L04_Checkout_VNPay_Sequence.png)`
-5. **3.5.5. Chức năng 5 – Xử lý Đơn hàng (`L05_Sequence_HPOS_Invoice_Email_Corrected_BW.png`):** `StoreAdmin` / `Checkout` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `StockManager` $\rightarrow$ `Order_Email` $\rightarrow$ `QR_Encoder` $\rightarrow$ `SMTP Server` $\rightarrow$ `Customer`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.5.5]:** `![Hình 3.5.5 - Sequence Diagram Chức năng 5](L05_Sequence_HPOS_Invoice_Email_Corrected_BW.png)`
-6. **3.5.6. Chức năng 6 – Hoàn tiền Store Credit (`L07_Sequence_Instant_Store_Credit_Refund.png`):** `Customer` $\rightarrow$ `OrderDetailUI` $\rightarrow$ `StoreAdmin` $\rightarrow$ `InstantRefundService` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `WC_Coupon` $\rightarrow$ `Order_Email (SMTP)`. Thể hiện đầy đủ 3 bước + các khung `alt` cho `EF-01` (quá 7 ngày), `AF-01` (Admin từ chối) và `EF-02` (mã vận đơn sai định dạng).
-   * **[VỊ TRÍ CHÈN HÌNH 3.5.6]:** `![Hình 3.5.6 - Sequence Diagram Chức năng 6](L07_Sequence_Instant_Store_Credit_Refund.png)`
+#### 3.5.1. Sequence Diagram – Chức năng 1: Tư vấn Routine
+* **Phụ trách:** Bùi Hiếu Nhân — **File:** `L01_Sequence_Quiz_Routine.png`
+* `Customer` $\rightarrow$ `QuizSPA` $\rightarrow$ `SkinQuizEndpoints` $\rightarrow$ `SkinQuizController` $\rightarrow$ `QuizEngineService` $\rightarrow$ `WooCommerceProductRepository` $\rightarrow$ `KleerCache / MariaDB`. Thể hiện khung `alt [Validation Failed -> 400]`, `[No Primary SKU -> Safe Fallback]`, và `[Catalog Empty -> 503]`.
+* **[VỊ TRÍ CHÈN HÌNH 3.5.1]:** `![Hình 3.5.1 - Sequence Diagram Chức năng 1](L01_Sequence_Quiz_Routine.png)`
+
+#### 3.5.2. Sequence Diagram – Chức năng 2: Danh mục Sản phẩm
+* **Phụ trách:** Huỳnh Ngọc Nhã Uyên — **File:** `L02_Sequence_Catalog_Filter.png`
+* `Customer` $\rightarrow$ `CatalogUI` $\rightarrow$ `CatalogFilterService / WP_Query` $\rightarrow$ `KleerCache` $\rightarrow$ `MariaDB`. Thể hiện bước đồng bộ URL, cache hit/miss và truy vấn 4 Taxonomy.
+* **[VỊ TRÍ CHÈN HÌNH 3.5.2]:** `![Hình 3.5.2 - Sequence Diagram Chức năng 2](L02_Sequence_Catalog_Filter.png)`
+
+#### 3.5.3. Sequence Diagram – Chức năng 3: Giỏ hàng Thông minh
+* **Phụ trách:** Lâm Trúc Uyên — **File:** `L03_Sequence_Cart_Combo_Conflict.png`
+* `Customer` $\rightarrow$ `RoutineCartJS` $\rightarrow$ `CartComboService` $\rightarrow$ `WC_Cart` $\rightarrow$ `Taxonomy Store`. Tách rõ pha AJAX 1-Click Add (check Nonce + `loop` add items + tính phí 15%) và pha hiển thị `/cart/` (`opt [Has Acid AND Retinoid -> renderConflictNotice()]`).
+* **[VỊ TRÍ CHÈN HÌNH 3.5.3]:** `![Hình 3.5.3 - Sequence Diagram Chức năng 3](L03_Sequence_Cart_Combo_Conflict.png)`
+
+#### 3.5.4. Sequence Diagram – Chức năng 4: Thanh toán Trực tuyến
+* **Phụ trách:** Trần Ngọc Minh Tuyền — **File:** `L04_Checkout_VNPay_Sequence.png`
+* `Customer` $\rightarrow$ `CheckoutUI` $\rightarrow$ `WC_Checkout` $\rightarrow$ `VNPay_Gateway` $\rightarrow$ `VNPay_Signature` $\rightarrow$ `VNPay Sandbox` $\rightarrow$ `HPOS DB`. Phân tách rõ kênh **IPN** (nguồn sự thật duy nhất cập nhật đơn kèm khóa nguyên tử) và **Return URL** (chỉ đọc hiển thị).
+* **[VỊ TRÍ CHÈN HÌNH 3.5.4]:** `![Hình 3.5.4 - Sequence Diagram Chức năng 4](L04_Checkout_VNPay_Sequence.png)`
+
+#### 3.5.5. Sequence Diagram – Chức năng 5: Xử lý Đơn hàng
+* **Phụ trách:** Nguyễn Minh Trí — **File:** `L05_Sequence_HPOS_Invoice_Email_Corrected_BW.png`
+* `StoreAdmin` / `Checkout` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `StockManager` $\rightarrow$ `Order_Email` $\rightarrow$ `QR_Encoder` $\rightarrow$ `SMTP Server` $\rightarrow$ `Customer`.
+* **[VỊ TRÍ CHÈN HÌNH 3.5.5]:** `![Hình 3.5.5 - Sequence Diagram Chức năng 5](L05_Sequence_HPOS_Invoice_Email_Corrected_BW.png)`
+
+#### 3.5.6. Sequence Diagram – Chức năng 6: Hoàn tiền Store Credit
+* **Phụ trách:** Nguyễn Ngọc Thảo Uyên — **File:** `L07_Sequence_Instant_Store_Credit_Refund.png`
+* `Customer` $\rightarrow$ `OrderDetailUI` $\rightarrow$ `StoreAdmin` $\rightarrow$ `InstantRefundService` $\rightarrow$ `WC_Order (HPOS)` $\rightarrow$ `WC_Coupon` $\rightarrow$ `Order_Email (SMTP)`. Thể hiện đầy đủ 3 bước + các khung `alt` cho `EF-01` (quá 7 ngày), `AF-01` (Admin từ chối) và `EF-02` (mã vận đơn sai định dạng).
+* **[VỊ TRÍ CHÈN HÌNH 3.5.6]:** `![Hình 3.5.6 - Sequence Diagram Chức năng 6](L07_Sequence_Instant_Store_Credit_Refund.png)`
 
 ---
 
 ### 3.6. Biểu đồ trạng thái (State Machine Diagram)
 
-1. **3.6.1. Chức năng 1 – Đối tượng Phiên Chẩn đoán & Đề xuất Routine (`QuizRoutineSession`):** `[*]` $\rightarrow$ `Initialized` $\rightarrow$ `Answering (Q1..Q6)` $\rightarrow$ `ValidatingPayload` $\rightarrow$ `ScoringProfile` $\rightarrow$ `MatchingProducts` $\rightarrow$ (`RoutineCompleted` | `FallbackApplied` $\rightarrow$ `RoutineCompleted` | `Rejected / ServiceUnavailable`).
-   * **[VỊ TRÍ CHÈN HÌNH 3.6.1]:** `![Hình 3.6.1 - State Machine Diagram QuizRoutineSession](L01_State_Quiz_Session.png)`
-2. **3.6.2. Chức năng 2 – Đối tượng Bộ lọc Danh mục (`CatalogFilterState`):** `[*]` $\rightarrow$ `DefaultCatalog` $\rightarrow$ `FilteringAjax` $\rightarrow$ (`FilteredActive [count > 0]` | `EmptyResult [count == 0]`) $\leftrightarrow$ `DefaultCatalog [resetAllFilters]`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.6.2]:** `![Hình 3.6.2 - State Machine Diagram CatalogFilterState](L02_State_Catalog_Filter.png)`
-3. **3.6.3. Chức năng 3 – Đối tượng Phiên Giỏ hàng (`CartSession`):** `[*]` $\rightarrow$ `EmptyCart` $\leftrightarrow$ `ActiveCart` (gồm 2 vùng trực giao: Trạng thái chiết khấu `StandardCart [<3 steps]` $\leftrightarrow$ `BundleDiscountApplied [>=3 steps]` và Trạng thái cảnh báo `NoConflict` $\leftrightarrow$ `ConflictWarningActive [Acid & Retinoid]`) $\rightarrow$ `ConvertedToOrder` $\rightarrow$ `[*]`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.6.3]:** `![Hình 3.6.3 - State Machine Diagram CartSession](L03_State_Cart_Session.png)`
-4. **3.6.4. Chức năng 4 – Đối tượng Giao dịch Thanh toán (`PaymentTransaction`):** `[*]` $\rightarrow$ `Initiated` $\rightarrow$ (`COD_Confirmed` $\rightarrow$ `Paid` | `AwaitingBankTransfer [VietQR]` $\rightarrow$ `Paid` / `Cancelled` | `RedirectedToVNPay` $\rightarrow$ `VerifyingSignature` $\rightarrow$ `Paid [valid & 00/00]` / `PaymentFailed [retryable]` / `Cancelled [code 24]`).
-   * **[VỊ TRÍ CHÈN HÌNH 3.6.4]:** `![Hình 3.6.4 - State Machine Diagram PaymentTransaction](L04_State_Payment_Transaction.png)`
-5. **3.6.5. Chức năng 5 – Đối tượng Đơn hàng HPOS (`HposOrder`):** `[*]` $\rightarrow$ `Pending payment` $\rightarrow$ (`On-hold [VietQR]` $\rightarrow$ `Processing` | `Processing [COD/VNPay]` *entry / reduce_stock & send_invoice_qr*) $\rightarrow$ `Completed` (hoặc `Cancelled` / `Failed` với `[if stock reduced] / restore_stock`).
-   * **[VỊ TRÍ CHÈN HÌNH 3.6.5]:** `![Hình 3.6.5 - State Machine Diagram HposOrder](L05_State_Machine_HposOrder_Corrected_BW.png)`
-6. **3.6.6. Chức năng 6 – Đối tượng Hoàn tiền Store Credit (`InstantRefundLifecycle`):** `[*]` $\rightarrow$ `EligibleForReturn [Completed & <= 7 days]` (hoặc `ReturnWindowExpired [> 7 days]`) $\rightarrow$ `ReturnRequested [wc-return-requested]` $\rightarrow$ (`ReturnApproved [wc-return-approved]` | `ReturnRejected / Completed`) $\rightarrow$ `InstantRefunded [wc-refunded]` (*entry / issue WC_Coupon 100% & send HTML email*) $\rightarrow$ `StoreCreditRedeemed [usage_count == 1]` $\rightarrow$ `[*]`.
-   * **[VỊ TRÍ CHÈN HÌNH 3.6.6]:** `![Hình 3.6.6 - State Machine Diagram InstantRefundLifecycle](L07_State_Instant_Refund.png)`
+#### 3.6.1. State Machine Diagram – Chức năng 1: Phiên Chẩn đoán & Đề xuất Routine (`QuizRoutineSession`)
+* **Phụ trách:** Bùi Hiếu Nhân — **File:** `L01_State_Quiz_Session.png`
+* `[*]` $\rightarrow$ `Initialized` $\rightarrow$ `Answering (Q1..Q6)` $\rightarrow$ `ValidatingPayload` $\rightarrow$ `ScoringProfile` $\rightarrow$ `MatchingProducts` $\rightarrow$ (`RoutineCompleted` | `FallbackApplied` $\rightarrow$ `RoutineCompleted` | `Rejected / ServiceUnavailable`).
+* **[VỊ TRÍ CHÈN HÌNH 3.6.1]:** `![Hình 3.6.1 - State Machine Diagram QuizRoutineSession](L01_State_Quiz_Session.png)`
+
+#### 3.6.2. State Machine Diagram – Chức năng 2: Bộ lọc Danh mục (`CatalogFilterState`)
+* **Phụ trách:** Huỳnh Ngọc Nhã Uyên — **File:** `L02_State_Catalog_Filter.png`
+* `[*]` $\rightarrow$ `DefaultCatalog` $\rightarrow$ `FilteringAjax` $\rightarrow$ (`FilteredActive [count > 0]` | `EmptyResult [count == 0]`) $\leftrightarrow$ `DefaultCatalog [resetAllFilters]`.
+* **[VỊ TRÍ CHÈN HÌNH 3.6.2]:** `![Hình 3.6.2 - State Machine Diagram CatalogFilterState](L02_State_Catalog_Filter.png)`
+
+#### 3.6.3. State Machine Diagram – Chức năng 3: Phiên Giỏ hàng (`CartSession`)
+* **Phụ trách:** Lâm Trúc Uyên — **File:** `L03_State_Cart_Session.png`
+* `[*]` $\rightarrow$ `EmptyCart` $\leftrightarrow$ `ActiveCart` (gồm 2 vùng trực giao: Trạng thái chiết khấu `StandardCart [<3 steps]` $\leftrightarrow$ `BundleDiscountApplied [>=3 steps]` và Trạng thái cảnh báo `NoConflict` $\leftrightarrow$ `ConflictWarningActive [Acid & Retinoid]`) $\rightarrow$ `ConvertedToOrder` $\rightarrow$ `[*]`.
+* **[VỊ TRÍ CHÈN HÌNH 3.6.3]:** `![Hình 3.6.3 - State Machine Diagram CartSession](L03_State_Cart_Session.png)`
+
+#### 3.6.4. State Machine Diagram – Chức năng 4: Giao dịch Thanh toán (`PaymentTransaction`)
+* **Phụ trách:** Trần Ngọc Minh Tuyền — **File:** `L04_State_Payment_Transaction.png`
+* `[*]` $\rightarrow$ `Initiated` $\rightarrow$ (`COD_Confirmed` $\rightarrow$ `Paid` | `AwaitingBankTransfer [VietQR]` $\rightarrow$ `Paid` / `Cancelled` | `RedirectedToVNPay` $\rightarrow$ `VerifyingSignature` $\rightarrow$ `Paid [valid & 00/00]` / `PaymentFailed [retryable]` / `Cancelled [code 24]`).
+* **[VỊ TRÍ CHÈN HÌNH 3.6.4]:** `![Hình 3.6.4 - State Machine Diagram PaymentTransaction](L04_State_Payment_Transaction.png)`
+
+#### 3.6.5. State Machine Diagram – Chức năng 5: Đơn hàng HPOS (`HposOrder`)
+* **Phụ trách:** Nguyễn Minh Trí — **File:** `L05_State_Machine_HposOrder_Corrected_BW.png`
+* `[*]` $\rightarrow$ `Pending payment` $\rightarrow$ (`On-hold [VietQR]` $\rightarrow$ `Processing` | `Processing [COD/VNPay]` *entry / reduce_stock & send_invoice_qr*) $\rightarrow$ `Completed` (hoặc `Cancelled` / `Failed` với `[if stock reduced] / restore_stock`).
+* **[VỊ TRÍ CHÈN HÌNH 3.6.5]:** `![Hình 3.6.5 - State Machine Diagram HposOrder](L05_State_Machine_HposOrder_Corrected_BW.png)`
+
+#### 3.6.6. State Machine Diagram – Chức năng 6: Hoàn tiền Store Credit (`InstantRefundLifecycle`)
+* **Phụ trách:** Nguyễn Ngọc Thảo Uyên — **File:** `L07_State_Instant_Refund.png`
+* `[*]` $\rightarrow$ `EligibleForReturn [Completed & <= 7 days]` (hoặc `ReturnWindowExpired [> 7 days]`) $\rightarrow$ `ReturnRequested [wc-return-requested]` $\rightarrow$ (`ReturnApproved [wc-return-approved]` | `ReturnRejected / Completed`) $\rightarrow$ `InstantRefunded [wc-refunded]` (*entry / issue WC_Coupon 100% & send HTML email*) $\rightarrow$ `StoreCreditRedeemed [usage_count == 1]` $\rightarrow$ `[*]`.
+* **[VỊ TRÍ CHÈN HÌNH 3.6.6]:** `![Hình 3.6.6 - State Machine Diagram InstantRefundLifecycle](L07_State_Instant_Refund.png)`
 
 ---
 
