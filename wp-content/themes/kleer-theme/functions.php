@@ -253,3 +253,4 @@ add_filter('template_include', function ($template) {
 }, 999);
 
 require_once __DIR__ . '/inc/subpages.php';
+require_once __DIR__ . '/inc/auth.php';

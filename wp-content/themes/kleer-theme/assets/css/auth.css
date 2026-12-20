@@ -1,0 +1,574 @@
+/* ==========================================================================
+   KLEER AUTH — Trang đăng nhập / tạo tài khoản
+   ========================================================================== */
+
+.kleer-auth {
+  padding: 36px 0 72px;
+  color: var(--kleer-ink);
+}
+
+.kleer-auth [hidden] {
+  display: none !important;
+}
+
+.kleer-auth__shell {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: 28px;
+  align-items: stretch;
+}
+
+/* Cột giới thiệu bên trái */
+.kleer-auth__visual {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 36px;
+  min-height: 650px;
+  padding: 40px;
+  border-radius: var(--radius-l);
+  color: #f4f7f2;
+  background:
+    radial-gradient(circle at 85% 18%, rgba(184, 208, 187, 0.26) 0%, transparent 40%),
+    radial-gradient(circle at 12% 92%, rgba(184, 208, 187, 0.18) 0%, transparent 42%),
+    linear-gradient(155deg, #2c5c34 0%, #1d3b25 52%, #141f17 100%);
+  box-shadow: 0 24px 60px rgba(20, 31, 23, 0.22);
+}
+
+.kleer-auth__visual-glow {
+  position: absolute;
+  z-index: -1;
+  right: -90px;
+  bottom: -110px;
+  width: 320px;
+  height: 320px;
+  border-radius: 50%;
+  border: 1px solid rgba(184, 208, 187, 0.22);
+  box-shadow:
+    0 0 0 46px rgba(184, 208, 187, 0.05),
+    0 0 0 92px rgba(184, 208, 187, 0.035);
+}
+
+.kleer-auth__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: rgba(244, 247, 242, 0.82);
+}
+
+.kleer-auth__brand-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 14px;
+  color: #eaf3e7;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.kleer-auth__visual-copy {
+  display: grid;
+  gap: 16px;
+}
+
+.kleer-auth__eyebrow {
+  margin: 0;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--kleer-leaf-accent);
+}
+
+.kleer-auth__visual-title {
+  margin: 0;
+  font-size: clamp(2rem, 3.1vw, 2.7rem);
+  line-height: 1.18;
+  letter-spacing: -0.04em;
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.kleer-auth__visual-copy > p:last-child {
+  max-width: 420px;
+  font-size: 0.98rem;
+  line-height: 1.75;
+  color: rgba(244, 247, 242, 0.78);
+}
+
+.kleer-auth__visual-copy strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.kleer-auth__benefits {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kleer-auth__benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: rgba(244, 247, 242, 0.88);
+}
+
+.kleer-auth__benefit-icon {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  color: #d8ead6;
+  background: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+/* Thẻ form bên phải */
+.kleer-auth__card {
+  display: flex;
+  flex-direction: column;
+  padding: 38px 40px;
+  border-radius: var(--radius-l);
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: 0 18px 50px rgba(22, 34, 25, 0.09);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+
+.kleer-auth__header {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 24px;
+}
+
+.kleer-auth__card-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--kleer-forest);
+}
+
+.kleer-auth__title {
+  font-size: clamp(1.55rem, 2.4vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--kleer-pine-dark);
+}
+
+.kleer-auth__subtitle {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--kleer-ink-muted);
+}
+
+/* Thông báo */
+.kleer-auth__alert {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-bottom: 18px;
+  padding: 13px 15px;
+  border-radius: 14px;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.kleer-auth__alert svg {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+
+.kleer-auth__alert--error {
+  color: #7a2e1f;
+  background: #fbebe6;
+  border: 1px solid #f1c9bd;
+}
+
+.kleer-auth__alert--success {
+  color: #1f5a2c;
+  background: #e8f3e9;
+  border: 1px solid #c2dec6;
+}
+
+/* Tabs */
+.kleer-auth__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  margin-bottom: 26px;
+  padding: 4px;
+  border-radius: var(--radius-pill);
+  background: #edf2ed;
+}
+
+.kleer-auth__tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 42px;
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: #5c6e60;
+  text-decoration: none;
+  transition: color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kleer-auth__tab:hover {
+  color: var(--kleer-forest);
+}
+
+.kleer-auth__tab.is-active {
+  color: var(--kleer-forest);
+  background: #ffffff;
+  box-shadow: 0 3px 12px rgba(22, 34, 25, 0.08);
+}
+
+/* Panel */
+.kleer-auth__panel {
+  display: grid;
+  gap: 18px;
+}
+
+.kleer-auth__panel-head {
+  display: grid;
+  gap: 5px;
+}
+
+.kleer-auth__panel-title {
+  font-size: 1.22rem;
+  line-height: 1.35;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: var(--kleer-pine-dark);
+}
+
+.kleer-auth__panel-desc {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--kleer-ink-muted);
+}
+
+/* Nút Google & divider */
+.kleer-auth__google {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid #d7e0d8;
+  background: #ffffff;
+  color: var(--kleer-pine-dark);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.kleer-auth__google:hover {
+  transform: translateY(-1px);
+  border-color: #b8cab9;
+  box-shadow: 0 6px 16px rgba(22, 34, 25, 0.08);
+}
+
+.kleer-auth__divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #849488;
+  font-size: 0.78rem;
+}
+
+.kleer-auth__divider::before,
+.kleer-auth__divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: #e3eae3;
+}
+
+/* Form */
+.kleer-auth__form {
+  display: grid;
+  gap: 16px;
+}
+
+.kleer-auth__field {
+  display: grid;
+  gap: 7px;
+}
+
+.kleer-auth__field label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #33463a;
+}
+
+.kleer-auth__input {
+  width: 100%;
+  height: 48px;
+  padding: 0 15px;
+  border: 1px solid #cbd9cd;
+  border-radius: 14px;
+  background: #fbfcfb;
+  color: var(--kleer-pine-dark);
+  font-size: 0.92rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+.kleer-auth__input::placeholder {
+  color: #98a69a;
+}
+
+.kleer-auth__input:focus {
+  outline: none;
+  border-color: var(--kleer-forest);
+  background: #ffffff;
+  box-shadow: 0 0 0 3px rgba(44, 92, 52, 0.12);
+}
+
+.kleer-auth__password {
+  position: relative;
+}
+
+.kleer-auth__password .kleer-auth__input {
+  padding-right: 68px;
+}
+
+.kleer-auth__toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  min-width: 48px;
+  height: 34px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: #eef4ee;
+  color: var(--kleer-forest);
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.kleer-auth__toggle:hover {
+  background: #e1ece2;
+}
+
+.kleer-auth__hint {
+  font-size: 0.76rem;
+  line-height: 1.5;
+  color: #6a7b6e;
+}
+
+.kleer-auth__hint--error {
+  color: #a63a26;
+}
+
+.kleer-auth__hint.is-email {
+  color: var(--kleer-forest);
+}
+
+.kleer-auth__hint.is-phone {
+  color: #355f7a;
+}
+
+/* Độ mạnh mật khẩu */
+.kleer-auth__strength {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.kleer-auth__strength span {
+  display: block;
+  height: 4px;
+  border-radius: 999px;
+  background: #e3eae3;
+  transition: background-color 0.2s ease;
+}
+
+.kleer-auth__strength[data-strength-level="1"] span:nth-child(1) {
+  background: #d98a6a;
+}
+
+.kleer-auth__strength[data-strength-level="2"] span:nth-child(-n+2) {
+  background: #d6b04e;
+}
+
+.kleer-auth__strength[data-strength-level="3"] span {
+  background: #3f7b4a;
+}
+
+/* Hàng ghi nhớ / quên mật khẩu */
+.kleer-auth__row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.kleer-auth__check {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: #46584a;
+  cursor: pointer;
+}
+
+.kleer-auth__check input {
+  flex: 0 0 auto;
+  width: 16px;
+  height: 16px;
+  margin: 2px 0 0;
+  accent-color: var(--kleer-forest);
+}
+
+.kleer-auth__check a {
+  color: var(--kleer-forest);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.kleer-auth__link {
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--kleer-forest);
+  text-decoration: none;
+}
+
+.kleer-auth__link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kleer-auth__terms {
+  padding: 2px 0;
+}
+
+.kleer-auth__submit {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 4px;
+  border: 0;
+  background: var(--kleer-forest);
+  color: #ffffff;
+  letter-spacing: 0.04em;
+  text-transform: none;
+  font-size: 0.92rem;
+}
+
+.kleer-auth__submit:hover {
+  background: #234c2b;
+}
+
+.kleer-auth__switch {
+  font-size: 0.86rem;
+  line-height: 1.6;
+  text-align: center;
+  color: #607064;
+}
+
+.kleer-auth__switch a {
+  color: var(--kleer-forest);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.kleer-auth__switch a:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.kleer-auth__account-link {
+  margin-top: auto;
+  padding-top: 22px;
+  text-align: center;
+  font-size: 0.82rem;
+}
+
+.kleer-auth__account-link a {
+  color: #6d7d70;
+  text-decoration: none;
+}
+
+.kleer-auth__account-link a:hover {
+  color: var(--kleer-forest);
+}
+
+/* Responsive */
+@media (max-width: 960px) {
+  .kleer-auth__shell {
+    grid-template-columns: 1fr;
+  }
+
+  .kleer-auth__visual {
+    min-height: 0;
+    padding: 30px;
+    gap: 24px;
+  }
+
+  .kleer-auth__benefits {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .kleer-auth {
+    padding: 24px 0 56px;
+  }
+
+  .kleer-auth__visual {
+    padding: 24px;
+    border-radius: 22px;
+  }
+
+  .kleer-auth__visual-title {
+    font-size: 1.65rem;
+  }
+
+  .kleer-auth__benefits {
+    grid-template-columns: 1fr;
+  }
+
+  .kleer-auth__card {
+    padding: 26px 22px;
+    border-radius: 22px;
+  }
+
+  .kleer-auth__tab {
+    min-height: 40px;
+    font-size: 0.84rem;
+  }
+
+  .kleer-auth__row {
+    align-items: flex-start;
+  }
+}

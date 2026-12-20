@@ -12,6 +12,7 @@
 | **Thanh toán** | Hỗ trợ COD, chuyển khoản với VietQR tạo theo từng đơn và VNPay Sandbox. Với VietQR, cửa hàng đối soát chuyển khoản. Với VNPay, hệ thống xử lý thông báo IPN từ cổng thanh toán để cập nhật đơn hàng. |
 | **Đơn hàng và email** | WooCommerce quản lý đơn hàng với hỗ trợ HPOS. Kleer Mailer gửi hóa đơn HTML qua SMTP kèm mã QR tra cứu khi đơn chuyển sang trạng thái phù hợp. |
 | **Đổi trả bằng Store Credit** | Khách gửi mã đơn, email đặt hàng và mã vận đơn trả hàng qua trang liên hệ. Với đơn đủ điều kiện đã hoàn tất trong vòng 7 ngày, Kleer gửi mã mua hàng dùng một lần, trị giá bằng tổng đơn gốc, đến email đặt hàng. |
+| **Tài khoản khách hàng** | Trang `/dang-nhap/` cho phép tạo tài khoản và đăng nhập bằng email/Gmail hoặc số điện thoại Việt Nam (chuẩn hóa `0xxxxxxxxx` / `+84`). Hỗ trợ thêm đăng nhập Google OAuth nếu cấu hình `KLEER_GOOGLE_CLIENT_ID` và `KLEER_GOOGLE_CLIENT_SECRET`. |
 
 ## Kiến trúc
 
@@ -86,6 +87,16 @@ curl.exe --fail --show-error "http://localhost/?rest_route=/kleer/v1/health"
 ```
 
 Lệnh đầu kiểm tra Nginx. Lệnh sau kiểm tra REST API qua WordPress sau khi kích hoạt plugin. Xem [hướng dẫn tích hợp API](docs/api/README.md), [OpenAPI](docs/api/openapi.json) và [Postman collection v4](docs/api/KLEER-Routine-v4.postman_collection.json).
+
+## Tài khoản & đăng nhập
+
+Trang `/dang-nhap/` (tự động tạo khi theme kích hoạt) hỗ trợ:
+
+- **Đăng nhập** bằng email/Gmail hoặc số điện thoại Việt Nam kèm mật khẩu. Số điện thoại được chuẩn hóa về `0xxxxxxxxx` (chấp nhận `+84`, khoảng trắng, dấu chấm, gạch nối) và dùng được ở cả form đăng nhập mặc định của WooCommerce.
+- **Tạo tài khoản** bằng họ tên + email/Gmail **hoặc** số điện thoại + mật khẩu. Tài khoản SĐT lưu `kleer_phone` và `billing_phone`, đăng nhập bằng chính số điện thoại đó.
+- **Đăng nhập Google (tùy chọn):** khai báo `KLEER_GOOGLE_CLIENT_ID` và `KLEER_GOOGLE_CLIENT_SECRET` trong `.env` (hoặc hằng trong `wp-config.php`). Thêm Redirect URI `http(s)://<domain>/wp-admin/admin-post.php?action=kleer_google_callback` trong Google Cloud Console. Nếu bỏ trống, nút Google được ẩn và các hình thức email/SĐT vẫn hoạt động bình thường.
+
+Biểu tượng tài khoản trên header dẫn tới `/dang-nhap/` khi chưa đăng nhập và `/my-account/` khi đã đăng nhập. Mật khẩu tối thiểu 8 ký tự; đăng nhập/đăng ký có giới hạn tần suất theo IP và nonce CSRF.
 
 ## Kiểm thử và vận hành
 

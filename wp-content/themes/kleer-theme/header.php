@@ -11,9 +11,12 @@
 
 <?php
 $kleer_cart_url = function_exists('wc_get_cart_url') ? wc_get_cart_url() : home_url('/cart/');
-$kleer_account_url = (function_exists('wc_get_page_id') && wc_get_page_id('myaccount') > 0)
-    ? get_permalink(wc_get_page_id('myaccount'))
-    : home_url('/my-account/');
+$kleer_account_url = is_user_logged_in()
+    ? ((function_exists('wc_get_page_id') && wc_get_page_id('myaccount') > 0)
+        ? get_permalink(wc_get_page_id('myaccount'))
+        : home_url('/my-account/'))
+    : home_url('/dang-nhap/');
+$kleer_account_label = is_user_logged_in() ? 'Tài khoản của bạn' : 'Đăng nhập / Đăng ký';
 $kleer_cart_count = (function_exists('WC') && WC()->cart) ? (int) WC()->cart->get_cart_contents_count() : 0;
 ?>
 <header class="header" id="kleer-header">
@@ -57,7 +60,7 @@ $kleer_cart_count = (function_exists('WC') && WC()->cart) ? (int) WC()->cart->ge
                     </svg>
                     <span class="cart-badge" id="kleer-cart-count"<?php echo $kleer_cart_count > 0 ? '' : ' hidden'; ?>><?php echo esc_html((string) $kleer_cart_count); ?></span>
                 </a>
-                <a href="<?php echo esc_url($kleer_account_url); ?>" class="icon-holder" title="Tài khoản" aria-label="Tài khoản của bạn">
+                <a href="<?php echo esc_url($kleer_account_url); ?>" class="icon-holder" title="<?php echo esc_attr($kleer_account_label); ?>" aria-label="<?php echo esc_attr($kleer_account_label); ?>">
                     <svg class="icon-img icon-avatar" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
                         <circle cx="12" cy="7" r="4"></circle>
