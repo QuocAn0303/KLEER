@@ -177,7 +177,6 @@ final class Plugin
 
         (new CatalogFilterService())->register();
         (new ContactService())->register();
-        (new InstantRefundService())->register();
         (new \Kleer\Services\ReturnRequestService())->register();
         (new \Kleer\Services\ProductIngredientsService())->register();
 

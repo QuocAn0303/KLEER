@@ -666,7 +666,7 @@
                     </div>
                     <div class="quiz-result__actions">
                         <button type="button" class="quiz-submit-btn" id="quiz-add-bundle">
-                            THÊM TRỌN BỘ VÀO GIỎ
+                            Thêm 1 chạm — Thêm trọn bộ vào giỏ
                         </button>
                         <button type="button" class="quiz-result__btn-ghost" id="quiz-restart">
                             LÀM LẠI CHẨN ĐOÁN

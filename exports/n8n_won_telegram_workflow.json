@@ -6,25 +6,32 @@
         "httpMethod": "POST",
         "path": "kleer-odoo-won",
         "responseMode": "onReceived",
-        "responseData": "success"
+        "options": {}
       },
       "id": "1",
       "name": "Webhook: Odoo Won Opportunity",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 1.1,
-      "position": [240, 300]
+      "position": [
+        240,
+        300
+      ],
+      "webhookId": "8f4d6c2a-1b7e-4f3a-9c5d-0e6b8a7c4d21"
     },
     {
       "parameters": {
-        "chatId": "={{$env.TELEGRAM_CHAT_ID}}",
-        "text": "={{'🎉 *KLEER – Cơ hội thắng (Won) trên Odoo*\n\n👤 Người tạo: ' + $json.create_uid[1] + '\n🤝 Cơ hội: ' + $json.name + '\n🏢 Khách hàng: ' + ($json.partner_id ? $json.partner_id[1] : 'Chưa có') + '\n💰 Doanh thu dự kiến: ' + $json.expected_revenue + ' ' + ($json.currency_id ? $json.currency_id[1] : 'VND') + '\n📅 Ngày thắng: ' + $json.date_won + '\n🔗 Đơn tham chiếu: ' + ($json.client_order_ref || '-') + '\n\nNội dung đã được ghi log chatter lên crm.lead trên Odoo.'}}",
+        "chatId": "-5330107211",
+        "text": "={{'🎉 *KLEER – Cơ hội thắng (Won) trên Odoo*\\n\\n👤 Người tạo: ' + ($json.create_uid ? $json.create_uid[1] : '') + '\\n🤝 Cơ hội: ' + ($json.name || '') + '\\n🏢 Khách hàng: ' + ($json.partner_id ? $json.partner_id[1] : 'Chưa có') + '\\n💰 Doanh thu dự kiến: ' + ($json.expected_revenue || 0) + ' ' + ($json.currency_id ? $json.currency_id[1] : 'VND') + '\\n📅 Ngày thắng: ' + ($json.date_won || '-') + '\\n🔗 Đơn tham chiếu: ' + ($json.client_order_ref || '-') + '\\n\\nNội dung đã được ghi log chatter lên crm.lead trên Odoo.'}}",
         "additionalFields": {}
       },
       "id": "2",
       "name": "Telegram: Gửi chúc mừng",
       "type": "n8n-nodes-base.telegram",
       "typeVersion": 1,
-      "position": [460, 300],
+      "position": [
+        460,
+        300
+      ],
       "credentials": {
         "telegramApi": {
           "id": "1",
@@ -34,33 +41,30 @@
     },
     {
       "parameters": {
-        "url": "={{$env.ODOO_BASE_URL}}/json/2/crm.lead/create",
         "method": "POST",
-        "authentication": "genericAuthType",
-        "genericAuthType": "headerAuth",
+        "url": "https://edu-uit-crm-aurafarming.odoo.com/json/2/mail.message/create",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Authorization",
+              "value": "bearer YOUR_ODOO_API_KEY_HERE"
+            }
+          ]
+        },
         "sendBody": true,
-        "bodyContentType": "json",
-        "jsonParameters": true,
-        "options": {},
-        "body": "={{{\n  'vals_list': [[\n    {\n      'name': 'Telegram log: ' + $json.name,\n      'description': 'Đã gửi chúc mừng Telegram cho cơ hội Won: ' + $json.name + '. Người tạo: ' + $json.create_uid[1] + '. Khách hàng: ' + ($json.partner_id ? $json.partner_id[1] : 'Chưa có') + '. Doanh thu: ' + $json.expected_revenue + ' ' + ($json.currency_id ? $json.currency_id[1] : 'VND') + '.',\n      'team_id': {{$env.ODOO_TEAM_ID || 1}},\n      'type': 'lead'\n    }\n  ]]\n}}}",
-        "headerParameters": [
-          {
-            "name": "Authorization",
-            "value": "={{'bearer ' + $env.ODOO_API_KEY}}"
-          },
-          {
-            "name": "Content-Type",
-            "value": "application/json; charset=utf-8"
-          }
-        ],
-        "responseFormat": "json"
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify({ vals_list: [{ model: 'crm.lead', res_id: Number($json.res_id || $json.id), message_type: 'comment', subtype_id: 2, body: 'Đã gửi chúc mừng Telegram cho cơ hội Won: ' + ($json.name || '') + '. Người tạo: ' + ($json.create_uid ? $json.create_uid[1] : '') + '. Khách hàng: ' + ($json.partner_id ? $json.partner_id[1] : 'Chưa có') + '. Doanh thu dự kiến: ' + ($json.expected_revenue || 0) + ' ' + ($json.currency_id ? $json.currency_id[1] : 'VND') + '.' }] }) }}",
+        "options": {}
       },
       "id": "3",
       "name": "HTTP Request: Ghi log note lên crm.lead",
       "type": "n8n-nodes-base.httpRequest",
       "typeVersion": 4.1,
-      "position": [680, 300],
-      "credentials": {}
+      "position": [
+        680,
+        300
+      ]
     }
   ],
   "connections": {
